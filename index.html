@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SAMSON TECH SOLUTION | Find an Engineer</title> 
 <link rel="preconnect" href="https://fonts.googleapis.com" /> 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,15 +59,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .topbar-left span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600;letter-spacing:.2px;}
 .topbar-left span i{color:#f1c40f;font-size:1.05rem;}
 .topbar-right{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;}
-.top-link{
-    color:#cfe9df;text-decoration:none;padding:11px 24px;border-radius:40px;
-    background:rgba(255,255,255,.08);transition:.25s;font-weight:700;
-    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
-    font-family:inherit;font-size:.9rem;border:1.5px solid rgba(241,196,15,.25);
-    letter-spacing:.3px;
-}
-.top-link:hover{background:#f1c40f;color:#062b22;transform:translateY(-2px);border-color:#f1c40f;box-shadow:0 6px 18px rgba(241,196,15,.35);}
-.top-link i{font-size:1rem;}
 .yt-btn{
     background:linear-gradient(135deg,#ff0000,#c40000);color:#fff;text-decoration:none;
     padding:11px 26px;border-radius:40px;font-weight:800;
@@ -152,11 +143,11 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .eng-badges{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:5px;}
 .eng-badge{background:#fff;border-radius:20px;padding:3px 9px;font-size:.62rem;font-weight:800;letter-spacing:.3px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 8px rgba(0,0,0,.15);}
 .eng-badge.verified{background:#d1fae5;color:#065f46;}
-.eng-badge.you{background:#dbeafe;color:#1e40af;}
 .eng-body{padding:0 1.4rem 1.2rem;flex:1;display:flex;flex-direction:column;gap:.7rem;}
 .eng-bio{font-size:.83rem;color:#3b5a4e;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .eng-skills{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem;}
-.skill-chip{background:#f0f7f4;color:#1b6d5e;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;}
+.skill-chip{background:#f0f7f4;color:#1b6d5e;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+a.skill-chip:hover{background:#2ecc71;color:#fff;}
 .eng-meta{display:flex;gap:.7rem;font-size:.72rem;color:#7b9a8e;font-weight:600;flex-wrap:wrap;}
 .eng-meta span{display:inline-flex;align-items:center;gap:4px;}
 .eng-meta i{color:#3498db;font-size:.68rem;}
@@ -164,8 +155,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .eng-btn{flex:1;padding:9px 12px;border-radius:40px;font-weight:700;font-size:.8rem;border:none;cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
 .eng-btn-contact{background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;}
 .eng-btn-contact:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(46,204,113,.35);}
-.eng-btn-edit{background:#dbeafe;color:#1e40af;}
-.eng-btn-edit:hover{background:#bfdbfe;}
 
 .empty-state{text-align:center;padding:3.5rem 1rem;background:#fff;border-radius:24px;border:2px dashed #cde6dc;color:#7b9a8e;}
 .empty-state i{font-size:3rem;color:#c8e6df;margin-bottom:1rem;display:block;}
@@ -234,19 +223,13 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .form-row .full{grid-column:1 / -1;}
 .field-label{display:block;font-size:.78rem;font-weight:700;color:#0a3b2f;margin-bottom:.35rem;}
 .field-label .req{color:#e74c3c;margin-left:2px;}
-.form-input,.form-select,.form-textarea{width:100%;padding:11px 16px;border:1.5px solid #cde6dc;border-radius:60px;font-family:inherit;background:#fafffe;font-size:.9rem;color:#0a3b2f;transition:.2s;}
+.form-input,.form-textarea{width:100%;padding:11px 16px;border:1.5px solid #cde6dc;border-radius:60px;font-family:inherit;background:#fafffe;font-size:.9rem;color:#0a3b2f;transition:.2s;}
 .form-textarea{border-radius:16px;resize:vertical;min-height:80px;}
-.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.12);}
-.form-hint{font-size:.72rem;color:#7b9a8e;margin-top:.25rem;}
-.form-hint code{background:#e8f5e9;color:#0a3b2f;padding:1px 5px;border-radius:4px;font-size:.7rem;}
+.form-input:focus,.form-textarea:focus{outline:none;border-color:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.12);}
 .btn-primary{background:linear-gradient(95deg,#2ecc71,#27ae60);padding:12px 26px;border-radius:60px;font-weight:800;border:none;color:#fff;cursor:pointer;transition:.2s;font-size:.92rem;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,204,113,.3);}
 .btn-primary.full{width:100%;}
-.btn-danger{background:#e74c3c;color:#fff;padding:9px 18px;border-radius:60px;border:none;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;}
-.btn-danger:hover{background:#c0392b;}
 .alert{border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:1rem;display:none;font-weight:600;}
-.alert.error{background:#fee2e2;color:#c0392b;display:block;}
-.alert.success{background:#e0f5e8;color:#1e7e5c;display:block;}
 .alert.info{background:#e0f0ff;color:#1c5f9e;display:block;}
 
 .contact-card{background:#f9fafb;border-radius:16px;padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
@@ -328,7 +311,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     <div class="stripe stripe4"></div><div class="stripe stripe5"></div>
 </div>
 
-<!-- ═══════════ ENLARGED TOP BANNER WITH BIG LIVE CLOCK ═══════════ -->
+<!-- ═══════════ TOP BANNER WITH LIVE CLOCK ═══════════ -->
 <div class="topbar">
     <div class="topbar-inner">
         <div class="topbar-left">
@@ -425,7 +408,8 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
         <div>
             <h5><i class="fas fa-compass"></i> Quick Links</h5>
             <p><a href="#publicView">Browse Engineers</a><br>
-            <a href="#" onclick="window.openProfile('founder');return false;">Founder Profile</a></p>
+            <a href="#" onclick="window.openProfile('founder');return false;">Founder Profile</a><br>
+            <a href="https://www.linkedin.com/in/samson-kamanza-b44334203" target="_blank" rel="noopener">LinkedIn</a></p>
         </div>
     </div>
     <div class="footer-bottom">© 2026 Samson Tech Solution | Created by <strong>MR SAMSON RUMBA</strong> — ICT Manager</div>
@@ -478,74 +462,32 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════
-   ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-   ★                                                                     ★
-   ★         ★★★  ADD YOUR PHOTOS HERE  ★★★                            ★
-   ★                                                                     ★
-   ★  Photos added here are visible to EVERY visitor immediately.        ★
-   ★                                                                     ★
-   ★  OPTION A — File paths (easiest & recommended):                     ★
-   ★    1. Save your JPEG files in the SAME FOLDER as this HTML file     ★
-   ★    2. Replace the names below with your file names.                ★
-   ★                                                                     ★
-   ★  OPTION B — Base64 (paste the entire data URL).                     ★
-   ★                                                                     ★
-   ★  Notes:                                                             ★
-   ★   • The first photo in FOUNDER_PHOTOS shows first in the carousel   ★
-   ★   • You can mix file paths AND base64 strings freely                ★
-   ★   • Only JPEG / JPG / PNG files are supported                       ★
-   ★                                                                     ★
-   ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+   ★★★  ADD YOUR PHOTOS HERE  ★★★
+   Save JPEG/PNG files in the SAME FOLDER as this HTML file and list them.
    ═══════════════════════════════════════════════════════════════════════ */
 
 const FOUNDER_PROFILE_PHOTO = 'myvc1.jpg';
 
 const FOUNDER_PHOTOS = [
-    'aaa.jpg',
-    'b1.jpg',
-    'b10.jpg.jpg',
-    'b2.jpg',
-    'b3.jpg',
-    'b4.png',
-    'b5.jpg',
-    'b6.jpg.jpg',
-    'b7.jpg.jpg',
-    'b8.jpg.jpg',
-    'build.jpg.jpg',
-    'com.jpg.jpg',
-    'elct.jpg.jpg',
-    'eng1.jpg.jpg',
-    'eng10.jpg.jpg',
-    'eng11.jpg.jpg',
-    'eng12.jpg.jpg',
-    'eng2.jpg.jpg',
-    'eng4.jpg.jpg',
-    'eng5.jpg.jpg',
-    'eng6.jpg.jpg',
-    'eng7.jpg.jpg',
-    'eng8.jpg.jpg',
-    'eng9.jpg.jpg',
-    'food1.jpg.jpg',
-    'gvt.jpg.jpg',
-    'knec.jpg.jpg',
-    'kuccps.jpg.png',
-    'logo.jpg.jpg',
-    'mech.jpg.jpg',
-    'mtvc1.jpg.jpg',
-    'plumbing.jpg.jpg',
-    'po14.jpg.jpg',
-    'po16.jpg.jpg',
-    'wsp1.png',
-    'wsp2.jpg',
-    'wsp3.png',
-    'wsp4.jpg'
+    'aaa.jpg','b1.jpg','b10.jpg.jpg','b2.jpg','b3.jpg','b4.png','b5.jpg',
+    'b6.jpg.jpg','b7.jpg.jpg','b8.jpg.jpg','build.jpg.jpg','com.jpg.jpg',
+    'elct.jpg.jpg','eng1.jpg.jpg','eng10.jpg.jpg','eng11.jpg.jpg','eng12.jpg.jpg',
+    'eng2.jpg.jpg','eng4.jpg.jpg','eng5.jpg.jpg','eng6.jpg.jpg','eng7.jpg.jpg',
+    'eng8.jpg.jpg','eng9.jpg.jpg','food1.jpg.jpg','gvt.jpg.jpg','knec.jpg.jpg',
+    'kuccps.jpg.png','logo.jpg.jpg','mech.jpg.jpg','mtvc1.jpg.jpg','plumbing.jpg.jpg',
+    'po14.jpg.jpg','po16.jpg.jpg','wsp1.png','wsp2.jpg','wsp3.png','wsp4.jpg'
 ];
 
 /* ═══════════════════════════════════════════════════════════════
-   CONSTANTS & FULL FOUNDER CV DATA
+   CONSTANTS & FOUNDER CV DATA
    ═══════════════════════════════════════════════════════════════ */
-const ENGINEERS_KEY = 'sts_engineers_v2';
+const ENGINEERS_KEY = 'sts_engineers_v3';   /* ← bumped to force a fresh seed */
 const ADMIN_EMAIL   = 'samson@samsontech.co.ke';
+
+const FOUNDER_PHONE    = '0784570565';
+const FOUNDER_WHATSAPP = '0784570565';
+const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/samson-kamanza-b44334203';
+const FOUNDER_YEARS    = 3;
 
 const DEFAULT_FOUNDER = {
     id: 'founder',
@@ -555,8 +497,8 @@ const DEFAULT_FOUNDER = {
     verified: true,
     photo: '',
     gallery: [],
-    phone: '0784570565',
-    whatsapp: '0784570565',
+    phone: FOUNDER_PHONE,
+    whatsapp: FOUNDER_WHATSAPP,
     specialty: 'IT Professional',
     location: 'Msambweni, Kwale County, Kenya',
     bio: 'Results-oriented IT professional with hands-on experience across networking, system administration, and computer maintenance. Skilled in installing, configuring, and managing POS systems, property management systems, PBX telephony, CCTV, and printer infrastructure, alongside smart door lock and landline network administration. Combines strong technical troubleshooting with proven leadership, training, and staff management, working independently and efficiently to deliver reliable IT support in demanding, fast-paced environments.',
@@ -566,7 +508,7 @@ const DEFAULT_FOUNDER = {
         'Smart Door Locks','Landline Network Admin','Cisco CCNA','Cybersecurity',
         'Data Science','ICT Training','Staff Management','Troubleshooting'
     ],
-    yearsExperience: 3,
+    yearsExperience: FOUNDER_YEARS,
     certifications: [
         {
             title: 'Cisco CCNA 1, CCNA 2 & CCNA 3',
@@ -622,9 +564,32 @@ const DEFAULT_FOUNDER = {
                 'Maintained company network infrastructure to minimise downtime.',
                 'Provided day-to-day IT support to staff across all departments.'
             ]
+        },
+        {
+            role: 'Attachee',
+            company: 'Quava-Tel Limited',
+            period: 'May 2021 – Aug 2021',
+            bullets: [
+                'Used AutoCAD and ArchCAD for network design and planning.',
+                'Generated network traces using Fast Reporter software.',
+                'Monitored live networks using an NMS (Network Management System) platform.',
+                'Provided in-office technical support.'
+            ]
+        },
+        {
+            role: 'Attachee',
+            company: 'Jeremiah Nyaga Technical Institute',
+            period: 'May 2019 – Aug 2019',
+            bullets: [
+                'Built and configured computer networks.',
+                'Installed computer software, including operating systems, Microsoft Office, and design applications.',
+                'Performed basic electrical installation and troubleshooting.',
+                'Carried out basic solar system installation and troubleshooting.',
+                'Diagnosed and repaired computer hardware faults.'
+            ]
         }
     ],
-    linkedin: 'https://www.linkedin.com/in/samson-kamanza-b44334203',
+    linkedin: FOUNDER_LINKEDIN,
     portfolio: 'https://www.youtube.com/@MSAMBWENI-TVC',
     registeredAt: '2026-01-01'
 };
@@ -651,14 +616,42 @@ function normalizeWa(num){
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   STORAGE — merges hardcoded code-based photos so everyone sees them
+   STORAGE — founder fields are ALWAYS re-applied from code so that
+   editing the code (phone, years, LinkedIn…) takes effect instantly,
+   even if the browser holds an older cached copy.
    ═══════════════════════════════════════════════════════════════ */
+function applyFounderOverrides(f){
+    f.fullName        = DEFAULT_FOUNDER.fullName;
+    f.phone           = FOUNDER_PHONE;
+    f.whatsapp        = FOUNDER_WHATSAPP;
+    f.linkedin        = FOUNDER_LINKEDIN;
+    f.yearsExperience = FOUNDER_YEARS;
+    f.verified        = true;
+    f.isFounder       = true;
+    if(!f.certifications || !f.certifications.length) f.certifications = DEFAULT_FOUNDER.certifications;
+    if(!f.experience    || !f.experience.length)      f.experience     = DEFAULT_FOUNDER.experience;
+    if(!f.bio)          f.bio          = DEFAULT_FOUNDER.bio;
+    if(!f.skills || !f.skills.length)   f.skills       = DEFAULT_FOUNDER.skills;
+    if(!f.specialty)    f.specialty    = DEFAULT_FOUNDER.specialty;
+    if(!f.location)     f.location     = DEFAULT_FOUNDER.location;
+    if(!f.email)        f.email        = DEFAULT_FOUNDER.email;
+
+    /* Profile photo */
+    if(FOUNDER_PROFILE_PHOTO) f.photo = FOUNDER_PROFILE_PHOTO;
+
+    /* Gallery: code photos first, then any stored ones, deduplicated */
+    const stored = Array.isArray(f.gallery) ? f.gallery : [];
+    const merged = [];
+    FOUNDER_PHOTOS.filter(Boolean).forEach(p => { if(!merged.includes(p)) merged.push(p); });
+    stored.forEach(p => { if(p && !merged.includes(p)) merged.push(p); });
+    f.gallery = merged;
+    return f;
+}
+
 function getEngineers(){
     const raw = localStorage.getItem(ENGINEERS_KEY);
     if(!raw){
-        const founder = JSON.parse(JSON.stringify(DEFAULT_FOUNDER));
-        founder.photo = FOUNDER_PROFILE_PHOTO || '';
-        founder.gallery = FOUNDER_PHOTOS.filter(Boolean).slice();
+        const founder = applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)));
         const seed = [founder];
         localStorage.setItem(ENGINEERS_KEY, JSON.stringify(seed));
         return seed;
@@ -666,27 +659,16 @@ function getEngineers(){
     try {
         const parsed = JSON.parse(raw);
         const fi = parsed.findIndex(e => e.isFounder);
-        if(fi !== -1){
-            parsed[fi] = Object.assign({}, DEFAULT_FOUNDER, parsed[fi]);
-            if(!parsed[fi].certifications || !parsed[fi].certifications.length) parsed[fi].certifications = DEFAULT_FOUNDER.certifications;
-            if(!parsed[fi].experience || !parsed[fi].experience.length) parsed[fi].experience = DEFAULT_FOUNDER.experience;
-
-            /* Merge hardcoded profile photo (if set) */
-            if(FOUNDER_PROFILE_PHOTO){ parsed[fi].photo = FOUNDER_PROFILE_PHOTO; }
-
-            /* Merge hardcoded gallery photos — always in front, deduplicated */
-            const uploaded = Array.isArray(parsed[fi].gallery) ? parsed[fi].gallery : [];
-            const codePhotos = FOUNDER_PHOTOS.filter(Boolean);
-            const merged = [];
-            codePhotos.forEach(p => { if(p && !merged.includes(p)) merged.push(p); });
-            uploaded.forEach(p => { if(p && !merged.includes(p)) merged.push(p); });
-            parsed[fi].gallery = merged;
+        if(fi === -1){
+            parsed.unshift(applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER))));
+        } else {
+            parsed[fi] = applyFounderOverrides(Object.assign({}, DEFAULT_FOUNDER, parsed[fi]));
         }
+        localStorage.setItem(ENGINEERS_KEY, JSON.stringify(parsed));
         return parsed;
     } catch(e){
-        const founder = JSON.parse(JSON.stringify(DEFAULT_FOUNDER));
-        founder.photo = FOUNDER_PROFILE_PHOTO || '';
-        founder.gallery = FOUNDER_PHOTOS.filter(Boolean).slice();
+        const founder = applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)));
+        localStorage.setItem(ENGINEERS_KEY, JSON.stringify([founder]));
         return [founder];
     }
 }
@@ -764,7 +746,6 @@ function renderDirectory(){
     }).join('');
 }
 
-/* Updates the LARGE founder portrait in the hero banner */
 function renderFounder(){
     const f = getEngineers().find(e => e.isFounder) || DEFAULT_FOUNDER;
     const el = document.getElementById('heroFounderPhoto');
@@ -950,7 +931,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('specFilter').addEventListener('change', renderDirectory);
     document.getElementById('sortFilter').addEventListener('change', renderDirectory);
 
-    /* Hero banner buttons */
     const heroContact = document.getElementById('heroContactBtn');
     if(heroContact) heroContact.addEventListener('click', () => {
         const f = getEngineers().find(x => x.isFounder);
