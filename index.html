@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SAMSON TECH SOLUTION | Find an Engineer</title> 
 <link rel="preconnect" href="https://fonts.googleapis.com" /> 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,14 +20,13 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
 @keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:.6;}}
-@keyframes fadeSlideIn{from{opacity:0;transform:translateX(-18px);}to{opacity:1;transform:none;}}
 
 .color-stripes{position:fixed;top:0;left:0;width:100%;height:6px;display:flex;z-index:1200;}
 .stripe{flex:1;height:100%;}
 .stripe1{background:#2ecc71;}.stripe2{background:#f1c40f;}.stripe3{background:#3498db;}
 .stripe4{background:#27ae60;}.stripe5{background:#f39c12;}
 
-/* ═══════════ ENLARGED TOP BANNER ═══════════ */
+/* ═══════════ TOP BANNER ═══════════ */
 .topbar{
     background:linear-gradient(100deg,#04221b 0%,#062b22 40%,#0a3b2f 100%);
     color:#cfe9df;
@@ -67,6 +66,14 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 }
 .yt-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px rgba(255,0,0,.55);}
 .yt-btn i{font-size:1.1rem;}
+.li-btn{
+    background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;text-decoration:none;
+    padding:11px 26px;border-radius:40px;font-weight:800;
+    display:inline-flex;align-items:center;gap:9px;transition:.25s;
+    box-shadow:0 4px 16px rgba(10,102,194,.4);font-size:.9rem;letter-spacing:.3px;
+}
+.li-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px rgba(10,102,194,.55);}
+.li-btn i{font-size:1.1rem;}
 .topbar-clock{
     display:inline-flex;align-items:center;gap:14px;
     background:linear-gradient(135deg,rgba(241,196,15,.22),rgba(243,156,18,.10));
@@ -87,7 +94,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     flex-shrink:0;
 }
 
-/* ═══════════ HERO / BANNER ═══════════ */
+/* ═══════════ HERO ═══════════ */
 .hero{position:relative;background:linear-gradient(135deg,#0a3b2f 0%,#1b6d5e 50%,#0e4d3e 100%);padding:3rem 2rem;box-shadow:0 12px 28px rgba(0,0,0,.18);border-bottom:4px solid #f1c40f;overflow:hidden;}
 .hero::before{content:'';position:absolute;top:-50%;left:-20%;width:140%;height:200%;background:radial-gradient(ellipse at 30% 50%,rgba(46,204,113,.12) 0%,transparent 70%);pointer-events:none;}
 .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2ecc71,#f1c40f,#3498db,#27ae60,#f39c12);background-size:300% 100%;animation:shimmer 4s ease-in-out infinite;}
@@ -239,7 +246,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
 .contact-info h4{color:#0a3b2f;font-size:1.05rem;font-weight:800;}
 .contact-info .spec{color:#2ecc71;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
 .contact-info .loc{color:#5a7a6e;font-size:.78rem;margin-top:3px;}
-.contact-buttons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:1.2rem;}
+.contact-buttons{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.6rem;margin-bottom:1.2rem;}
 .contact-btn{padding:12px 8px;border-radius:14px;font-weight:700;font-size:.82rem;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s;border:none;cursor:pointer;font-family:inherit;}
 .contact-btn i{font-size:1.3rem;}
 .contact-btn.call{background:#dbeafe;color:#1e40af;}
@@ -248,6 +255,8 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
 .contact-btn.email:hover{background:#92400e;color:#fff;transform:translateY(-2px);}
 .contact-btn.whatsapp{background:#d1fae5;color:#065f46;}
 .contact-btn.whatsapp:hover{background:#065f46;color:#fff;transform:translateY(-2px);}
+.contact-btn.linkedin{background:#dbeafe;color:#0a66c2;}
+.contact-btn.linkedin:hover{background:#0a66c2;color:#fff;transform:translateY(-2px);}
 
 .designer-credit{text-align:center;margin:2rem 0 1rem;padding:.9rem;background:linear-gradient(95deg,#f1c40f,#f39c12);border-radius:60px;color:#0a3b2f;font-weight:bold;}
 .modern-footer{background:#0a3b2f;border-radius:2rem 2rem 0 0;margin-top:2.5rem;padding:2rem 2rem 1rem;color:#e0f2e9;}
@@ -259,6 +268,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
 .social-icons a{background:rgba(255,255,255,.12);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-right:10px;color:#fff;font-size:1.1rem;transition:.2s;text-decoration:none;}
 .social-icons a:hover{background:#f1c40f;color:#0a3b2f;transform:translateY(-3px);}
 .social-icons a.yt:hover{background:#ff0000;color:#fff;}
+.social-icons a.li:hover{background:#0a66c2;color:#fff;}
 .footer-bottom{text-align:center;margin-top:1.8rem;padding-top:1rem;border-top:1px solid #2c7a5e;font-size:.82rem;max-width:1400px;margin-left:auto;margin-right:auto;}
 
 /* ═══════════ RESPONSIVE ═══════════ */
@@ -270,7 +280,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     .topbar-inner{padding:14px 1.2rem;min-height:auto;gap:1rem;}
     .topbar-left{font-size:.85rem;gap:1.1rem;}
     .topbar-clock{font-size:1.35rem;padding:9px 20px;letter-spacing:1.8px;}
-    .yt-btn{font-size:.82rem;padding:9px 18px;}
+    .yt-btn,.li-btn{font-size:.82rem;padding:9px 18px;}
     .hero-grid{grid-template-columns:1fr;text-align:center;gap:2rem;}
     .hero-text{text-align:center;}
     .hero h1{font-size:2rem;}
@@ -280,13 +290,14 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     .hero-founder-ring{width:240px;height:240px;}
     .hero-founder-photo{font-size:5rem;}
     .showcase-carousel{aspect-ratio:4/3;}
+    .contact-buttons{grid-template-columns:1fr 1fr;}
 }
 @media (max-width:600px){
     .topbar-inner{flex-direction:column;align-items:stretch;gap:.9rem;padding:14px 1rem;}
     .topbar-left{flex-direction:column;align-items:flex-start;gap:.55rem;font-size:.82rem;}
     .topbar-clock{font-size:1.5rem;width:100%;justify-content:center;letter-spacing:2.2px;padding:11px 16px;}
     .topbar-right{justify-content:space-between;width:100%;gap:.5rem;}
-    .yt-btn{flex:1;justify-content:center;font-size:.8rem;padding:10px 14px;}
+    .yt-btn,.li-btn{flex:1;justify-content:center;font-size:.8rem;padding:10px 14px;}
     .hero{padding:2rem 1rem;}
     .hero h1{font-size:1.5rem;}
     .hero-founder-ring{width:190px;height:190px;padding:6px;}
@@ -321,14 +332,13 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
             <span><i class="fas fa-location-dot"></i> Kwale County, Kenya</span>
         </div>
         <div class="topbar-right">
+            <a class="li-btn" href="https://www.linkedin.com/in/samson-kamanza-b44334203" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
             <a class="yt-btn" href="https://www.youtube.com/@MSAMBWENI-TVC" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
         </div>
     </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     HERO BANNER — with LARGE founder portrait (visible from far)
-     ══════════════════════════════════════════════════════════════ -->
+<!-- ═══════════ HERO BANNER ═══════════ -->
 <header class="hero">
     <div class="hero-grid">
         <div class="hero-text">
@@ -403,18 +413,24 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
                 <a href="#"><i class="fab fa-twitter"></i></a>
                 <a href="#"><i class="fab fa-tiktok"></i></a>
                 <a href="https://wa.me/254784570565" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a class="li" href="https://www.linkedin.com/in/samson-kamanza-b44334203" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
             </div>
         </div>
         <div>
             <h5><i class="fas fa-compass"></i> Quick Links</h5>
-            <p><a href="#publicView">Browse Engineers</a><br>
-            <a href="#" onclick="window.openProfile('founder');return false;">Founder Profile</a><br>
-            <a href="https://www.linkedin.com/in/samson-kamanza-b44334203" target="_blank" rel="noopener">LinkedIn</a></p>
+            <p>
+                <a href="#publicView">Browse Engineers</a><br>
+                <a href="#" onclick="window.openProfile('founder');return false;">Founder Profile</a><br>
+                <a href="https://www.linkedin.com/in/samson-kamanza-b44334203" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin"></i> www.linkedin.com/in/samson-kamanza-b44334203
+                </a>
+            </p>
         </div>
     </div>
     <div class="footer-bottom">© 2026 Samson Tech Solution | Created by <strong>MR SAMSON RUMBA</strong> — ICT Manager</div>
 </footer>
 
+<!-- ═══════════ CONTACT MODAL ═══════════ -->
 <div class="modal-overlay" id="contactModal">
     <div class="modal">
         <div class="modal-head">
@@ -450,6 +466,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     </div>
 </div>
 
+<!-- ═══════════ PROFILE MODAL ═══════════ -->
 <div class="modal-overlay" id="profileModal">
     <div class="modal wide">
         <div class="modal-head">
@@ -481,7 +498,7 @@ const FOUNDER_PHOTOS = [
 /* ═══════════════════════════════════════════════════════════════
    CONSTANTS & FOUNDER CV DATA
    ═══════════════════════════════════════════════════════════════ */
-const ENGINEERS_KEY = 'sts_engineers_v3';   /* ← bumped to force a fresh seed */
+const ENGINEERS_KEY = 'sts_engineers_v4';   /* bumped to force fresh seed */
 const ADMIN_EMAIL   = 'samson@samsontech.co.ke';
 
 const FOUNDER_PHONE    = '0784570565';
@@ -837,7 +854,7 @@ window.openProfile = function(id){
         <div class="profile-section">
             <h4><i class="fas fa-link"></i> Connect</h4>
             <div class="eng-skills">
-                ${f.linkedin ? `<a class="skill-chip" href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ''}
+                ${f.linkedin ? `<a class="skill-chip" href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> www.linkedin.com/in/samson-kamanza-b44334203</a>` : ''}
                 ${f.portfolio ? `<a class="skill-chip" href="${escapeAttr(f.portfolio)}" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Portfolio / YouTube</a>` : ''}
             </div>
         </div>` : '';
@@ -861,6 +878,7 @@ window.openProfile = function(id){
                 ${f.yearsExperience ? `<div class="loc"><i class="fas fa-briefcase"></i> ${f.yearsExperience} years experience</div>` : ''}
                 ${f.phone ? `<div class="loc"><i class="fas fa-phone"></i> ${esc(f.phone)}</div>` : ''}
                 ${f.email ? `<div class="loc"><i class="fas fa-envelope"></i> ${esc(f.email)}</div>` : ''}
+                ${f.linkedin ? `<div class="loc"><i class="fab fa-linkedin" style="color:#0a66c2;"></i> <a href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener" style="color:#0a66c2;text-decoration:none;">www.linkedin.com/in/samson-kamanza-b44334203</a></div>` : ''}
             </div>
         </div>
         ${f.bio ? `<div class="profile-section"><h4><i class="fas fa-user"></i> About</h4><p>${esc(f.bio)}</p></div>` : ''}
@@ -883,13 +901,15 @@ window.openContact = function(id){
             <h4>${esc(e.fullName)}</h4>
             <div class="spec">${esc(e.specialty||'Engineer')}</div>
             <div class="loc"><i class="fas fa-location-dot"></i> ${esc(e.location||'—')}</div>
+            ${e.linkedin ? `<div class="loc"><i class="fab fa-linkedin" style="color:#0a66c2;"></i> <a href="${escapeAttr(e.linkedin)}" target="_blank" rel="noopener" style="color:#0a66c2;text-decoration:none;">www.linkedin.com/in/samson-kamanza-b44334203</a></div>` : ''}
         </div>`;
     const cleanPhone = String(e.phone||'').replace(/[^\d+]/g,'');
     const waNumber = normalizeWa(e.whatsapp || e.phone || '');
     document.getElementById('contactButtons').innerHTML = `
         <a class="contact-btn call" href="tel:${escapeAttr(cleanPhone)}"><i class="fas fa-phone"></i> Call</a>
         <a class="contact-btn email" href="mailto:${escapeAttr(e.email)}"><i class="fas fa-envelope"></i> Email</a>
-        <a class="contact-btn whatsapp" href="https://wa.me/${escapeAttr(waNumber)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>`;
+        <a class="contact-btn whatsapp" href="https://wa.me/${escapeAttr(waNumber)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        ${e.linkedin ? `<a class="contact-btn linkedin" href="${escapeAttr(e.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ''}`;
     window.__contactTarget = e;
     ['msgName','msgEmail','msgPhone','msgBody'].forEach(fid => document.getElementById(fid).value = '');
     openModal('contactModal');
