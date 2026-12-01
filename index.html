@@ -191,19 +191,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .showcase-nav.prev{left:16px;}
 .showcase-nav.next{right:16px;}
 
-.signed-bar{background:linear-gradient(95deg,#1b6d5e,#0e4d3e);border-radius:16px;padding:.9rem 1.4rem;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;box-shadow:0 8px 20px -8px rgba(10,59,47,.4);border-left:5px solid #f1c40f;animation:fadeSlideIn .4s ease both;}
-.signed-bar-left{display:flex;align-items:center;gap:1rem;flex:1;min-width:200px;}
-.signed-avatar{width:46px;height:46px;border-radius:50%;background:#f1c40f;color:#0a3b2f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;overflow:hidden;flex-shrink:0;}
-.signed-avatar img{width:100%;height:100%;object-fit:cover;}
-.signed-bar h4{font-size:.95rem;font-weight:800;}
-.signed-bar .sub{font-size:.76rem;color:#a9e6cf;margin-top:2px;}
-.signed-actions{display:flex;gap:.5rem;flex-wrap:wrap;}
-.signed-actions button{padding:8px 18px;border-radius:40px;font-weight:700;font-size:.78rem;border:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:.2s;}
-.signed-actions .edit{background:#f1c40f;color:#0a3b2f;}
-.signed-actions .edit:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(241,196,15,.4);}
-.signed-actions .out{background:rgba(255,255,255,.15);color:#fff;}
-.signed-actions .out:hover{background:rgba(255,255,255,.25);}
-
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:5000;display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;backdrop-filter:blur(4px);}
 .modal-overlay.active{display:flex;}
 .modal{background:#fff;border-radius:20px;width:100%;max-width:660px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:modalIn .3s;overflow:hidden;}
@@ -252,14 +239,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.12);}
 .form-hint{font-size:.72rem;color:#7b9a8e;margin-top:.25rem;}
 .form-hint code{background:#e8f5e9;color:#0a3b2f;padding:1px 5px;border-radius:4px;font-size:.7rem;}
-.photo-picker{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:#f6fbf9;border:1.5px dashed #b8d8cd;border-radius:16px;padding:.9rem 1.1rem;margin-bottom:1rem;}
-.photo-preview{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #2ecc71;background:#e8f5e9;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#7fb3a2;font-size:1.6rem;overflow:hidden;}
-.photo-preview img{width:100%;height:100%;object-fit:cover;}
-.pp-text{flex:1;min-width:150px;}
-.pp-text strong{display:block;font-size:.85rem;color:#0a3b2f;}
-.pp-text small{font-size:.72rem;color:#5a7a6e;}
-.file-btn{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;padding:8px 18px;border-radius:60px;font-weight:700;font-size:.78rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.2s;border:none;font-family:inherit;}
-.file-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(52,152,219,.35);}
 .btn-primary{background:linear-gradient(95deg,#2ecc71,#27ae60);padding:12px 26px;border-radius:60px;font-weight:800;border:none;color:#fff;cursor:pointer;transition:.2s;font-size:.92rem;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,204,113,.3);}
 .btn-primary.full{width:100%;}
@@ -287,39 +266,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .contact-btn.whatsapp{background:#d1fae5;color:#065f46;}
 .contact-btn.whatsapp:hover{background:#065f46;color:#fff;transform:translateY(-2px);}
 
-.admin-panel{display:none;}
-.admin-panel.active{display:block;}
-.admin-nav{display:flex;gap:.5rem;background:#fff;padding:.6rem;border-radius:60px;box-shadow:0 4px 12px rgba(0,0,0,.05);margin-bottom:1.5rem;flex-wrap:wrap;}
-.admin-nav button{background:none;border:none;padding:9px 20px;border-radius:40px;font-weight:700;cursor:pointer;color:#1b3b4f;transition:.2s;font-family:inherit;font-size:.85rem;display:inline-flex;align-items:center;gap:6px;}
-.admin-nav button.active{background:#2ecc71;color:#fff;}
-.admin-nav button:hover:not(.active){background:#e8f5e9;}
-.admin-tab{display:none;}
-.admin-tab.active{display:block;animation:fadeIn .3s;}
-
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem;margin-bottom:1.8rem;}
-.stat-card{background:#fff;border-radius:20px;padding:1.2rem;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.04);border-top:4px solid #2ecc71;transition:.2s;}
-.stat-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08);}
-.stat-card.gold{border-top-color:#f1c40f;}
-.stat-card.blue{border-top-color:#3498db;}
-.stat-card.red{border-top-color:#e74c3c;}
-.stat-card .number{font-size:2rem;font-weight:900;color:#0a3b2f;line-height:1;}
-.stat-card .label{font-size:.78rem;color:#5a7a6e;margin-top:.4rem;font-weight:600;}
-
-.table-wrap{overflow-x:auto;background:#fff;border-radius:20px;padding:1.2rem;box-shadow:0 8px 20px rgba(0,0,0,.04);}
-.table-wrap table{width:100%;border-collapse:collapse;font-size:.85rem;}
-.table-wrap th{background:#0a3b2f;color:#fff;padding:10px 14px;text-align:left;font-size:.78rem;white-space:nowrap;}
-.table-wrap th:first-child{border-radius:12px 0 0 0;}
-.table-wrap th:last-child{border-radius:0 12px 0 0;}
-.table-wrap td{padding:10px 14px;border-bottom:1px solid #e8f0ec;vertical-align:middle;}
-.table-wrap tr:hover td{background:#f6fbf9;}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-weight:700;font-size:.72rem;}
-.badge.verified{background:#d1fae5;color:#065f46;}
-.badge.pending{background:#fef3c7;color:#92400e;}
-.badge.admin{background:#fff3c4;color:#8a6100;}
-.avatar-tbl{width:36px;height:36px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.72rem;color:#1b6d5e;overflow:hidden;flex-shrink:0;}
-.avatar-tbl img{width:100%;height:100%;object-fit:cover;}
-.user-cell{display:flex;align-items:center;gap:9px;}
-
 .designer-credit{text-align:center;margin:2rem 0 1rem;padding:.9rem;background:linear-gradient(95deg,#f1c40f,#f39c12);border-radius:60px;color:#0a3b2f;font-weight:bold;}
 .modern-footer{background:#0a3b2f;border-radius:2rem 2rem 0 0;margin-top:2.5rem;padding:2rem 2rem 1rem;color:#e0f2e9;}
 .footer-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;max-width:1400px;margin:0 auto;}
@@ -341,7 +287,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     .topbar-inner{padding:14px 1.2rem;min-height:auto;gap:1rem;}
     .topbar-left{font-size:.85rem;gap:1.1rem;}
     .topbar-clock{font-size:1.35rem;padding:9px 20px;letter-spacing:1.8px;}
-    .top-link,.yt-btn{font-size:.82rem;padding:9px 18px;}
+    .yt-btn{font-size:.82rem;padding:9px 18px;}
     .hero-grid{grid-template-columns:1fr;text-align:center;gap:2rem;}
     .hero-text{text-align:center;}
     .hero h1{font-size:2rem;}
@@ -350,7 +296,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     .hero-stats{justify-content:center;gap:1.5rem;}
     .hero-founder-ring{width:240px;height:240px;}
     .hero-founder-photo{font-size:5rem;}
-    .form-row{grid-template-columns:1fr;}
     .showcase-carousel{aspect-ratio:4/3;}
 }
 @media (max-width:600px){
@@ -358,7 +303,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     .topbar-left{flex-direction:column;align-items:flex-start;gap:.55rem;font-size:.82rem;}
     .topbar-clock{font-size:1.5rem;width:100%;justify-content:center;letter-spacing:2.2px;padding:11px 16px;}
     .topbar-right{justify-content:space-between;width:100%;gap:.5rem;}
-    .top-link,.yt-btn{flex:1;justify-content:center;font-size:.8rem;padding:10px 14px;}
+    .yt-btn{flex:1;justify-content:center;font-size:.8rem;padding:10px 14px;}
     .hero{padding:2rem 1rem;}
     .hero h1{font-size:1.5rem;}
     .hero-founder-ring{width:190px;height:190px;padding:6px;}
@@ -372,9 +317,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     .contact-buttons{grid-template-columns:1fr;}
     .modal-body{padding:1rem;}
     .modal-head h3{font-size:.92rem;}
-    .signed-bar{padding:.8rem 1rem;}
-    .signed-actions{width:100%;}
-    .signed-actions button{flex:1;}
     .showcase-nav{width:36px;height:36px;font-size:.85rem;}
 }
 </style>
@@ -391,12 +333,11 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     <div class="topbar-inner">
         <div class="topbar-left">
             <span class="topbar-clock" id="topbarClock"><span class="live-dot"></span> --:--:--</span>
-            <span><i class="fas fa-phone-volume"></i> +254 700 123 456</span>
+            <span><i class="fas fa-phone-volume"></i> 0784570565</span>
             <span><i class="fas fa-envelope"></i> info@samsontech.co.ke</span>
             <span><i class="fas fa-location-dot"></i> Kwale County, Kenya</span>
         </div>
         <div class="topbar-right">
-            <button class="top-link" id="openAuthBtn"><i class="fas fa-sign-in-alt"></i> Engineer Login</button>
             <a class="yt-btn" href="https://www.youtube.com/@MSAMBWENI-TVC" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
         </div>
     </div>
@@ -433,20 +374,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 </header>
 
 <div class="container" id="publicView">
-    <div class="signed-bar" id="signedBar" style="display:none;">
-        <div class="signed-bar-left">
-            <div class="signed-avatar" id="signedAvatar">U</div>
-            <div>
-                <h4 id="signedName">Engineer</h4>
-                <div class="sub" id="signedSub">Signed in</div>
-            </div>
-        </div>
-        <div class="signed-actions">
-            <button class="edit" id="editProfileBtn"><i class="fas fa-edit"></i> Edit My Profile</button>
-            <button class="out" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
-    </div>
-
     <div class="search-bar">
         <input type="text" class="search-input" id="searchInput" placeholder="Search by name, skill, or location...">
         <select id="specFilter"><option value="">All Specialties</option></select>
@@ -473,32 +400,6 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
     </section>
 </div>
 
-<div class="container admin-panel" id="adminPanel">
-    <div class="signed-bar">
-        <div class="signed-bar-left">
-            <div class="signed-avatar" id="adminAvatar">S</div>
-            <div>
-                <h4 id="adminName">Admin</h4>
-                <div class="sub">🔐 Administrator access</div>
-            </div>
-        </div>
-        <div class="signed-actions">
-            <button class="edit" id="adminEditBtn"><i class="fas fa-edit"></i> Edit My Profile</button>
-            <button class="out" id="viewSiteBtn"><i class="fas fa-globe"></i> View Site</button>
-            <button class="out" id="adminLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
-    </div>
-    <div class="stat-grid" id="adminStats"></div>
-    <div class="admin-nav">
-        <button class="active" data-admin-tab="pending"><i class="fas fa-clock"></i> Pending Approval</button>
-        <button data-admin-tab="all"><i class="fas fa-users"></i> All Engineers</button>
-        <button data-admin-tab="contacts"><i class="fas fa-envelope-open-text"></i> Contact Log</button>
-    </div>
-    <div class="admin-tab active" id="tab-pending"></div>
-    <div class="admin-tab" id="tab-all"></div>
-    <div class="admin-tab" id="tab-contacts"></div>
-</div>
-
 <div class="container" style="padding:0 1.8rem;">
     <div class="designer-credit"><i class="fas fa-code"></i> Powered by <strong>SAMSON TECH SOLUTION</strong></div>
 </div>
@@ -508,7 +409,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
         <div>
             <h5><i class="fas fa-microchip"></i> Samson Tech Solution</h5>
             <p>Connecting Engineers with Clients<br>Kwale County, Kenya<br>
-            <i class="fas fa-phone"></i> +254 700 123 456<br>
+            <i class="fas fa-phone"></i> 0784570565<br>
             <i class="fas fa-envelope"></i> info@samsontech.co.ke</p>
         </div>
         <div>
@@ -523,132 +424,12 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
         </div>
         <div>
             <h5><i class="fas fa-compass"></i> Quick Links</h5>
-            <p><a href="#" id="footLogin">Engineer Login</a><br>
-            <a href="#publicView">Browse Engineers</a></p>
+            <p><a href="#publicView">Browse Engineers</a><br>
+            <a href="#" onclick="window.openProfile('founder');return false;">Founder Profile</a></p>
         </div>
     </div>
     <div class="footer-bottom">© 2026 Samson Tech Solution | Created by <strong>MR SAMSON RUMBA</strong> — ICT Manager</div>
 </footer>
-
-<!-- ═══════════ LOGIN MODAL (registration removed) ═══════════ -->
-<div class="modal-overlay" id="authModal">
-    <div class="modal">
-        <div class="modal-head">
-            <h3><i class="fas fa-user-lock"></i> Engineer Login</h3>
-            <button class="modal-close" data-close="authModal">✕</button>
-        </div>
-        <div class="modal-body">
-            <div class="alert" id="loginAlert"></div>
-            <div class="form-row">
-                <div class="full">
-                    <label class="field-label">Email <span class="req">*</span></label>
-                    <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com">
-                </div>
-                <div class="full">
-                    <label class="field-label">Password <span class="req">*</span></label>
-                    <input type="password" class="form-input" id="loginPassword" placeholder="••••••••">
-                </div>
-            </div>
-            <button class="btn-primary full" id="loginSubmitBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
-            <p class="form-hint" style="text-align:center;margin-top:1rem;">
-                Administrator &amp; registered engineers only. New accounts are created by the administrator.
-            </p>
-        </div>
-    </div>
-</div>
-
-<div class="modal-overlay" id="editModal">
-    <div class="modal wide">
-        <div class="modal-head">
-            <h3><i class="fas fa-edit"></i> Edit My Profile</h3>
-            <button class="modal-close" data-close="editModal">✕</button>
-        </div>
-        <div class="modal-body">
-            <div class="alert" id="editAlert"></div>
-            <div class="photo-picker">
-                <div class="photo-preview" id="editPhotoPreview"><i class="fas fa-user"></i></div>
-                <div class="pp-text"><strong>Profile Photo</strong><small>JPG or PNG (JPEG preferred)</small></div>
-                <label class="file-btn"><i class="fas fa-camera"></i> Change<input type="file" id="editPhotoInput" accept=".jpg,.jpeg,.png,image/jpeg,image/jpg,image/png" hidden></label>
-            </div>
-            <div class="photo-picker" style="flex-direction:column;align-items:stretch;">
-                <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;width:100%;">
-                    <div class="pp-text" style="flex:1;">
-                        <strong><i class="fas fa-photo-film" style="color:#f1c40f;"></i> Gallery / Showcase Media</strong>
-                        <small>Images and MP4 videos appear in the animated showcase carousel and your full profile gallery. Code-based media (<code>FOUNDER_PHOTOS</code>) also appear here.</small>
-                    </div>
-                    <label class="file-btn"><i class="fas fa-images"></i> Add Photos<input type="file" id="editGalleryInput" accept=".jpg,.jpeg,.png,.mp4,image/jpeg,image/jpg,image/png,video/mp4" multiple hidden></label>
-                </div>
-                <div id="editGalleryPreview" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;"></div>
-            </div>
-            <div class="form-row">
-                <div class="full">
-                    <label class="field-label">Full Name</label>
-                    <input type="text" class="form-input" id="editFullName">
-                </div>
-                <div>
-                    <label class="field-label">Phone</label>
-                    <input type="tel" class="form-input" id="editPhone">
-                </div>
-                <div>
-                    <label class="field-label">WhatsApp</label>
-                    <input type="tel" class="form-input" id="editWhatsapp" placeholder="Same as phone if blank">
-                </div>
-                <div>
-                    <label class="field-label">Specialty</label>
-                    <select class="form-select" id="editSpecialty">
-                        <option>Network Engineer</option>
-                        <option>Software Engineer</option>
-                        <option>Hardware Engineer</option>
-                        <option>Electrical Engineer</option>
-                        <option>Civil Engineer</option>
-                        <option>Mechanical Engineer</option>
-                        <option>Cybersecurity Specialist</option>
-                        <option>Cloud / DevOps Engineer</option>
-                        <option>Data Engineer</option>
-                        <option>ICT Trainer</option>
-                        <option>IT Professional</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="field-label">Location</label>
-                    <input type="text" class="form-input" id="editLocation">
-                </div>
-                <div class="full">
-                    <label class="field-label">Bio</label>
-                    <textarea class="form-textarea" id="editBio"></textarea>
-                </div>
-                <div>
-                    <label class="field-label">Years of Experience</label>
-                    <input type="number" class="form-input" id="editYears" min="0" max="60">
-                </div>
-                <div>
-                    <label class="field-label">Skills (comma separated)</label>
-                    <input type="text" class="form-input" id="editSkills" placeholder="Networking, Linux, CCNA">
-                </div>
-                <div>
-                    <label class="field-label">LinkedIn URL</label>
-                    <input type="url" class="form-input" id="editLinkedin" placeholder="https://linkedin.com/in/...">
-                </div>
-                <div>
-                    <label class="field-label">GitHub / Portfolio</label>
-                    <input type="url" class="form-input" id="editPortfolio" placeholder="https://github.com/...">
-                </div>
-                <div class="full">
-                    <label class="field-label">Certifications &amp; Training</label>
-                    <textarea class="form-textarea" id="editCerts" style="min-height:140px;" placeholder="Title | Period&#10;- bullet 1&#10;- bullet 2&#10;&#10;Next Cert | Period"></textarea>
-                    <p class="form-hint">Format: <code>Title | Period</code> on first line, then each bullet on a new line starting with <code>-</code>. Separate certificates with a blank line.</p>
-                </div>
-                <div class="full">
-                    <label class="field-label">Professional Experience</label>
-                    <textarea class="form-textarea" id="editExperience" style="min-height:160px;" placeholder="Role | Company | Period&#10;- bullet 1&#10;- bullet 2&#10;&#10;Next Role | Company | Period"></textarea>
-                    <p class="form-hint">Format: <code>Role | Company | Period</code> on first line, then each bullet on a new line starting with <code>-</code>. Separate roles with a blank line.</p>
-                </div>
-            </div>
-            <button class="btn-primary full" id="editSaveBtn"><i class="fas fa-save"></i> Save Changes</button>
-        </div>
-    </div>
-</div>
 
 <div class="modal-overlay" id="contactModal">
     <div class="modal">
@@ -764,22 +545,18 @@ const FOUNDER_PHOTOS = [
    CONSTANTS & FULL FOUNDER CV DATA
    ═══════════════════════════════════════════════════════════════ */
 const ENGINEERS_KEY = 'sts_engineers_v2';
-const CONTACTS_KEY  = 'sts_contacts_v2';
-const SESSION_KEY   = 'sts_session_v2';
 const ADMIN_EMAIL   = 'samson@samsontech.co.ke';
 
 const DEFAULT_FOUNDER = {
     id: 'founder',
     fullName: 'MR SAMSON RUMBA',
     email: ADMIN_EMAIL,
-    password: '48684868',
-    role: 'admin',
     isFounder: true,
     verified: true,
     photo: '',
     gallery: [],
-    phone: '+254 700 123 456',
-    whatsapp: '+254 784 570 565',
+    phone: '0784570565',
+    whatsapp: '0784570565',
     specialty: 'IT Professional',
     location: 'Msambweni, Kwale County, Kenya',
     bio: 'Results-oriented IT professional with hands-on experience across networking, system administration, and computer maintenance. Skilled in installing, configuring, and managing POS systems, property management systems, PBX telephony, CCTV, and printer infrastructure, alongside smart door lock and landline network administration. Combines strong technical troubleshooting with proven leadership, training, and staff management, working independently and efficiently to deliver reliable IT support in demanding, fast-paced environments.',
@@ -789,7 +566,7 @@ const DEFAULT_FOUNDER = {
         'Smart Door Locks','Landline Network Admin','Cisco CCNA','Cybersecurity',
         'Data Science','ICT Training','Staff Management','Troubleshooting'
     ],
-    yearsExperience: 7,
+    yearsExperience: 3,
     certifications: [
         {
             title: 'Cisco CCNA 1, CCNA 2 & CCNA 3',
@@ -845,32 +622,9 @@ const DEFAULT_FOUNDER = {
                 'Maintained company network infrastructure to minimise downtime.',
                 'Provided day-to-day IT support to staff across all departments.'
             ]
-        },
-        {
-            role: 'Attachee',
-            company: 'Quava-Tel Limited',
-            period: 'May 2021 – Aug 2021',
-            bullets: [
-                'Used AutoCAD and ArchCAD for network design and planning.',
-                'Generated network traces using Fast Reporter software.',
-                'Monitored live networks using an NMS (Network Management System) platform.',
-                'Provided in-office technical support.'
-            ]
-        },
-        {
-            role: 'Attachee',
-            company: 'Jeremiah Nyaga Technical Institute',
-            period: 'May 2019 – Aug 2019',
-            bullets: [
-                'Built and configured computer networks.',
-                'Installed computer software, including operating systems, Microsoft Office, and design applications.',
-                'Performed basic electrical installation and troubleshooting.',
-                'Carried out basic solar system installation and troubleshooting.',
-                'Diagnosed and repaired computer hardware faults.'
-            ]
         }
     ],
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/samson-kamanza-b44334203',
     portfolio: 'https://www.youtube.com/@MSAMBWENI-TVC',
     registeredAt: '2026-01-01'
 };
@@ -878,9 +632,6 @@ const DEFAULT_FOUNDER = {
 /* ═══════════════════════════════════════════════════════════════
    STATE
    ═══════════════════════════════════════════════════════════════ */
-let currentUser = null;
-let pendingEditPhoto = null;
-let pendingEditGallery = [];
 let showcaseIndex = 0;
 let showcaseTimer = null;
 let showcasePaused = false;
@@ -893,85 +644,10 @@ function initials(name){ return String(name||'?').trim().split(/\s+/).slice(0,2)
 function escapeAttr(s){ return esc(s); }
 function isVideoMedia(path){ return /\.mp4(?:[?#].*)?$/i.test(String(path||'')); }
 
-function isValidImage(file){
-    if(!file) return false;
-    const t = (file.type||'').toLowerCase();
-    const n = (file.name||'').toLowerCase();
-    return ['image/jpeg','image/jpg','image/png'].includes(t) || /\.(jpe?g|png)$/.test(n);
-}
-
-function fileToDataURL(file, maxW = 900, maxH = 900, quality = 0.85){
-    return new Promise((resolve, reject) => {
-        if(!file) return reject('No file');
-        if(!isValidImage(file)) return reject('Please upload a JPEG or PNG image.');
-        const reader = new FileReader();
-        reader.onload = e => {
-            const img = new Image();
-            img.onload = () => {
-                let w = img.width, h = img.height;
-                const scale = Math.min(1, maxW / w, maxH / h);
-                w = Math.max(1, Math.round(w * scale));
-                h = Math.max(1, Math.round(h * scale));
-                const canvas = document.createElement('canvas');
-                canvas.width = w; canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h);
-                ctx.drawImage(img, 0, 0, w, h);
-                try { resolve(canvas.toDataURL('image/jpeg', quality)); }
-                catch(err){ resolve(e.target.result); }
-            };
-            img.onerror = () => resolve(e.target.result);
-            img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-    });
-}
-
-function parseCertifications(text){
-    const blocks = String(text||'').trim().split(/\n\s*\n/).filter(Boolean);
-    const result = [];
-    blocks.forEach(block => {
-        const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
-        if(!lines.length) return;
-        const first = lines[0];
-        const pipeIdx = first.indexOf('|');
-        let title = first, period = '';
-        if(pipeIdx !== -1){ title = first.slice(0, pipeIdx).trim(); period = first.slice(pipeIdx + 1).trim(); }
-        const bullets = lines.slice(1).filter(l => /^[-•]/.test(l)).map(l => l.replace(/^[-•]\s*/, '').trim());
-        if(title) result.push({ title, period, bullets });
-    });
-    return result;
-}
-function formatCertifications(certs){
-    return (certs||[]).map(c => {
-        let out = c.title + (c.period ? ' | ' + c.period : '');
-        if(c.bullets && c.bullets.length) out += '\n' + c.bullets.map(b => '- ' + b).join('\n');
-        return out;
-    }).join('\n\n');
-}
-
-function parseExperience(text){
-    const blocks = String(text||'').trim().split(/\n\s*\n/).filter(Boolean);
-    const result = [];
-    blocks.forEach(block => {
-        const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
-        if(!lines.length) return;
-        const parts = lines[0].split('|').map(p => p.trim());
-        const role = parts[0] || '';
-        const company = parts[1] || '';
-        const period = parts[2] || '';
-        const bullets = lines.slice(1).filter(l => /^[-•]/.test(l)).map(l => l.replace(/^[-•]\s*/, '').trim());
-        if(role) result.push({ role, company, period, bullets });
-    });
-    return result;
-}
-function formatExperience(exp){
-    return (exp||[]).map(e => {
-        let out = `${e.role} | ${e.company} | ${e.period}`;
-        if(e.bullets && e.bullets.length) out += '\n' + e.bullets.map(b => '- ' + b).join('\n');
-        return out;
-    }).join('\n\n');
+function normalizeWa(num){
+    let n = String(num || '').replace(/[^\d]/g, '');
+    if(n.startsWith('0')) n = '254' + n.slice(1);
+    return n;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1013,32 +689,6 @@ function getEngineers(){
         founder.gallery = FOUNDER_PHOTOS.filter(Boolean).slice();
         return [founder];
     }
-}
-function setEngineers(list){ localStorage.setItem(ENGINEERS_KEY, JSON.stringify(list)); }
-
-function getContacts(){ try{ return JSON.parse(localStorage.getItem(CONTACTS_KEY)||'[]'); }catch(e){ return []; } }
-function setContacts(list){ localStorage.setItem(CONTACTS_KEY, JSON.stringify(list)); }
-function logContact(entry){ const l = getContacts(); l.push(Object.assign({}, entry, { at: new Date().toISOString() })); setContacts(l); }
-
-function saveSession(u){ try{ localStorage.setItem(SESSION_KEY, JSON.stringify({ id:u.id, email:u.email, role:u.role })); }catch(e){} }
-function clearSession(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} }
-function loadSession(){
-    try {
-        const raw = localStorage.getItem(SESSION_KEY);
-        if(!raw) return null;
-        const s = JSON.parse(raw);
-        return getEngineers().find(e => e.email.toLowerCase() === s.email.toLowerCase()) || null;
-    } catch(e){ return null; }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   AUTH (login only — no self-registration)
-   ═══════════════════════════════════════════════════════════════ */
-function login(email, password){
-    const u = getEngineers().find(x => x.email.toLowerCase() === email.toLowerCase());
-    if(!u) return { ok:false, msg:'No account found with that email.' };
-    if(u.password !== password) return { ok:false, msg:'Incorrect password.' };
-    return { ok:true, user:u };
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1086,11 +736,9 @@ function renderDirectory(){
         return;
     }
     grid.innerHTML = list.map(e => {
-        const isOwn = currentUser && currentUser.email === e.email;
         const photo = e.photo ? `<img src="${escapeAttr(e.photo)}" alt="">` : esc(initials(e.fullName));
         const badges = [];
         if(e.verified) badges.push(`<span class="eng-badge verified"><i class="fas fa-check-circle"></i> Verified</span>`);
-        if(isOwn) badges.push(`<span class="eng-badge you"><i class="fas fa-user"></i> You</span>`);
         const skills = (e.skills||[]).slice(0,4).map(s => `<span class="skill-chip">${esc(s)}</span>`).join('');
         return `
         <div class="eng-card">
@@ -1109,9 +757,7 @@ function renderDirectory(){
                     <span><i class="fas fa-calendar"></i> Joined ${esc(e.registeredAt||'—')}</span>
                 </div>
                 <div class="eng-actions">
-                    ${isOwn
-                        ? `<button class="eng-btn eng-btn-edit" onclick="openEditProfile()"><i class="fas fa-edit"></i> Edit My Profile</button>`
-                        : `<button class="eng-btn eng-btn-contact" onclick="openContact('${escapeAttr(e.id)}')"><i class="fas fa-paper-plane"></i> Contact</button>`}
+                    <button class="eng-btn eng-btn-contact" onclick="openContact('${escapeAttr(e.id)}')"><i class="fas fa-paper-plane"></i> Contact</button>
                 </div>
             </div>
         </div>`;
@@ -1185,163 +831,7 @@ function closeModal(id){ document.getElementById(id).classList.remove('active');
 document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
 document.querySelectorAll('.modal-overlay').forEach(ov => ov.addEventListener('click', e => { if(e.target === ov) ov.classList.remove('active'); }));
 
-document.getElementById('openAuthBtn').addEventListener('click', () => openModal('authModal'));
 document.getElementById('heroBrowseBtn').addEventListener('click', () => document.getElementById('publicView').scrollIntoView({behavior:'smooth'}));
-document.getElementById('footLogin').addEventListener('click', e => { e.preventDefault(); openModal('authModal'); });
-
-document.getElementById('loginSubmitBtn').addEventListener('click', () => {
-    const alertEl = document.getElementById('loginAlert');
-    alertEl.className = 'alert'; alertEl.textContent = '';
-    const email = document.getElementById('loginEmail').value.trim();
-    const pwd = document.getElementById('loginPassword').value;
-    if(!email || !pwd){ alertEl.className = 'alert error'; alertEl.textContent = 'Enter email and password.'; return; }
-    const res = login(email, pwd);
-    if(!res.ok){ alertEl.className = 'alert error'; alertEl.textContent = res.msg; return; }
-    currentUser = res.user; saveSession(res.user); closeModal('authModal'); clearAuthForm(); onLoginSuccess(res.user);
-});
-
-function clearAuthForm(){
-    document.getElementById('loginEmail').value = '';
-    document.getElementById('loginPassword').value = '';
-}
-
-function onLoginSuccess(user){
-    if(user.role === 'admin'){
-        document.getElementById('publicView').style.display = 'none';
-        document.getElementById('adminPanel').classList.add('active');
-        document.getElementById('adminName').textContent = user.fullName;
-        document.getElementById('adminAvatar').innerHTML = user.photo ? `<img src="${escapeAttr(user.photo)}">` : esc(initials(user.fullName));
-        renderAdminPanel();
-    } else {
-        document.getElementById('adminPanel').classList.remove('active');
-        document.getElementById('publicView').style.display = 'block';
-        document.getElementById('signedBar').style.display = 'flex';
-        document.getElementById('signedName').textContent = user.fullName;
-        document.getElementById('signedSub').textContent = user.specialty + ' • ' + (user.verified ? '✅ Verified' : '⏳ Pending verification');
-        document.getElementById('signedAvatar').innerHTML = user.photo ? `<img src="${escapeAttr(user.photo)}">` : esc(initials(user.fullName));
-        renderDirectory();
-    }
-    renderStats(); renderFounder(); renderShowcase();
-}
-
-function logout(){
-    currentUser = null; clearSession();
-    document.getElementById('signedBar').style.display = 'none';
-    document.getElementById('adminPanel').classList.remove('active');
-    document.getElementById('publicView').style.display = 'block';
-    renderStats(); renderDirectory(); renderFounder(); renderShowcase();
-    window.scrollTo({top:0, behavior:'smooth'});
-}
-document.getElementById('logoutBtn').addEventListener('click', logout);
-document.getElementById('adminLogoutBtn').addEventListener('click', logout);
-document.getElementById('viewSiteBtn').addEventListener('click', () => {
-    document.getElementById('adminPanel').classList.remove('active');
-    document.getElementById('publicView').style.display = 'block';
-    renderDirectory(); renderShowcase();
-    window.scrollTo({top:0, behavior:'smooth'});
-});
-
-function renderGalleryPreview(){
-    const wrap = document.getElementById('editGalleryPreview');
-    if(!wrap) return;
-    if(!pendingEditGallery.length){
-        wrap.innerHTML = '<small style="color:#7b9a8e;">No gallery photos yet. Click "Add Photos" to upload JPEG images.</small>';
-        return;
-    }
-    wrap.innerHTML = pendingEditGallery.map((src,i) => `
-        <div style="position:relative;">
-            <img src="${src}" style="width:80px;height:80px;object-fit:cover;border-radius:10px;border:2px solid #e0ece6;">
-            <button type="button" onclick="removeGalleryPhoto(${i})" title="Remove" style="position:absolute;top:-6px;right:-6px;background:#e74c3c;color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.7rem;display:flex;align-items:center;justify-content:center;">✕</button>
-        </div>`).join('');
-}
-window.removeGalleryPhoto = function(i){ pendingEditGallery.splice(i,1); renderGalleryPreview(); };
-
-window.openEditProfile = function(){
-    if(!currentUser) return;
-    const u = currentUser;
-    document.getElementById('editFullName').value = u.fullName || '';
-    document.getElementById('editPhone').value = u.phone || '';
-    document.getElementById('editWhatsapp').value = u.whatsapp || '';
-    document.getElementById('editSpecialty').value = u.specialty || 'Other';
-    document.getElementById('editLocation').value = u.location || '';
-    document.getElementById('editBio').value = u.bio || '';
-    document.getElementById('editYears').value = u.yearsExperience || '';
-    document.getElementById('editSkills').value = (u.skills||[]).join(', ');
-    document.getElementById('editLinkedin').value = u.linkedin || '';
-    document.getElementById('editPortfolio').value = u.portfolio || '';
-    document.getElementById('editCerts').value = formatCertifications(u.certifications||[]);
-    document.getElementById('editExperience').value = formatExperience(u.experience||[]);
-    document.getElementById('editPhotoPreview').innerHTML = u.photo ? `<img src="${escapeAttr(u.photo)}">` : '<i class="fas fa-user"></i>';
-    pendingEditPhoto = null;
-    pendingEditGallery = (u.gallery || []).slice();
-    renderGalleryPreview();
-    document.getElementById('editAlert').className = 'alert';
-    openModal('editModal');
-};
-
-document.getElementById('editPhotoInput').addEventListener('change', e => {
-    const f = e.target.files?.[0]; if(!f) return;
-    if(!isValidImage(f)){ alert('Please upload a JPEG or PNG image.'); e.target.value=''; return; }
-    fileToDataURL(f, 500, 500, 0.85).then(d => {
-        pendingEditPhoto = d;
-        document.getElementById('editPhotoPreview').innerHTML = `<img src="${d}">`;
-    }).catch(err => alert(err));
-});
-
-document.getElementById('editGalleryInput').addEventListener('change', async e => {
-    const files = Array.from(e.target.files || []);
-    for(const f of files){
-        if(!isValidImage(f)){ alert(`Skipping "${f.name}" — only JPEG/PNG allowed.`); continue; }
-        try { const d = await fileToDataURL(f, 900, 900, 0.82); pendingEditGallery.push(d); }
-        catch(err){ console.warn(err); }
-    }
-    renderGalleryPreview();
-    e.target.value = '';
-});
-
-document.getElementById('editSaveBtn').addEventListener('click', () => {
-    if(!currentUser) return;
-    const alertEl = document.getElementById('editAlert');
-    const fullName = document.getElementById('editFullName').value.trim();
-    const phone = document.getElementById('editPhone').value.trim();
-    const bio = document.getElementById('editBio').value.trim();
-    const specialty = document.getElementById('editSpecialty').value;
-    const location = document.getElementById('editLocation').value.trim();
-    if(!fullName || !phone || !bio || !specialty || !location){
-        alertEl.className = 'alert error'; alertEl.textContent = 'Name, phone, bio, specialty and location are required.'; return;
-    }
-    const users = getEngineers();
-    const idx = users.findIndex(u => u.email === currentUser.email);
-    if(idx === -1) return;
-
-    /* Preserve code-based photos while saving */
-    const codePhotos = FOUNDER_PHOTOS.filter(Boolean);
-    let saveGallery = pendingEditGallery.slice();
-    codePhotos.forEach(p => { if(p && !saveGallery.includes(p)) saveGallery.unshift(p); });
-
-    users[idx].fullName = fullName;
-    users[idx].phone = phone;
-    users[idx].whatsapp = document.getElementById('editWhatsapp').value.trim() || phone;
-    users[idx].specialty = specialty;
-    users[idx].location = location;
-    users[idx].bio = bio;
-    users[idx].yearsExperience = parseInt(document.getElementById('editYears').value, 10) || 0;
-    users[idx].skills = document.getElementById('editSkills').value.split(',').map(s => s.trim()).filter(Boolean);
-    users[idx].linkedin = document.getElementById('editLinkedin').value.trim();
-    users[idx].portfolio = document.getElementById('editPortfolio').value.trim();
-    users[idx].certifications = parseCertifications(document.getElementById('editCerts').value);
-    users[idx].experience = parseExperience(document.getElementById('editExperience').value);
-    users[idx].gallery = saveGallery;
-    if(pendingEditPhoto){ users[idx].photo = pendingEditPhoto; pendingEditPhoto = null; }
-    setEngineers(users);
-    currentUser = users[idx];
-    saveSession(currentUser);
-    alertEl.className = 'alert success'; alertEl.textContent = '✅ Profile updated!';
-    setTimeout(() => { closeModal('editModal'); onLoginSuccess(currentUser); }, 800);
-});
-
-document.getElementById('editProfileBtn').addEventListener('click', () => window.openEditProfile());
-document.getElementById('adminEditBtn').addEventListener('click', () => window.openEditProfile());
 
 window.openProfile = function(id){
     const f = getEngineers().find(x => x.id === id);
@@ -1362,6 +852,14 @@ window.openProfile = function(id){
             <div class="exp-period">${esc(ex.period)}</div>
             ${(ex.bullets||[]).length ? `<ul>${ex.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
         </div>`).join('');
+    const links = (f.linkedin || f.portfolio) ? `
+        <div class="profile-section">
+            <h4><i class="fas fa-link"></i> Connect</h4>
+            <div class="eng-skills">
+                ${f.linkedin ? `<a class="skill-chip" href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ''}
+                ${f.portfolio ? `<a class="skill-chip" href="${escapeAttr(f.portfolio)}" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Portfolio / YouTube</a>` : ''}
+            </div>
+        </div>` : '';
     const gallery = (f.gallery||[]).length ? `
         <div class="profile-section">
             <h4><i class="fas fa-images"></i> Photo Gallery</h4>
@@ -1386,6 +884,7 @@ window.openProfile = function(id){
         </div>
         ${f.bio ? `<div class="profile-section"><h4><i class="fas fa-user"></i> About</h4><p>${esc(f.bio)}</p></div>` : ''}
         ${skills ? `<div class="profile-section"><h4><i class="fas fa-tools"></i> Skills &amp; Expertise</h4><div class="eng-skills">${skills}</div></div>` : ''}
+        ${links}
         ${certs ? `<div class="profile-section"><h4><i class="fas fa-certificate"></i> Certifications &amp; Training</h4>${certs}</div>` : ''}
         ${experience ? `<div class="profile-section"><h4><i class="fas fa-briefcase"></i> Professional Experience</h4>${experience}</div>` : ''}
         ${gallery}
@@ -1405,11 +904,11 @@ window.openContact = function(id){
             <div class="loc"><i class="fas fa-location-dot"></i> ${esc(e.location||'—')}</div>
         </div>`;
     const cleanPhone = String(e.phone||'').replace(/[^\d+]/g,'');
-    const cleanWa = String(e.whatsapp || e.phone || '').replace(/[^\d+]/g,'').replace(/^\+/,'');
+    const waNumber = normalizeWa(e.whatsapp || e.phone || '');
     document.getElementById('contactButtons').innerHTML = `
         <a class="contact-btn call" href="tel:${escapeAttr(cleanPhone)}"><i class="fas fa-phone"></i> Call</a>
         <a class="contact-btn email" href="mailto:${escapeAttr(e.email)}"><i class="fas fa-envelope"></i> Email</a>
-        <a class="contact-btn whatsapp" href="https://wa.me/${escapeAttr(cleanWa)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>`;
+        <a class="contact-btn whatsapp" href="https://wa.me/${escapeAttr(waNumber)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>`;
     window.__contactTarget = e;
     ['msgName','msgEmail','msgPhone','msgBody'].forEach(fid => document.getElementById(fid).value = '');
     openModal('contactModal');
@@ -1425,95 +924,8 @@ document.getElementById('sendMessageBtn').addEventListener('click', () => {
     const subject = `New Contact Request via Samson Tech — from ${name}`;
     const fullBody = `Hi ${e.fullName},\n\nYou received a new contact request on Samson Tech Solution.\n\nFROM:\n   Name  : ${name}\n   Email : ${email}\n   Phone : ${phone || '—'}\n\nMESSAGE:\n${body}\n\n—\nSent via SamsonTech.co.ke Contact Form`;
     window.location.href = `mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
-    logContact({ engineerName:e.fullName, engineerEmail:e.email, fromName:name, fromEmail:email, fromPhone:phone, message:body });
     closeModal('contactModal');
 });
-
-document.querySelectorAll('.admin-nav button').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('.admin-nav button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-        document.getElementById('tab-' + btn.dataset.adminTab).classList.add('active');
-    });
-});
-
-function renderAdminPanel(){
-    const engineers = getEngineers();
-    const contacts = getContacts();
-    const pending = engineers.filter(e => !e.verified && !e.isFounder).length;
-    document.getElementById('adminStats').innerHTML = `
-        <div class="stat-card blue"><div class="number">${engineers.length}</div><div class="label">Total Engineers</div></div>
-        <div class="stat-card gold"><div class="number">${engineers.filter(e => e.verified).length}</div><div class="label">Verified</div></div>
-        <div class="stat-card red"><div class="number">${pending}</div><div class="label">Pending Approval</div></div>
-        <div class="stat-card"><div class="number">${contacts.length}</div><div class="label">Contact Requests</div></div>`;
-
-    const pendingList = engineers.filter(e => !e.verified && !e.isFounder);
-    document.getElementById('tab-pending').innerHTML = `
-        <div class="table-wrap">
-            <h4 style="margin-bottom:.8rem;color:#0a3b2f;">⏳ Pending Approval (${pendingList.length})</h4>
-            <table><thead><tr><th>Engineer</th><th>Specialty</th><th>Location</th><th>Registered</th><th>Actions</th></tr></thead>
-            <tbody>
-            ${pendingList.length ? pendingList.map(e => `
-                <tr>
-                    <td><div class="user-cell"><div class="avatar-tbl">${e.photo?`<img src="${escapeAttr(e.photo)}">`:esc(initials(e.fullName))}</div>
-                        <div><strong>${esc(e.fullName)}</strong><br><small style="color:#7b9a8e;">${esc(e.email)}</small></div></div></td>
-                    <td>${esc(e.specialty)}</td><td>${esc(e.location)}</td><td>${esc(e.registeredAt)}</td>
-                    <td>
-                        <button class="btn-primary" style="padding:6px 14px;font-size:.75rem;" onclick="verifyEngineer('${escapeAttr(e.id)}')"><i class="fas fa-check"></i> Verify</button>
-                        <button class="btn-danger" style="padding:6px 12px;font-size:.75rem;" onclick="removeEngineer('${escapeAttr(e.id)}')"><i class="fas fa-trash"></i></button>
-                    </td>
-                </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:#7b9a8e;padding:1.5rem;">✅ No pending engineers</td></tr>`}
-            </tbody></table></div>`;
-
-    document.getElementById('tab-all').innerHTML = `
-        <div class="table-wrap">
-            <h4 style="margin-bottom:.8rem;color:#0a3b2f;">👥 All Engineers (${engineers.length})</h4>
-            <table><thead><tr><th>Engineer</th><th>Specialty</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody>
-            ${engineers.map(e => `
-                <tr>
-                    <td><div class="user-cell"><div class="avatar-tbl">${e.photo?`<img src="${escapeAttr(e.photo)}">`:esc(initials(e.fullName))}</div>
-                        <div><strong>${esc(e.fullName)}</strong><br><small style="color:#7b9a8e;">${esc(e.email)}</small></div></div></td>
-                    <td>${esc(e.specialty)}</td><td>${esc(e.location)}</td>
-                    <td>
-                        ${e.isFounder ? '<span class="badge admin"><i class="fas fa-crown"></i> Founder</span>' : ''}
-                        ${e.verified ? '<span class="badge verified"><i class="fas fa-check-circle"></i> Verified</span>' : '<span class="badge pending"><i class="fas fa-clock"></i> Pending</span>'}
-                    </td>
-                    <td>
-                        ${e.isFounder ? '<em style="color:#7b9a8e;font-size:.78rem;">Protected</em>' : `
-                            ${!e.verified ? `<button class="btn-primary" style="padding:5px 12px;font-size:.72rem;" onclick="verifyEngineer('${escapeAttr(e.id)}')"><i class="fas fa-check"></i></button>` : ''}
-                            <button class="btn-danger" style="padding:5px 12px;font-size:.72rem;" onclick="removeEngineer('${escapeAttr(e.id)}')"><i class="fas fa-trash"></i></button>`}
-                    </td>
-                </tr>`).join('')}
-            </tbody></table></div>`;
-
-    document.getElementById('tab-contacts').innerHTML = `
-        <div class="table-wrap">
-            <h4 style="margin-bottom:.8rem;color:#0a3b2f;">📧 Contact Requests (${contacts.length})</h4>
-            <table><thead><tr><th>Engineer</th><th>From</th><th>Message</th><th>Date</th></tr></thead>
-            <tbody>
-            ${contacts.length ? contacts.slice().reverse().map(c => `
-                <tr>
-                    <td><strong>${esc(c.engineerName)}</strong><br><small>${esc(c.engineerEmail)}</small></td>
-                    <td><strong>${esc(c.fromName)}</strong><br><small>${esc(c.fromEmail)}${c.fromPhone?'<br>'+esc(c.fromPhone):''}</small></td>
-                    <td style="max-width:320px;"><small>${esc(c.message)}</small></td>
-                    <td><small>${new Date(c.at).toLocaleString('en-GB')}</small></td>
-                </tr>`).join('') : `<tr><td colspan="4" style="text-align:center;color:#7b9a8e;padding:1.5rem;">No contact requests yet</td></tr>`}
-            </tbody></table></div>`;
-}
-
-window.verifyEngineer = function(id){
-    const users = getEngineers(); const idx = users.findIndex(e => e.id === id);
-    if(idx === -1) return;
-    users[idx].verified = true; setEngineers(users);
-    renderAdminPanel(); renderStats(); renderDirectory();
-};
-window.removeEngineer = function(id){
-    if(!confirm('Remove this engineer permanently?')) return;
-    const users = getEngineers().filter(e => e.id !== id);
-    setEngineers(users); renderAdminPanel(); renderStats(); renderDirectory(); renderSpecFilter();
-};
 
 function startClock(){
     function tick(){
@@ -1549,9 +961,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const f = getEngineers().find(x => x.isFounder);
         if(f) window.openProfile(f.id);
     });
-
-    const u = loadSession();
-    if(u){ currentUser = u; onLoginSuccess(u); }
 });
 </script>
 </body>
