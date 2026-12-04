@@ -111,9 +111,11 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9 0%
 .btn-dashboard { background: linear-gradient(135deg, #3498db, #2980b9); color: #fff; box-shadow: 0 4px 16px rgba(52,152,219,.4); }
 .btn-dashboard:hover { box-shadow: 0 8px 24px rgba(52,152,219,.55); }
 
+.btn-admin { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: #fff; box-shadow: 0 4px 16px rgba(155,89,182,.4); }
+.btn-admin:hover { box-shadow: 0 8px 24px rgba(155,89,182,.55); }
+
 .btn-logout { background: #e74c3c; color: #fff; box-shadow: 0 4px 16px rgba(231,76,60,.4); }
 .btn-logout:hover { box-shadow: 0 8px 24px rgba(231,76,60,.55); }
-
 
 /* ═══════════ HERO ═══════════ */
 .hero{position:relative;background:linear-gradient(135deg,#0a3b2f 0%,#1b6d5e 50%,#0e4d3e 100%);padding:3rem 2rem;box-shadow:0 12px 28px rgba(0,0,0,.18);border-bottom:4px solid #f1c40f;overflow:hidden;}
@@ -292,10 +294,22 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
 .social-icons a.li:hover{background:#0a66c2;color:#fff;}
 .footer-bottom{text-align:center;margin-top:1.8rem;padding-top:1rem;border-top:1px solid #2c7a5e;font-size:.82rem;max-width:1400px;margin-left:auto;margin-right:auto;}
 
-/* ═══════════ DASHBOARD SPECIFIC ═══════════ */
+/* ═══════════ DASHBOARD & ADMIN SPECIFIC ═══════════ */
 .dash-header{display:flex;align-items:center;gap:1.5rem;padding-bottom:1.5rem;border-bottom:2px solid #e8f0ec;margin-bottom:1.5rem;flex-wrap:wrap;}
 .dash-avatar{width:100px;height:100px;border-radius:50%;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#1b6d5e;overflow:hidden;border:4px solid #2ecc71;flex-shrink:0;}
 .dash-avatar img{width:100%;height:100%;object-fit:cover;}
+
+/* Admin Table Styles */
+.admin-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:0.85rem;}
+.admin-table th{background:#f0f7f4; color:#0a3b2f; padding:10px; text-align:left; border-bottom:2px solid #cde6dc; font-weight:800;}
+.admin-table td{padding:10px; border-bottom:1px solid #e0ece6; vertical-align:middle;}
+.admin-table tr:hover{background:#fafffe;}
+.admin-actions{display:flex; gap:6px; flex-wrap:wrap;}
+.admin-btn{padding:6px 12px; border-radius:6px; border:none; font-weight:700; font-size:0.75rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-family:inherit; color:#fff;}
+.admin-btn-verify{background:#3498db;}
+.admin-btn-edit{background:#f39c12;}
+.admin-btn-delete{background:#e74c3c;}
+.admin-btn-reset{background:#9b59b6;}
 
 /* ═══════════ RESPONSIVE ═══════════ */
 @media (max-width:1100px){
@@ -339,6 +353,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     .modal-head h3{font-size:.92rem;}
     .showcase-nav{width:36px;height:36px;font-size:.85rem;}
     .form-row{grid-template-columns:1fr;}
+    .admin-table th, .admin-table td{padding:6px; font-size:0.75rem;}
 }
 </style>
 </head>
@@ -349,7 +364,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     <div class="stripe stripe4"></div><div class="stripe stripe5"></div>
 </div>
 
-<!-- ═══════════ TOP BANNER WITH LIVE CLOCK ═══════════ -->
+<!-- ═══════════ TOP BANNER ═══════════ -->
 <div class="topbar">
     <div class="topbar-inner">
         <div class="topbar-left">
@@ -360,9 +375,8 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
         </div>
         <div class="topbar-right">
             
-            <!-- NEW: Direct Action Buttons (No Dropdown) -->
+            <!-- DYNAMIC AUTH BUTTONS -->
             <div id="authMenu" style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-                <!-- Injected by JS -->
                 <button class="auth-btn btn-login" onclick="openAuthModal('login')"><i class="fas fa-sign-in-alt"></i> Login</button>
                 <button class="auth-btn btn-register" onclick="openAuthModal('register')"><i class="fas fa-user-plus"></i> Register</button>
             </div>
@@ -587,7 +601,7 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     </div>
 </div>
 
-<!-- ═══════════ DASHBOARD MODAL ═══════════ -->
+<!-- ═══════════ DASHBOARD MODAL (For Logged-in Engineer to edit self) ═══════════ -->
 <div class="modal-overlay" id="dashModal">
     <div class="modal wide">
         <div class="modal-head">
@@ -629,6 +643,35 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     </div>
 </div>
 
+<!-- ═══════════ ADMIN MODAL (For Founder to manage ALL engineers) ═══════════ -->
+<div class="modal-overlay" id="adminModal">
+    <div class="modal wide">
+        <div class="modal-head" style="background:linear-gradient(135deg,#4a235a,#6c3483);">
+            <h3><i class="fas fa-user-shield"></i> Admin Panel</h3>
+            <button class="modal-close" data-close="adminModal">✕</button>
+        </div>
+        <div class="modal-body" style="padding:1rem;">
+            <div style="background:#fff3cd; color:#856404; padding:10px; border-radius:8px; margin-bottom:15px; font-size:0.85rem; font-weight:600; border-left:4px solid #ffc107;">
+                <i class="fas fa-info-circle"></i> Note: Passwords are securely encrypted and cannot be viewed. Use the "Reset Pass" button to email the engineer a link to change their password.
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="admin-table" id="adminTable">
+                    <thead>
+                        <tr>
+                            <th>Engineer Details</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ═══════════ SUPABASE LIBRARY ═══════════ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -660,7 +703,7 @@ const FOUNDER_PHOTOS = [
    CONSTANTS & FOUNDER CV DATA
    ═══════════════════════════════════════════════════════════════════════ */
 const ENGINEERS_KEY    = 'sts_engineers_v4';
-const ADMIN_EMAIL      = 'samson@samsontech.co.ke';
+const ADMIN_EMAIL      = 'kamanzasam7@gmail.com'; // Admin Email
 const FOUNDER_PHONE    = '0784570565';
 const FOUNDER_WHATSAPP = '0784570565';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/samson-kamanza-b44334203';
@@ -669,7 +712,7 @@ const FOUNDER_YEARS    = 3;
 const DEFAULT_FOUNDER = {
     id: 'founder',
     fullName: 'MR SAMSON RUMBA',
-    email: ADMIN_EMAIL,
+    email: 'samson@samsontech.co.ke',
     isFounder: true,
     verified: true,
     photo: '',
@@ -780,6 +823,7 @@ let showcasePaused = false;
 let engineersCache = [];
 let currentUser = null; 
 let currentProfile = null;
+let adminEditTargetId = null; // Used when admin edits someone else
 
 /* ═══════════════════════════════════════════════════════════════════════
    HELPERS
@@ -941,8 +985,11 @@ window.openAuthModal = function(view) {
 
 function updateAuthUI() {
     const menu = document.getElementById('authMenu');
+    const isAdmin = currentUser && currentUser.email === ADMIN_EMAIL;
+
     if (currentUser && currentProfile) {
         menu.innerHTML = `
+            ${isAdmin ? `<button class="auth-btn btn-admin" onclick="openAdminDashboard()"><i class="fas fa-user-shield"></i> Admin Panel</button>` : ''}
             <button class="auth-btn btn-dashboard" onclick="openDashboard()"><i class="fas fa-edit"></i> Edit Profile</button>
             <button class="auth-btn btn-logout" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Logout</button>
         `;
@@ -1062,10 +1109,12 @@ function signOut() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   DASHBOARD & EDITING LOGIC
+   DASHBOARD & EDITING LOGIC (For the logged in user)
    ═══════════════════════════════════════════════════════════════════════ */
 window.openDashboard = function() {
     if (!currentProfile) { alert('No profile found. Please contact admin.'); return; }
+    
+    adminEditTargetId = null; // Reset admin edit state
     
     const avatarEl = document.getElementById('dashAvatar');
     avatarEl.innerHTML = currentProfile.photo ? `<img src="${currentProfile.photo}">` : initials(currentProfile.full_name);
@@ -1098,18 +1147,24 @@ document.getElementById('editProfileForm').addEventListener('submit', async (e) 
     }
 
     const skillsArray = document.getElementById('editSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+    
+    // Determine if Admin is editing someone else or user editing themselves
+    const isAdminEdit = adminEditTargetId !== null;
+    const queryField = isAdminEdit ? 'id' : 'user_id';
+    const queryValue = isAdminEdit ? adminEditTargetId : currentUser.id;
 
     const { error } = await supabaseClient.from(TABLE).update({
         bio: document.getElementById('editBio').value,
         skills: skillsArray,
         photo: photoUrl
-    }).eq('user_id', currentUser.id);
+    }).eq(queryField, queryValue);
 
     if (error) alert('Error updating profile: ' + error.message);
     else {
         alert('Profile updated successfully!');
         await loadEngineersFromSupabase();
         renderDirectory();
+        if(isAdminEdit) renderAdminTable(); // update admin table if open
         closeModal('dashModal');
     }
     btn.textContent = 'Save Changes'; btn.disabled = false;
@@ -1119,6 +1174,110 @@ window.notifyAdminWhatsApp = function() {
     if (!currentProfile) return;
     const msg = `Hello Admin, please verify my profile on Samson Tech. My name is ${currentProfile.full_name}.`;
     window.open(`https://wa.me/254784570565?text=${encodeURIComponent(msg)}`, '_blank');
+};
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ADMIN PANEL LOGIC
+   ═══════════════════════════════════════════════════════════════════════ */
+window.openAdminDashboard = function() {
+    renderAdminTable();
+    document.getElementById('adminModal').classList.add('active');
+};
+
+function renderAdminTable() {
+    const tbody = document.getElementById('adminTableBody');
+    // Filter out the founder so admin doesn't delete themselves
+    const list = getEngineers().filter(e => !e.isFounder); 
+    
+    if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:20px;">No engineers registered yet.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = list.map(e => `
+        <tr>
+            <td>
+                <strong>${esc(e.fullName)}</strong><br>
+                <span style="font-size:0.7rem; color:#7b9a8e;">${esc(e.email)}</span><br>
+                <span style="font-size:0.7rem; color:#2ecc71;">${esc(e.specialty)}</span>
+            </td>
+            <td>
+                ${e.verified 
+                    ? '<span style="color:#065f46; font-weight:800; font-size:0.75rem;"><i class="fas fa-check-circle"></i> Verified</span>' 
+                    : '<span style="color:#e74c3c; font-weight:800; font-size:0.75rem;"><i class="fas fa-times-circle"></i> Unverified</span>'}
+            </td>
+            <td>
+                <div class="admin-actions">
+                    <button class="admin-btn admin-btn-verify" onclick="adminToggleVerify('${e.id}', ${e.verified})">
+                        <i class="fas fa-check"></i> ${e.verified ? 'Unverify' : 'Verify'}
+                    </button>
+                    <button class="admin-btn admin-btn-edit" onclick="adminEditProfile('${e.id}')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="admin-btn admin-btn-reset" onclick="adminResetPassword('${e.email}')">
+                        <i class="fas fa-key"></i> Reset Pass
+                    </button>
+                    <button class="admin-btn admin-btn-delete" onclick="adminDeleteProfile('${e.id}', '${esc(e.fullName)}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+}
+
+window.adminToggleVerify = async function(id, currentStatus) {
+    const btn = event.target.closest('button');
+    btn.textContent = 'Wait...';
+    const { error } = await supabaseClient.from(TABLE).update({ verified: !currentStatus }).eq('id', id);
+    if (error) alert('Error: ' + error.message);
+    else {
+        await loadEngineersFromSupabase();
+        renderDirectory(); 
+        renderAdminTable(); 
+    }
+};
+
+window.adminResetPassword = async function(email) {
+    if (!confirm(`Send a password reset email to ${email}?`)) return;
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.href 
+    });
+    if (error) alert('Error sending reset email: ' + error.message);
+    else alert(`Password reset email sent to ${email}! They can click the link to set a new password.`);
+};
+
+window.adminDeleteProfile = async function(id, name) {
+    if (!confirm(`Are you sure you want to DELETE ${name}?\nThis removes them from the website directory and prevents them from logging in.`)) return;
+    
+    const { error } = await supabaseClient.from(TABLE).delete().eq('id', id);
+    if (error) {
+        alert('Error deleting: ' + error.message);
+    } else {
+        alert(`${name} has been deleted from the directory.`);
+        await loadEngineersFromSupabase();
+        renderDirectory(); 
+        renderAdminTable(); 
+    }
+};
+
+window.adminEditProfile = function(id) {
+    const target = getEngineers().find(e => e.id === id);
+    if(!target) return;
+    
+    adminEditTargetId = id; // Set flag
+    
+    // Populate the dashboard modal with the target's data
+    const avatarEl = document.getElementById('dashAvatar');
+    avatarEl.innerHTML = target.photo ? `<img src="${target.photo}">` : initials(target.fullName);
+    document.getElementById('dashName').textContent = target.fullName;
+    document.getElementById('dashSpec').textContent = target.specialty;
+    document.getElementById('dashEmail').textContent = target.email;
+    document.getElementById('editBio').value = target.bio || '';
+    document.getElementById('editSkills').value = Array.isArray(target.skills) ? target.skills.join(', ') : '';
+    
+    // Open the dashboard modal over the admin modal
+    document.getElementById('dashModal').classList.add('active');
 };
 
 /* ═══════════════════════════════════════════════════════════════════════
