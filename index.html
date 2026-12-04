@@ -477,12 +477,24 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     </div>
 </div>
 
+<!-- ═══════════ SUPABASE LIBRARY ═══════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+/* ═══════════════════════════════════════════════════════════════════════
+   SUPABASE CLIENT
+   ═══════════════════════════════════════════════════════════════════════ */
+const SUPABASE_URL = 'https://jakyaaelrojppuzssvvg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TFGWuiTdQntDrfcgJKqmHg_5FGNMs6g';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const TABLE = 'engineers';
+
 /* ═══════════════════════════════════════════════════════════════════════
    ★★★  ADD YOUR PHOTOS HERE  ★★★
    Save JPEG/PNG files in the SAME FOLDER as this HTML file and list them.
+   To store in Supabase Storage instead, upload to a public bucket and
+   swap each string for the public URL.
    ═══════════════════════════════════════════════════════════════════════ */
-
 const FOUNDER_PROFILE_PHOTO = 'myvc1.jpg';
 
 const FOUNDER_PHOTOS = [
@@ -495,12 +507,11 @@ const FOUNDER_PHOTOS = [
     'po14.jpg.jpg','po16.jpg.jpg','wsp1.png','wsp2.jpg','wsp3.png','wsp4.jpg'
 ];
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════
    CONSTANTS & FOUNDER CV DATA
-   ═══════════════════════════════════════════════════════════════ */
-const ENGINEERS_KEY = 'sts_engineers_v4';   /* bumped to force fresh seed */
-const ADMIN_EMAIL   = 'samson@samsontech.co.ke';
-
+   ═══════════════════════════════════════════════════════════════════════ */
+const ENGINEERS_KEY    = 'sts_engineers_v4';
+const ADMIN_EMAIL      = 'samson@samsontech.co.ke';
 const FOUNDER_PHONE    = '0784570565';
 const FOUNDER_WHATSAPP = '0784570565';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/samson-kamanza-b44334203';
@@ -541,8 +552,8 @@ const DEFAULT_FOUNDER = {
                 'Learned how WANs, VPNs, and network automation work.'
             ]
         },
-        { title: 'Cybersecurity', period: '2025', bullets: [] },
-        { title: 'Data Science', period: '2025', bullets: [] }
+        { title: 'Cybersecurity',  period: '2025', bullets: [] },
+        { title: 'Data Science',   period: '2025', bullets: [] }
     ],
     experience: [
         {
@@ -611,32 +622,30 @@ const DEFAULT_FOUNDER = {
     registeredAt: '2026-01-01'
 };
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════
    STATE
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════ */
 let showcaseIndex = 0;
 let showcaseTimer = null;
 let showcasePaused = false;
+let engineersCache = [];
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════
    HELPERS
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════ */
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function initials(name){ return String(name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function escapeAttr(s){ return esc(s); }
 function isVideoMedia(path){ return /\.mp4(?:[?#].*)?$/i.test(String(path||'')); }
-
 function normalizeWa(num){
     let n = String(num || '').replace(/[^\d]/g, '');
     if(n.startsWith('0')) n = '254' + n.slice(1);
     return n;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   STORAGE — founder fields are ALWAYS re-applied from code so that
-   editing the code (phone, years, LinkedIn…) takes effect instantly,
-   even if the browser holds an older cached copy.
-   ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════
+   FOUNDER OVERRIDES  (code is source of truth)
+   ═══════════════════════════════════════════════════════════════════════ */
 function applyFounderOverrides(f){
     f.fullName        = DEFAULT_FOUNDER.fullName;
     f.phone           = FOUNDER_PHONE;
@@ -653,10 +662,8 @@ function applyFounderOverrides(f){
     if(!f.location)     f.location     = DEFAULT_FOUNDER.location;
     if(!f.email)        f.email        = DEFAULT_FOUNDER.email;
 
-    /* Profile photo */
     if(FOUNDER_PROFILE_PHOTO) f.photo = FOUNDER_PROFILE_PHOTO;
 
-    /* Gallery: code photos first, then any stored ones, deduplicated */
     const stored = Array.isArray(f.gallery) ? f.gallery : [];
     const merged = [];
     FOUNDER_PHOTOS.filter(Boolean).forEach(p => { if(!merged.includes(p)) merged.push(p); });
@@ -665,63 +672,133 @@ function applyFounderOverrides(f){
     return f;
 }
 
-function getEngineers(){
-    const raw = localStorage.getItem(ENGINEERS_KEY);
-    if(!raw){
-        const founder = applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)));
-        const seed = [founder];
-        localStorage.setItem(ENGINEERS_KEY, JSON.stringify(seed));
-        return seed;
-    }
-    try {
-        const parsed = JSON.parse(raw);
-        const fi = parsed.findIndex(e => e.isFounder);
-        if(fi === -1){
-            parsed.unshift(applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER))));
-        } else {
-            parsed[fi] = applyFounderOverrides(Object.assign({}, DEFAULT_FOUNDER, parsed[fi]));
-        }
-        localStorage.setItem(ENGINEERS_KEY, JSON.stringify(parsed));
-        return parsed;
-    } catch(e){
-        const founder = applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)));
-        localStorage.setItem(ENGINEERS_KEY, JSON.stringify([founder]));
-        return [founder];
-    }
+/* ═══════════════════════════════════════════════════════════════════════
+   SUPABASE ↔ APP MAPPERS
+   ═══════════════════════════════════════════════════════════════════════ */
+function rowToEngineer(r){
+    return {
+        id: r.id,
+        fullName: r.full_name || '',
+        email: r.email || '',
+        phone: r.phone || '',
+        whatsapp: r.whatsapp || '',
+        specialty: r.specialty || '',
+        location: r.location || '',
+        bio: r.bio || '',
+        photo: r.photo || '',
+        skills: Array.isArray(r.skills) ? r.skills : [],
+        gallery: Array.isArray(r.gallery) ? r.gallery : [],
+        yearsExperience: r.years_experience || 0,
+        certifications: Array.isArray(r.certifications) ? r.certifications : [],
+        experience: Array.isArray(r.experience) ? r.experience : [],
+        linkedin: r.linkedin || '',
+        portfolio: r.portfolio || '',
+        verified: !!r.verified,
+        isFounder: !!r.is_founder,
+        registeredAt: r.registered_at ? String(r.registered_at).slice(0,10) : ''
+    };
 }
 
-/* ═══════════════════════════════════════════════════════════════
+function engineerToRow(e){
+    return {
+        id: e.id,
+        full_name: e.fullName,
+        email: e.email || null,
+        phone: e.phone || null,
+        whatsapp: e.whatsapp || null,
+        specialty: e.specialty || null,
+        location: e.location || null,
+        bio: e.bio || null,
+        photo: e.photo || null,
+        skills: e.skills || [],
+        gallery: e.gallery || [],
+        years_experience: e.yearsExperience || 0,
+        certifications: e.certifications || [],
+        experience: e.experience || [],
+        linkedin: e.linkedin || null,
+        portfolio: e.portfolio || null,
+        verified: !!e.verified,
+        is_founder: !!e.isFounder,
+        registered_at: e.registeredAt || new Date().toISOString()
+    };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SUPABASE LOAD  (founder is upserted from code on every load)
+   ═══════════════════════════════════════════════════════════════════════ */
+async function upsertFounderRow(){
+    const founder = applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)));
+    const row = engineerToRow(founder);
+    const { error } = await supabaseClient.from(TABLE).upsert(row, { onConflict: 'id' });
+    if (error) console.warn('[Supabase] Founder upsert failed:', error.message);
+}
+
+async function loadEngineersFromSupabase(){
+    try {
+        await upsertFounderRow();
+
+        const { data, error } = await supabaseClient
+            .from(TABLE)
+            .select('*')
+            .order('registered_at', { ascending: false });
+
+        if (error) throw error;
+
+        engineersCache = (data || []).map(rowToEngineer);
+        localStorage.setItem(ENGINEERS_KEY, JSON.stringify(engineersCache));
+        console.log(`[Supabase] Loaded ${engineersCache.length} engineer(s)`);
+    } catch (err) {
+        console.warn('[Supabase] Load failed, using localStorage fallback:', err.message);
+        const raw = localStorage.getItem(ENGINEERS_KEY);
+        if (raw) { try { engineersCache = JSON.parse(raw); } catch(e){} }
+        if (!engineersCache.length) {
+            engineersCache = [applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)))];
+        }
+    }
+    return engineersCache;
+}
+
+function getEngineers(){
+    if (engineersCache.length) return engineersCache;
+    const raw = localStorage.getItem(ENGINEERS_KEY);
+    if (raw) { try { engineersCache = JSON.parse(raw); } catch(e){} }
+    return engineersCache;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
    RENDERING
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════ */
 function renderStats(){
     const list = getEngineers();
-    document.getElementById('statTotal').textContent = list.length;
+    document.getElementById('statTotal').textContent    = list.length;
     document.getElementById('statVerified').textContent = list.filter(e => e.verified).length;
-    document.getElementById('statSpecs').textContent = new Set(list.map(e => e.specialty).filter(Boolean)).size;
+    document.getElementById('statSpecs').textContent    = new Set(list.map(e => e.specialty).filter(Boolean)).size;
 }
 
 function renderSpecFilter(){
     const specs = Array.from(new Set(getEngineers().map(e => e.specialty).filter(Boolean))).sort();
     const sel = document.getElementById('specFilter');
     const current = sel.value;
-    sel.innerHTML = '<option value="">All Specialties</option>' + specs.map(s => `<option value="${escapeAttr(s)}">${esc(s)}</option>`).join('');
-    if(specs.includes(current)) sel.value = current;
+    sel.innerHTML = '<option value="">All Specialties</option>' +
+        specs.map(s => `<option value="${escapeAttr(s)}">${esc(s)}</option>`).join('');
+    if (specs.includes(current)) sel.value = current;
 }
 
 function filterEngineers(){
-    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const q    = document.getElementById('searchInput').value.trim().toLowerCase();
     const spec = document.getElementById('specFilter').value;
     const sort = document.getElementById('sortFilter').value;
     let list = getEngineers().filter(e => !e.isFounder);
-    if(spec) list = list.filter(e => e.specialty === spec);
-    if(q){
+    if (spec) list = list.filter(e => e.specialty === spec);
+    if (q) {
         list = list.filter(e => {
-            const hay = [e.fullName, e.specialty, e.location, e.bio, (e.skills||[]).join(' ')].join(' ').toLowerCase();
+            const hay = [e.fullName, e.specialty, e.location, e.bio, (e.skills||[]).join(' ')]
+                .join(' ').toLowerCase();
             return hay.includes(q);
         });
     }
-    if(sort === 'name') list.sort((a,b) => a.fullName.localeCompare(b.fullName));
-    else if(sort === 'verified') list.sort((a,b) => (b.verified?1:0) - (a.verified?1:0));
+    if (sort === 'name') list.sort((a,b) => a.fullName.localeCompare(b.fullName));
+    else if (sort === 'verified') list.sort((a,b) => (b.verified?1:0) - (a.verified?1:0));
     else list.sort((a,b) => (b.registeredAt||'').localeCompare(a.registeredAt||''));
     return list;
 }
@@ -729,20 +806,28 @@ function filterEngineers(){
 function renderDirectory(){
     const grid = document.getElementById('engGrid');
     const list = filterEngineers();
-    document.getElementById('resultCount').textContent = `${list.length} engineer${list.length === 1 ? '' : 's'} found`;
-    if(!list.length){
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-user-slash"></i><h3>No engineers found</h3><p>Try clearing filters, or check back later as new engineers join.</p></div>`;
+    document.getElementById('resultCount').textContent =
+        `${list.length} engineer${list.length === 1 ? '' : 's'} found`;
+
+    if (!list.length){
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+            <i class="fas fa-user-slash"></i>
+            <h3>No engineers found</h3>
+            <p>Try clearing filters, or check back later as new engineers join.</p>
+        </div>`;
         return;
     }
+
     grid.innerHTML = list.map(e => {
-        const photo = e.photo ? `<img src="${escapeAttr(e.photo)}" alt="">` : esc(initials(e.fullName));
-        const badges = [];
-        if(e.verified) badges.push(`<span class="eng-badge verified"><i class="fas fa-check-circle"></i> Verified</span>`);
-        const skills = (e.skills||[]).slice(0,4).map(s => `<span class="skill-chip">${esc(s)}</span>`).join('');
+        const photo  = e.photo ? `<img src="${escapeAttr(e.photo)}" alt="">` : esc(initials(e.fullName));
+        const badges = e.verified
+            ? `<span class="eng-badge verified"><i class="fas fa-check-circle"></i> Verified</span>` : '';
+        const skills = (e.skills||[]).slice(0,4)
+            .map(s => `<span class="skill-chip">${esc(s)}</span>`).join('');
         return `
         <div class="eng-card">
             <div class="eng-card-top">
-                <div class="eng-badges">${badges.join('')}</div>
+                <div class="eng-badges">${badges}</div>
                 <div class="eng-photo">${photo}</div>
                 <div class="eng-name">${esc(e.fullName)}</div>
                 <div class="eng-spec">${esc(e.specialty||'Engineer')}</div>
@@ -756,7 +841,9 @@ function renderDirectory(){
                     <span><i class="fas fa-calendar"></i> Joined ${esc(e.registeredAt||'—')}</span>
                 </div>
                 <div class="eng-actions">
-                    <button class="eng-btn eng-btn-contact" onclick="openContact('${escapeAttr(e.id)}')"><i class="fas fa-paper-plane"></i> Contact</button>
+                    <button class="eng-btn eng-btn-contact" onclick="openContact('${escapeAttr(e.id)}')">
+                        <i class="fas fa-paper-plane"></i> Contact
+                    </button>
                 </div>
             </div>
         </div>`;
@@ -766,18 +853,23 @@ function renderDirectory(){
 function renderFounder(){
     const f = getEngineers().find(e => e.isFounder) || DEFAULT_FOUNDER;
     const el = document.getElementById('heroFounderPhoto');
-    if(el) el.innerHTML = f.photo ? `<img src="${escapeAttr(f.photo)}" alt="Mr Samson Rumba">` : esc(initials(f.fullName));
+    if (el) el.innerHTML = f.photo ? `<img src="${escapeAttr(f.photo)}" alt="Mr Samson Rumba">` : esc(initials(f.fullName));
 }
 
 function renderShowcase(){
     const wrap = document.getElementById('showcaseCarousel');
-    if(!wrap) return;
+    if (!wrap) return;
     const founder = getEngineers().find(x => x.isFounder);
-    const photos = (founder && founder.gallery) || [];
-    document.getElementById('showcaseCount').textContent = `${photos.length} item${photos.length === 1 ? '' : 's'}`;
+    const photos  = (founder && founder.gallery) || [];
+    document.getElementById('showcaseCount').textContent =
+        `${photos.length} item${photos.length === 1 ? '' : 's'}`;
 
-    if(!photos.length){
-        wrap.innerHTML = `<div class="showcase-empty"><i class="fas fa-photo-film"></i><p>No showcase photos yet</p><small>Open the code and look for <code>★ ADD YOUR PHOTOS HERE ★</code> near the top of the script — paste your JPEG file names into <code>FOUNDER_PHOTOS</code> and refresh.</small></div>`;
+    if (!photos.length){
+        wrap.innerHTML = `<div class="showcase-empty">
+            <i class="fas fa-photo-film"></i>
+            <p>No showcase photos yet</p>
+            <small>Open the code and look for <code>★ ADD YOUR PHOTOS HERE ★</code> near the top of the script.</small>
+        </div>`;
         clearInterval(showcaseTimer);
         return;
     }
@@ -785,21 +877,23 @@ function renderShowcase(){
     wrap.innerHTML = photos.map((p,i) => `
         <div class="showcase-slide ${i===0?'active':''}" data-index="${i}">
             ${isVideoMedia(p)
-                ? `<video src="${escapeAttr(p)}" aria-label="Showcase video ${i+1}" controls muted playsinline preload="metadata"></video>`
+                ? `<video src="${escapeAttr(p)}" controls muted playsinline preload="metadata"></video>`
                 : `<img src="${escapeAttr(p)}" alt="Showcase ${i+1}">`}
-        </div>`).join('') + `
-        ${photos.length > 1 ? `<div class="showcase-dots">${photos.map((_,i)=>`<button class="showcase-dot ${i===0?'active':''}" data-dot="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>` : ''}
-        ${photos.length > 1 ? `<button class="showcase-nav prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>` : ''}
-        ${photos.length > 1 ? `<button class="showcase-nav next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>` : ''}`;
+        </div>`).join('')
+        + (photos.length > 1
+            ? `<div class="showcase-dots">${photos.map((_,i)=>
+                 `<button class="showcase-dot ${i===0?'active':''}" data-dot="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>`
+            : '')
+        + (photos.length > 1 ? `<button class="showcase-nav prev"><i class="fas fa-chevron-left"></i></button>` : '')
+        + (photos.length > 1 ? `<button class="showcase-nav next"><i class="fas fa-chevron-right"></i></button>` : '');
 
     showcaseIndex = 0;
-    wrap.querySelectorAll('.showcase-dot').forEach(dot => {
-        dot.addEventListener('click', () => { goToSlide(parseInt(dot.dataset.dot)); resetShowcaseTimer(); });
-    });
+    wrap.querySelectorAll('.showcase-dot').forEach(dot =>
+        dot.addEventListener('click', () => { goToSlide(parseInt(dot.dataset.dot)); resetShowcaseTimer(); }));
     const prev = wrap.querySelector('.prev');
     const next = wrap.querySelector('.next');
-    if(prev) prev.addEventListener('click', () => { goToSlide(showcaseIndex-1); resetShowcaseTimer(); });
-    if(next) next.addEventListener('click', () => { goToSlide(showcaseIndex+1); resetShowcaseTimer(); });
+    if (prev) prev.addEventListener('click', () => { goToSlide(showcaseIndex-1); resetShowcaseTimer(); });
+    if (next) next.addEventListener('click', () => { goToSlide(showcaseIndex+1); resetShowcaseTimer(); });
     wrap.addEventListener('mouseenter', () => { showcasePaused = true; clearInterval(showcaseTimer); });
     wrap.addEventListener('mouseleave', () => { showcasePaused = false; resetShowcaseTimer(); });
     resetShowcaseTimer();
@@ -807,37 +901,32 @@ function renderShowcase(){
 
 function goToSlide(i){
     const slides = document.querySelectorAll('.showcase-slide');
-    const dots = document.querySelectorAll('.showcase-dot');
-    if(!slides.length) return;
+    const dots   = document.querySelectorAll('.showcase-dot');
+    if (!slides.length) return;
     showcaseIndex = ((i % slides.length) + slides.length) % slides.length;
     slides.forEach((s, idx) => s.classList.toggle('active', idx === showcaseIndex));
-    dots.forEach((d, idx) => d.classList.toggle('active', idx === showcaseIndex));
+    dots.forEach((d, idx)   => d.classList.toggle('active', idx === showcaseIndex));
 }
 function resetShowcaseTimer(){
     clearInterval(showcaseTimer);
-    if(showcasePaused) return;
-    const slides = document.querySelectorAll('.showcase-slide');
-    if(slides.length < 2) return;
+    if (showcasePaused) return;
+    if (document.querySelectorAll('.showcase-slide').length < 2) return;
     showcaseTimer = setInterval(() => goToSlide(showcaseIndex+1), 4500);
 }
 
-/* ═══════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════
    MODALS
-   ═══════════════════════════════════════════════════════════════ */
+   ═══════════════════════════════════════════════════════════════════════ */
 function openModal(id){ document.getElementById(id).classList.add('active'); }
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
-document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
-document.querySelectorAll('.modal-overlay').forEach(ov => ov.addEventListener('click', e => { if(e.target === ov) ov.classList.remove('active'); }));
-
-document.getElementById('heroBrowseBtn').addEventListener('click', () => document.getElementById('publicView').scrollIntoView({behavior:'smooth'}));
 
 window.openProfile = function(id){
     const f = getEngineers().find(x => x.id === id);
-    if(!f) return;
-    const body = document.getElementById('profileModalBody');
+    if (!f) return;
+    const body  = document.getElementById('profileModalBody');
     const photo = f.photo ? `<img src="${escapeAttr(f.photo)}">` : esc(initials(f.fullName));
     const skills = (f.skills||[]).map(s => `<span class="skill-chip">${esc(s)}</span>`).join('');
-    const certs = (f.certifications||[]).map(c => `
+    const certs  = (f.certifications||[]).map(c => `
         <div class="cert-block">
             <div class="cert-title">${esc(c.title||'')}</div>
             ${c.period ? `<div class="cert-period">${esc(c.period)}</div>` : ''}
@@ -854,7 +943,7 @@ window.openProfile = function(id){
         <div class="profile-section">
             <h4><i class="fas fa-link"></i> Connect</h4>
             <div class="eng-skills">
-                ${f.linkedin ? `<a class="skill-chip" href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> www.linkedin.com/in/samson-kamanza-b44334203</a>` : ''}
+                ${f.linkedin  ? `<a class="skill-chip" href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ''}
                 ${f.portfolio ? `<a class="skill-chip" href="${escapeAttr(f.portfolio)}" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Portfolio / YouTube</a>` : ''}
             </div>
         </div>` : '';
@@ -864,7 +953,7 @@ window.openProfile = function(id){
             <div class="gallery-grid">
                 ${f.gallery.map(g => isVideoMedia(g)
                     ? `<video src="${escapeAttr(g)}" controls muted playsinline preload="metadata"></video>`
-                    : `<img src="${escapeAttr(g)}" alt="Gallery photo" onclick="window.open(this.src,'_blank')">`).join('')}
+                    : `<img src="${escapeAttr(g)}" alt="Gallery" onclick="window.open(this.src,'_blank')">`).join('')}
             </div>
         </div>` : '';
 
@@ -878,7 +967,6 @@ window.openProfile = function(id){
                 ${f.yearsExperience ? `<div class="loc"><i class="fas fa-briefcase"></i> ${f.yearsExperience} years experience</div>` : ''}
                 ${f.phone ? `<div class="loc"><i class="fas fa-phone"></i> ${esc(f.phone)}</div>` : ''}
                 ${f.email ? `<div class="loc"><i class="fas fa-envelope"></i> ${esc(f.email)}</div>` : ''}
-                ${f.linkedin ? `<div class="loc"><i class="fab fa-linkedin" style="color:#0a66c2;"></i> <a href="${escapeAttr(f.linkedin)}" target="_blank" rel="noopener" style="color:#0a66c2;text-decoration:none;">www.linkedin.com/in/samson-kamanza-b44334203</a></div>` : ''}
             </div>
         </div>
         ${f.bio ? `<div class="profile-section"><h4><i class="fas fa-user"></i> About</h4><p>${esc(f.bio)}</p></div>` : ''}
@@ -893,7 +981,7 @@ window.openProfile = function(id){
 
 window.openContact = function(id){
     const e = getEngineers().find(x => x.id === id);
-    if(!e) return;
+    if (!e) return;
     const photo = e.photo ? `<img src="${escapeAttr(e.photo)}">` : esc(initials(e.fullName));
     document.getElementById('contactCard').innerHTML = `
         <div class="contact-photo">${photo}</div>
@@ -901,13 +989,12 @@ window.openContact = function(id){
             <h4>${esc(e.fullName)}</h4>
             <div class="spec">${esc(e.specialty||'Engineer')}</div>
             <div class="loc"><i class="fas fa-location-dot"></i> ${esc(e.location||'—')}</div>
-            ${e.linkedin ? `<div class="loc"><i class="fab fa-linkedin" style="color:#0a66c2;"></i> <a href="${escapeAttr(e.linkedin)}" target="_blank" rel="noopener" style="color:#0a66c2;text-decoration:none;">www.linkedin.com/in/samson-kamanza-b44334203</a></div>` : ''}
         </div>`;
     const cleanPhone = String(e.phone||'').replace(/[^\d+]/g,'');
-    const waNumber = normalizeWa(e.whatsapp || e.phone || '');
+    const waNumber   = normalizeWa(e.whatsapp || e.phone || '');
     document.getElementById('contactButtons').innerHTML = `
-        <a class="contact-btn call" href="tel:${escapeAttr(cleanPhone)}"><i class="fas fa-phone"></i> Call</a>
-        <a class="contact-btn email" href="mailto:${escapeAttr(e.email)}"><i class="fas fa-envelope"></i> Email</a>
+        <a class="contact-btn call"     href="tel:${escapeAttr(cleanPhone)}"><i class="fas fa-phone"></i> Call</a>
+        <a class="contact-btn email"    href="mailto:${escapeAttr(e.email)}"><i class="fas fa-envelope"></i> Email</a>
         <a class="contact-btn whatsapp" href="https://wa.me/${escapeAttr(waNumber)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
         ${e.linkedin ? `<a class="contact-btn linkedin" href="${escapeAttr(e.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ''}`;
     window.__contactTarget = e;
@@ -915,68 +1002,77 @@ window.openContact = function(id){
     openModal('contactModal');
 };
 
-document.getElementById('sendMessageBtn').addEventListener('click', () => {
-    const e = window.__contactTarget; if(!e) return;
-    const name = document.getElementById('msgName').value.trim();
+function sendContactMessage(){
+    const e = window.__contactTarget; if (!e) return;
+    const name  = document.getElementById('msgName').value.trim();
     const email = document.getElementById('msgEmail').value.trim();
     const phone = document.getElementById('msgPhone').value.trim();
-    const body = document.getElementById('msgBody').value.trim();
-    if(!name || !email || !body){ alert('Please fill name, email and message.'); return; }
+    const body  = document.getElementById('msgBody').value.trim();
+    if (!name || !email || !body){ alert('Please fill name, email and message.'); return; }
     const subject = `New Contact Request via Samson Tech — from ${name}`;
     const fullBody = `Hi ${e.fullName},\n\nYou received a new contact request on Samson Tech Solution.\n\nFROM:\n   Name  : ${name}\n   Email : ${email}\n   Phone : ${phone || '—'}\n\nMESSAGE:\n${body}\n\n—\nSent via SamsonTech.co.ke Contact Form`;
     window.location.href = `mailto:${encodeURIComponent(e.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
     closeModal('contactModal');
-});
-
-function startClock(){
-    function tick(){
-        const time = new Date().toLocaleTimeString('en-GB', {hour12:false});
-        const tc = document.getElementById('topbarClock');
-        if(tc) tc.innerHTML = `<span class="live-dot"></span> ${time}`;
-    }
-    tick(); setInterval(tick, 1000);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    getEngineers();
+/* ═══════════════════════════════════════════════════════════════════════
+   CLOCK
+   ═══════════════════════════════════════════════════════════════════════ */
+function startClock(){
+    function tick(){
+        const time = new Date().toLocaleTimeString('en-GB', { hour12:false });
+        const tc = document.getElementById('topbarClock');
+        if (tc) tc.innerHTML = `<span class="live-dot"></span> ${time}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   BOOT
+   ═══════════════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', async () => {
+    startClock();
+
+    // ── Bind UI ─────────────────────────────────────────────────────
+    document.getElementById('searchBtn').addEventListener('click', renderDirectory);
+    document.getElementById('searchInput').addEventListener('input', renderDirectory);
+    document.getElementById('specFilter').addEventListener('change', renderDirectory);
+    document.getElementById('sortFilter').addEventListener('change', renderDirectory);
+    document.getElementById('sendMessageBtn').addEventListener('click', sendContactMessage);
+
+    document.querySelectorAll('[data-close]').forEach(btn =>
+        btn.addEventListener('click', () => closeModal(btn.dataset.close)));
+    document.querySelectorAll('.modal-overlay').forEach(ov =>
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('active'); }));
+
+    document.getElementById('heroBrowseBtn').addEventListener('click', () =>
+        document.getElementById('publicView').scrollIntoView({ behavior:'smooth' }));
+
+    const heroContact = document.getElementById('heroContactBtn');
+    if (heroContact) heroContact.addEventListener('click', () => {
+        const f = getEngineers().find(x => x.isFounder);
+        if (f) window.openContact(f.id);
+    });
+    const heroProfile = document.getElementById('heroProfileBtn');
+    if (heroProfile) heroProfile.addEventListener('click', () => {
+        const f = getEngineers().find(x => x.isFounder);
+        if (f) window.openProfile(f.id);
+    });
+
+    // ── Show loading state ─────────────────────────────────────────
+    document.getElementById('resultCount').textContent = 'Loading engineers…';
+
+    // ── Pull data from Supabase, then render ───────────────────────
+    await loadEngineersFromSupabase();
     renderSpecFilter();
     renderStats();
     renderDirectory();
     renderFounder();
     renderShowcase();
-    startClock();
 
-    document.getElementById('searchBtn').addEventListener('click', renderDirectory);
-    document.getElementById('searchInput').addEventListener('input', renderDirectory);
-    document.getElementById('specFilter').addEventListener('change', renderDirectory);
-    document.getElementById('sortFilter').addEventListener('change', renderDirectory);
-
-    const heroContact = document.getElementById('heroContactBtn');
-    if(heroContact) heroContact.addEventListener('click', () => {
-        const f = getEngineers().find(x => x.isFounder);
-        if(f) window.openContact(f.id);
-    });
-    const heroProfile = document.getElementById('heroProfileBtn');
-    if(heroProfile) heroProfile.addEventListener('click', () => {
-        const f = getEngineers().find(x => x.isFounder);
-        if(f) window.openProfile(f.id);
-    });
+    console.log('✅ Supabase connected — directory ready');
 });
-</script> 
-    <!-- Supabase Connection -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = 'https://jakyaaelrojppuzssvvg.supabase.co';
-
-const SUPABASE_KEY = 'sb_publishable_TFGWuiTdQntDrfcgJKqmHg_5FGNMs6g';
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-console.log("Supabase connected successfully!");
 </script>
 </body>
 </html>
