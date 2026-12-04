@@ -672,6 +672,27 @@ a.skill-chip:hover{background:#2ecc71;color:#fff;}
     </div>
 </div>
 
+<!-- ═══════════ NEW: RESET PASSWORD MODAL ═══════════ -->
+<div class="modal-overlay" id="resetPasswordModal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3><i class="fas fa-key"></i> Set New Password</h3>
+            <button class="modal-close" data-close="resetPasswordModal">✕</button>
+        </div>
+        <div class="modal-body">
+            <form id="newPasswordForm">
+                <div class="form-row">
+                    <div class="full">
+                        <label class="field-label">Enter your New Password</label>
+                        <input type="password" class="form-input" id="newPasswordInput" required placeholder="Min 6 characters">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary full">Update Password</button>
+            </form>
+        </div>
+    </div>
+</div>
+
 <!-- ═══════════ SUPABASE LIBRARY ═══════════ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1002,6 +1023,11 @@ function updateAuthUI() {
 }
 
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    // Check if the user clicked a password reset link
+    if (event === 'PASSWORD_RECOVERY') {
+        document.getElementById('resetPasswordModal').classList.add('active');
+    }
+
     if (session) {
         currentUser = session.user;
         const { data } = await supabaseClient.from(TABLE).select('*').eq('user_id', currentUser.id).single();
@@ -1036,7 +1062,7 @@ document.getElementById('forgotForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('forgotEmail').value;
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.href 
+        redirectTo: 'https://samsontechsolution.github.io/SOLUTION/' // Updated to GitHub Pages URL
     });
     if (error) alert(error.message);
     else { alert('Password reset link sent to your email!'); closeModal('authModal'); }
@@ -1241,7 +1267,7 @@ window.adminToggleVerify = async function(id, currentStatus) {
 window.adminResetPassword = async function(email) {
     if (!confirm(`Send a password reset email to ${email}?`)) return;
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.href 
+        redirectTo: 'https://samsontechsolution.github.io/SOLUTION/' // Updated to GitHub Pages URL
     });
     if (error) alert('Error sending reset email: ' + error.message);
     else alert(`Password reset email sent to ${email}! They can click the link to set a new password.`);
@@ -1573,6 +1599,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (heroProfile) heroProfile.addEventListener('click', () => {
         const f = getEngineers().find(x => x.isFounder);
         if (f) window.openProfile(f.id);
+    });
+
+    // ── New: Handle the new password submission ─────────────────────
+    document.getElementById('newPasswordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const newPassword = document.getElementById('newPasswordInput').value;
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+        
+        btn.textContent = 'Updating...'; btn.disabled = true;
+
+        const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+        
+        if (error) {
+            alert('Error updating password: ' + error.message);
+            btn.textContent = originalText; btn.disabled = false;
+        } else {
+            alert('Password updated successfully! You are now logged in.');
+            document.getElementById('newPasswordForm').reset();
+            closeModal('resetPasswordModal');
+            btn.textContent = originalText; btn.disabled = false;
+        }
     });
 
     // ── Show loading state ─────────────────────────────────────────
