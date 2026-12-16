@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0a3b2f" />
 <title>SAMSON TECH SOLUTION | Find an Engineer</title>
 <link rel="manifest" href="manifest.json" />
@@ -11,9 +11,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 <style>
-/* ═══════════════════════════════════════════════════════════════════════
-   1. DESIGN TOKENS (Light + Dark)
-   ═══════════════════════════════════════════════════════════════════════ */
 :root{
   --bg:linear-gradient(135deg,#e8f5e9 0%,#e0f2f1 100%);
   --sf:#fff; --sf-alt:#fafffe; --sf-hover:#f0f7f4;
@@ -38,10 +35,6 @@
   --sh-md:0 10px 26px -14px rgba(0,0,0,.6);
   --sh-lg:0 20px 40px -18px rgba(0,0,0,.7);
 }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   2. RESET + BASE
-   ═══════════════════════════════════════════════════════════════════════ */
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
@@ -55,8 +48,6 @@ body{
 ::selection{background:var(--y1);color:var(--g3);}
 button,a,input,select,textarea{font-family:inherit;}
 button{cursor:pointer;}
-
-/* Focus ring for accessibility */
 :focus-visible{outline:2px solid var(--y1);outline-offset:2px;border-radius:4px;}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
@@ -67,7 +58,6 @@ button{cursor:pointer;}
 @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
 @keyframes shimmer{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:.6;}}
-@keyframes spin{to{transform:rotate(360deg);}}
 @keyframes toastIn{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
 @keyframes skeleton{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
 
@@ -76,54 +66,22 @@ button{cursor:pointer;}
 .stripe1{background:#2ecc71;}.stripe2{background:#f1c40f;}.stripe3{background:#3498db;}
 .stripe4{background:#27ae60;}.stripe5{background:#f39c12;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   3. TOPBAR
-   ═══════════════════════════════════════════════════════════════════════ */
-.topbar{
-  background:linear-gradient(100deg,#04221b 0%,#062b22 40%,#0a3b2f 100%);
-  color:#cfe9df; font-size:.92rem; margin-top:6px;
-  border-bottom:2px solid rgba(241,196,15,.35);
-  position:relative; overflow:hidden;
-  box-shadow:0 6px 26px -12px rgba(0,0,0,.6);
-}
-.topbar::before{content:'';position:absolute;top:0;right:-10%;width:55%;height:100%;
-  background:radial-gradient(ellipse at right center,rgba(241,196,15,.12),transparent 65%);pointer-events:none;}
-.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,#2ecc71,#f1c40f,#3498db,#27ae60,#f39c12);
-  background-size:300% 100%;animation:shimmer 5s ease-in-out infinite;}
+/* TOPBAR */
+.topbar{background:linear-gradient(100deg,#04221b 0%,#062b22 40%,#0a3b2f 100%);color:#cfe9df;font-size:.92rem;margin-top:6px;border-bottom:2px solid rgba(241,196,15,.35);position:relative;overflow:hidden;box-shadow:0 6px 26px -12px rgba(0,0,0,.6);}
+.topbar::before{content:'';position:absolute;top:0;right:-10%;width:55%;height:100%;background:radial-gradient(ellipse at right center,rgba(241,196,15,.12),transparent 65%);pointer-events:none;}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2ecc71,#f1c40f,#3498db,#27ae60,#f39c12);background-size:300% 100%;animation:shimmer 5s ease-in-out infinite;}
 .topbar-inner{max-width:1400px;margin:0 auto;padding:16px 2rem;display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;position:relative;z-index:2;min-height:88px;}
 .topbar-left{display:flex;gap:1.6rem;flex-wrap:wrap;align-items:center;}
 .topbar-left span{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600;letter-spacing:.2px;}
 .topbar-left span i{color:var(--y1);font-size:1.05rem;}
 .topbar-right{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;z-index:10;}
-.li-btn{color:#fff;text-decoration:none;padding:10px 22px;border-radius:40px;font-weight:800;
-  display:inline-flex;align-items:center;gap:8px;transition:.25s var(--ease);font-size:.88rem;letter-spacing:.3px;
-  background:linear-gradient(135deg,#0a66c2,#004182);box-shadow:0 4px 16px rgba(10,102,194,.4);}
+.li-btn{color:#fff;text-decoration:none;padding:10px 22px;border-radius:40px;font-weight:800;display:inline-flex;align-items:center;gap:8px;transition:.25s var(--ease);font-size:.88rem;letter-spacing:.3px;background:linear-gradient(135deg,#0a66c2,#004182);box-shadow:0 4px 16px rgba(10,102,194,.4);}
 .li-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px rgba(10,102,194,.55);}
-
-.topbar-clock{
-  display:inline-flex;align-items:center;gap:12px;
-  background:linear-gradient(135deg,rgba(241,196,15,.22),rgba(243,156,18,.10));
-  padding:10px 26px;border-radius:50px;color:var(--y1);font-weight:900;
-  font-family:'Courier New',monospace;letter-spacing:2.2px;font-size:1.6rem;
-  border:2px solid rgba(241,196,15,.55);
-  box-shadow:0 0 26px rgba(241,196,15,.28),inset 0 0 22px rgba(241,196,15,.08);
-  text-shadow:0 0 14px rgba(241,196,15,.65),0 0 28px rgba(241,196,15,.35);
-  line-height:1;white-space:nowrap;
-}
-.live-dot{width:12px;height:12px;background:var(--g1);border-radius:50%;display:inline-block;
-  animation:pulseDot 1.5s ease-in-out infinite;box-shadow:0 0 12px rgba(46,204,113,.9);flex-shrink:0;}
-
-.icon-btn{
-  width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
-  background:rgba(255,255,255,.12);color:#fff;font-size:1rem;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:.25s var(--ease);
-}
+.topbar-clock{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(241,196,15,.22),rgba(243,156,18,.10));padding:10px 26px;border-radius:50px;color:var(--y1);font-weight:900;font-family:'Courier New',monospace;letter-spacing:2.2px;font-size:1.6rem;border:2px solid rgba(241,196,15,.55);box-shadow:0 0 26px rgba(241,196,15,.28),inset 0 0 22px rgba(241,196,15,.08);text-shadow:0 0 14px rgba(241,196,15,.65),0 0 28px rgba(241,196,15,.35);line-height:1;white-space:nowrap;}
+.live-dot{width:12px;height:12px;background:var(--g1);border-radius:50%;display:inline-block;animation:pulseDot 1.5s ease-in-out infinite;box-shadow:0 0 12px rgba(46,204,113,.9);flex-shrink:0;}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.12);color:#fff;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;transition:.25s var(--ease);}
 .icon-btn:hover{background:var(--y1);color:var(--g3);transform:translateY(-2px) rotate(15deg);}
-
-.auth-btn{padding:10px 22px;border-radius:40px;font-weight:800;font-size:.88rem;border:none;
-  display:inline-flex;align-items:center;gap:7px;transition:.25s var(--ease);text-decoration:none;}
+.auth-btn{padding:10px 22px;border-radius:40px;font-weight:800;font-size:.88rem;border:none;display:inline-flex;align-items:center;gap:7px;transition:.25s var(--ease);text-decoration:none;}
 .auth-btn:hover{transform:translateY(-2px);}
 .btn-login{background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;box-shadow:0 4px 16px rgba(46,204,113,.4);}
 .btn-register{background:linear-gradient(135deg,#f1c40f,#f39c12);color:var(--g3);box-shadow:0 4px 16px rgba(241,196,15,.4);}
@@ -131,30 +89,18 @@ button{cursor:pointer;}
 .btn-admin{background:linear-gradient(135deg,#9b59b6,#8e44ad);color:#fff;box-shadow:0 4px 16px rgba(155,89,182,.4);}
 .btn-logout{background:#e74c3c;color:#fff;box-shadow:0 4px 16px rgba(231,76,60,.4);}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   4. HERO
-   ═══════════════════════════════════════════════════════════════════════ */
-.hero{position:relative;background:linear-gradient(135deg,#0a3b2f 0%,#1b6d5e 50%,#0e4d3e 100%);
-  padding:3rem 2rem;box-shadow:0 12px 28px rgba(0,0,0,.18);border-bottom:4px solid var(--y1);overflow:hidden;}
-.hero::before{content:'';position:absolute;top:-50%;left:-20%;width:140%;height:200%;
-  background:radial-gradient(ellipse at 30% 50%,rgba(46,204,113,.12) 0%,transparent 70%);pointer-events:none;}
-.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,#2ecc71,#f1c40f,#3498db,#27ae60,#f39c12);
-  background-size:300% 100%;animation:shimmer 4s ease-in-out infinite;}
+/* HERO */
+.hero{position:relative;background:linear-gradient(135deg,#0a3b2f 0%,#1b6d5e 50%,#0e4d3e 100%);padding:3rem 2rem;box-shadow:0 12px 28px rgba(0,0,0,.18);border-bottom:4px solid var(--y1);overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:-20%;width:140%;height:200%;background:radial-gradient(ellipse at 30% 50%,rgba(46,204,113,.12) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2ecc71,#f1c40f,#3498db,#27ae60,#f39c12);background-size:300% 100%;animation:shimmer 4s ease-in-out infinite;}
 .hero-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center;position:relative;z-index:2;}
 .hero-text{text-align:left;animation:fadeUp .8s var(--ease) both;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(241,196,15,.15);
-  border:1px solid rgba(241,196,15,.4);color:#f9e79f;font-size:.75rem;font-weight:700;
-  padding:6px 18px;border-radius:30px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:1rem;animation:fadeIn .8s var(--ease);}
-.hero h1{color:#fff;font-size:2.8rem;font-weight:900;letter-spacing:-.5px;line-height:1.05;
-  text-shadow:0 2px 12px rgba(0,0,0,.3);margin-bottom:.8rem;animation:fadeUp .8s var(--ease) .1s both;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(241,196,15,.15);border:1px solid rgba(241,196,15,.4);color:#f9e79f;font-size:.75rem;font-weight:700;padding:6px 18px;border-radius:30px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:1rem;animation:fadeIn .8s var(--ease);}
+.hero h1{color:#fff;font-size:2.8rem;font-weight:900;letter-spacing:-.5px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.3);margin-bottom:.8rem;animation:fadeUp .8s var(--ease) .1s both;}
 .hero h1 .highlight{color:var(--y1);}
 .hero-text p{color:#a9e6cf;font-size:1rem;max-width:600px;margin:0 0 1.5rem;line-height:1.6;animation:fadeUp .8s var(--ease) .2s both;}
 .hero-cta{display:flex;gap:.8rem;justify-content:flex-start;flex-wrap:wrap;position:relative;z-index:2;animation:fadeUp .8s var(--ease) .3s both;}
-.btn-hero{background:linear-gradient(135deg,#f1c40f,#f39c12);color:var(--g3);padding:13px 28px;
-  border-radius:60px;font-weight:800;font-size:.92rem;text-decoration:none;border:none;
-  cursor:pointer;transition:.25s var(--ease);box-shadow:0 6px 20px rgba(241,196,15,.4);
-  display:inline-flex;align-items:center;gap:9px;}
+.btn-hero{background:linear-gradient(135deg,#f1c40f,#f39c12);color:var(--g3);padding:13px 28px;border-radius:60px;font-weight:800;font-size:.92rem;text-decoration:none;border:none;cursor:pointer;transition:.25s var(--ease);box-shadow:0 6px 20px rgba(241,196,15,.4);display:inline-flex;align-items:center;gap:9px;}
 .btn-hero:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 30px rgba(241,196,15,.6);}
 .btn-hero.outline{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;box-shadow:none;}
 .btn-hero.outline:hover{background:rgba(255,255,255,.1);border-color:var(--y1);}
@@ -163,112 +109,72 @@ button{cursor:pointer;}
 .hero-stat .num{font-size:1.9rem;font-weight:900;color:var(--y1);line-height:1;font-variant-numeric:tabular-nums;}
 .hero-stat .lbl{font-size:.72rem;color:#b8e0d4;font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-top:4px;}
 .hero-founder{display:flex;flex-direction:column;align-items:center;gap:.8rem;animation:fadeUp .8s var(--ease) .2s both;}
-.hero-founder-ring{width:320px;height:320px;max-width:82vw;max-height:82vw;border-radius:50%;padding:8px;
-  background:linear-gradient(135deg,#f1c40f,#f39c12,#f1c40f);animation:ringGlow 3s ease-in-out infinite;}
-.hero-founder-photo{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--g3);
-  display:flex;align-items:center;justify-content:center;font-size:6.5rem;font-weight:900;
-  color:var(--y1);border:6px solid var(--g3);}
+.hero-founder-ring{width:320px;height:320px;max-width:82vw;max-height:82vw;border-radius:50%;padding:8px;background:linear-gradient(135deg,#f1c40f,#f39c12,#f1c40f);animation:ringGlow 3s ease-in-out infinite;}
+.hero-founder-photo{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--g3);display:flex;align-items:center;justify-content:center;font-size:6.5rem;font-weight:900;color:var(--y1);border:6px solid var(--g3);}
 .hero-founder-photo img{width:100%;height:100%;object-fit:cover;display:block;}
 .hero-founder-name{color:#fff;font-size:1.4rem;font-weight:900;letter-spacing:.5px;text-align:center;margin-top:.4rem;}
 .hero-founder-role{color:var(--y1);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;text-align:center;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   5. CONTAINER / SEARCH / SECTION TITLES
-   ═══════════════════════════════════════════════════════════════════════ */
 .container{max-width:1400px;margin:2rem auto;padding:0 1.8rem;}
 
-.search-bar{background:var(--sf);border-radius:60px;padding:.7rem 1rem;display:flex;gap:.6rem;
-  flex-wrap:wrap;align-items:center;box-shadow:var(--sh-md);margin-bottom:1.5rem;
-  border:2px solid transparent;transition:.2s var(--ease);}
+.search-bar{background:var(--sf);border-radius:60px;padding:.7rem 1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;box-shadow:var(--sh-md);margin-bottom:1.5rem;border:2px solid transparent;transition:.2s var(--ease);}
 .search-bar:focus-within{border-color:var(--g1);box-shadow:0 8px 24px -8px rgba(46,204,113,.3);}
-.search-bar .search-input{flex:1;min-width:200px;border:none;outline:none;padding:11px 16px;
-  font-size:.95rem;background:transparent;color:var(--txt);}
+.search-bar .search-input{flex:1;min-width:200px;border:none;outline:none;padding:11px 16px;font-size:.95rem;background:transparent;color:var(--txt);}
 .search-bar .search-input::placeholder{color:var(--txt-f);}
-.search-bar select{border:1.5px solid var(--bd-2);border-radius:60px;padding:9px 16px;font-size:.85rem;
-  background:var(--in-bg);color:var(--txt);font-weight:600;cursor:pointer;outline:none;}
+.search-bar select{border:1.5px solid var(--bd-2);border-radius:60px;padding:9px 16px;font-size:.85rem;background:var(--in-bg);color:var(--txt);font-weight:600;cursor:pointer;outline:none;}
 .search-bar select:focus{border-color:var(--g1);}
-.search-bar .search-btn{background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;border:none;
-  padding:11px 24px;border-radius:60px;font-weight:700;font-size:.85rem;display:inline-flex;
-  align-items:center;gap:7px;transition:.2s var(--ease);}
+.search-bar .search-btn{background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;border:none;padding:11px 24px;border-radius:60px;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;gap:7px;transition:.2s var(--ease);}
 .search-bar .search-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(46,204,113,.35);}
 
 .sec-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.8rem;}
 .sec-title h2{color:var(--txt);font-size:1.4rem;font-weight:900;display:flex;align-items:center;gap:10px;letter-spacing:-.3px;}
 .sec-title h2 i{color:var(--y1);}
 .sec-title .result-count{color:var(--txt-m);font-size:.85rem;font-weight:600;}
-.sec-title .action-btn{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;border:none;
-  padding:9px 20px;border-radius:50px;font-weight:700;font-size:.82rem;display:inline-flex;
-  align-items:center;gap:7px;transition:.2s var(--ease);}
+.sec-title .action-btn{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;border:none;padding:9px 20px;border-radius:50px;font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:7px;transition:.2s var(--ease);}
 .sec-title .action-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(52,152,219,.35);}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   6. ENGINEER CARDS
-   ═══════════════════════════════════════════════════════════════════════ */
+/* ENGINEER CARDS */
 .eng-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem;}
-.eng-card{background:var(--sf);border-radius:24px;overflow:hidden;box-shadow:var(--sh-md);
-  transition:.25s var(--ease);position:relative;display:flex;flex-direction:column;
-  border:1px solid var(--bd);animation:fadeUp .5s var(--ease) both;}
+.eng-card{background:var(--sf);border-radius:24px;overflow:hidden;box-shadow:var(--sh-md);transition:.25s var(--ease);position:relative;display:flex;flex-direction:column;border:1px solid var(--bd);animation:fadeUp .5s var(--ease) both;}
 .eng-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:var(--g1);}
 .eng-card.featured{border-color:var(--y1);box-shadow:0 10px 26px -14px rgba(241,196,15,.35),var(--sh-md);}
 .eng-card-top{padding:1.8rem 1.4rem 1rem;text-align:center;position:relative;}
-.eng-photo{width:140px;height:140px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;
-  border:5px solid var(--bd);background:var(--sf-hover);display:flex;align-items:center;justify-content:center;
-  font-size:2.5rem;font-weight:900;color:var(--g4);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.1);}
+.eng-photo{width:140px;height:140px;border-radius:50%;object-fit:cover;margin:0 auto .8rem;border:5px solid var(--bd);background:var(--sf-hover);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;color:var(--g4);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.1);}
 .eng-photo img{width:100%;height:100%;object-fit:cover;}
 .eng-name{font-size:1.2rem;font-weight:800;color:var(--txt);line-height:1.2;margin-bottom:.25rem;}
 .eng-spec{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--g1);margin-bottom:.35rem;}
 .eng-loc{font-size:.8rem;color:var(--txt-m);display:inline-flex;align-items:center;gap:5px;}
 .eng-loc i{color:var(--r1);font-size:.72rem;}
 .eng-badges{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
-.eng-badge{background:var(--sf);border-radius:20px;padding:3px 9px;font-size:.62rem;font-weight:800;
-  letter-spacing:.3px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 8px rgba(0,0,0,.15);}
+.eng-badge{background:var(--sf);border-radius:20px;padding:3px 9px;font-size:.62rem;font-weight:800;letter-spacing:.3px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 8px rgba(0,0,0,.15);}
 .eng-badge.verified{background:#d1fae5;color:#065f46;}
 .eng-badge.featured{background:linear-gradient(135deg,#f1c40f,#f39c12);color:#0a3b2f;}
 .eng-body{padding:0 1.4rem 1.2rem;flex:1;display:flex;flex-direction:column;gap:.7rem;}
-.eng-bio{font-size:.83rem;color:var(--txt-3);line-height:1.55;display:-webkit-box;
-  -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.eng-bio{font-size:.83rem;color:var(--txt-3);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .eng-skills{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem;}
-.skill-chip{background:var(--sf-hover);color:var(--g4);font-size:.68rem;font-weight:700;
-  padding:3px 10px;border-radius:20px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.skill-chip{background:var(--sf-hover);color:var(--g4);font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
 a.skill-chip:hover{background:var(--g1);color:#fff;}
-.eng-rating{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:700;color:var(--txt-m);}
+.eng-rating{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--txt-m);margin-top:.2rem;}
 .eng-rating .stars{color:var(--y1);letter-spacing:1px;}
 .eng-meta{display:flex;gap:.7rem;font-size:.72rem;color:var(--txt-f);font-weight:600;flex-wrap:wrap;}
 .eng-meta span{display:inline-flex;align-items:center;gap:4px;}
 .eng-meta i{color:var(--b1);font-size:.68rem;}
 .eng-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--bd);}
-.eng-btn{flex:1;padding:9px 12px;border-radius:40px;font-weight:700;font-size:.8rem;border:none;
-  transition:.2s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.eng-btn{flex:1;padding:9px 12px;border-radius:40px;font-weight:700;font-size:.8rem;border:none;transition:.2s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:6px;}
 .eng-btn-contact{background:linear-gradient(135deg,#2ecc71,#27ae60);color:#fff;}
 .eng-btn-contact:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(46,204,113,.35);}
 .eng-btn-share{background:var(--sf-hover);color:var(--txt-m);flex:0 0 40px;padding:9px;}
 .eng-btn-share:hover{background:var(--y1);color:var(--g3);}
 
-.empty-state{text-align:center;padding:3.5rem 1rem;background:var(--sf);border-radius:24px;
-  border:2px dashed var(--bd-2);color:var(--txt-f);}
+.empty-state{text-align:center;padding:3.5rem 1rem;background:var(--sf);border-radius:24px;border:2px dashed var(--bd-2);color:var(--txt-f);}
 .empty-state i{font-size:3rem;color:var(--bd-2);margin-bottom:1rem;display:block;}
 .empty-state h3{color:var(--txt);font-size:1.1rem;margin-bottom:.4rem;}
 .empty-state p{font-size:.85rem;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   7. SKELETON LOADER
-   ═══════════════════════════════════════════════════════════════════════ */
-.skeleton{background:linear-gradient(90deg,var(--sf-hover) 25%,var(--bd) 50%,var(--sf-hover) 75%);
-  background-size:200% 100%;animation:skeleton 1.4s linear infinite;border-radius:12px;}
-.sk-card{background:var(--sf);border-radius:24px;padding:1.8rem 1.4rem;border:1px solid var(--bd);
-  display:flex;flex-direction:column;gap:.8rem;align-items:center;}
-.sk-line{height:14px;width:100%;border-radius:6px;}
-.sk-line.w-60{width:60%;} .sk-line.w-40{width:40%;} .sk-line.w-80{width:80%;}
-.sk-circle{width:140px;height:140px;border-radius:50%;}
-
-/* ═══════════════════════════════════════════════════════════════════════
-   8. JOB BOARD
-   ═══════════════════════════════════════════════════════════════════════ */
+/* JOB BOARD */
 .jobs-section{margin-top:3rem;}
 .jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.3rem;}
-.job-card{background:var(--sf);border-radius:20px;padding:1.4rem;box-shadow:var(--sh-md);
-  border:1px solid var(--bd);border-left:4px solid var(--b1);display:flex;flex-direction:column;gap:.7rem;
-  transition:.25s var(--ease);animation:fadeUp .5s var(--ease) both;}
+.job-card{background:var(--sf);border-radius:20px;padding:1.4rem;box-shadow:var(--sh-md);border:1px solid var(--bd);border-left:4px solid var(--b1);display:flex;flex-direction:column;gap:.7rem;transition:.25s var(--ease);animation:fadeUp .5s var(--ease) both;}
 .job-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lg);border-left-color:var(--y1);}
 .job-card.closed{opacity:.6;border-left-color:var(--txt-f);}
 .job-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;}
@@ -276,154 +182,116 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
 .job-status{font-size:.65rem;font-weight:800;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;}
 .job-status.open{background:#d1fae5;color:#065f46;}
 .job-status.closed{background:#fef3c7;color:#92400e;}
-.job-desc{font-size:.85rem;color:var(--txt-3);line-height:1.55;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.job-desc{font-size:.85rem;color:var(--txt-3);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .job-meta{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.75rem;color:var(--txt-m);font-weight:600;}
 .job-meta span{display:inline-flex;align-items:center;gap:4px;}
 .job-meta i{color:var(--g1);font-size:.68rem;}
-.job-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;
-  border-top:1px dashed var(--bd);margin-top:auto;gap:.5rem;}
+.job-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px dashed var(--bd);margin-top:auto;gap:.5rem;}
 .job-posted{font-size:.7rem;color:var(--txt-f);}
-.job-apply{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;border:none;
-  padding:8px 18px;border-radius:50px;font-weight:700;font-size:.78rem;display:inline-flex;
-  align-items:center;gap:6px;transition:.2s var(--ease);}
+.job-apply{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-weight:700;font-size:.78rem;display:inline-flex;align-items:center;gap:6px;transition:.2s var(--ease);}
 .job-apply:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(52,152,219,.35);}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   9. SHOWCASE
-   ═══════════════════════════════════════════════════════════════════════ */
+/* SHOWCASE */
 .showcase-section{margin-top:3rem;}
-.showcase-carousel{position:relative;width:100%;aspect-ratio:16/9;max-height:520px;border-radius:28px;
-  overflow:hidden;background:linear-gradient(135deg,#0a3b2f,#1b6d5e);box-shadow:var(--sh-lg);
-  border:3px solid var(--y1);animation:fadeUp .6s var(--ease) both;}
+.showcase-carousel{position:relative;width:100%;aspect-ratio:16/9;max-height:520px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#0a3b2f,#1b6d5e);box-shadow:var(--sh-lg);border:3px solid var(--y1);animation:fadeUp .6s var(--ease) both;}
 .showcase-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none;}
 .showcase-slide.active{opacity:1;pointer-events:auto;}
 .showcase-slide img,.showcase-slide video{width:100%;height:100%;object-fit:cover;display:block;background:#062b22;}
 .showcase-slide.active img{animation:kenBurns 10s ease-in-out infinite alternate;}
-.showcase-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;color:#a9e6cf;text-align:center;padding:2rem;gap:.5rem;}
+.showcase-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a9e6cf;text-align:center;padding:2rem;gap:.5rem;}
 .showcase-empty i{font-size:4rem;color:var(--y1);animation:floatY 3s ease-in-out infinite;margin-bottom:.5rem;}
 .showcase-empty p{font-weight:800;color:#fff;font-size:1.1rem;}
-.showcase-empty small{font-size:.82rem;color:#a9e6cf;max-width:520px;}
 .showcase-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3;}
-.showcase-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.4);
-  cursor:pointer;transition:.3s;padding:0;}
+.showcase-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s;padding:0;}
 .showcase-dot.active{background:var(--y1);border-color:var(--y1);transform:scale(1.3);}
-.showcase-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
-  background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.4);color:#fff;cursor:pointer;z-index:3;
-  display:flex;align-items:center;justify-content:center;transition:.3s;font-size:1rem;}
+.showcase-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.4);color:#fff;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;transition:.3s;font-size:1rem;}
 .showcase-nav:hover{background:var(--y1);color:var(--g3);border-color:var(--y1);}
 .showcase-nav.prev{left:16px;} .showcase-nav.next{right:16px;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   10. MODALS
-   ═══════════════════════════════════════════════════════════════════════ */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:5000;display:none;
-  align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:5000;display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
 .modal-overlay.active{display:flex;}
-.modal{background:var(--sf);border-radius:20px;width:100%;max-width:660px;
-  box-shadow:var(--sh-xl);animation:modalIn .3s var(--ease);overflow:hidden;color:var(--txt-2);}
+.modal{background:var(--sf);border-radius:20px;width:100%;max-width:660px;box-shadow:var(--sh-xl);animation:modalIn .3s var(--ease);overflow:hidden;color:var(--txt-2);}
 .modal.wide{max-width:900px;}
 @keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97);}to{opacity:1;transform:none;}}
-.modal-head{background:linear-gradient(135deg,#0a3b2f,#1b6d5e);color:#fff;padding:1.1rem 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:3px solid var(--y1);}
+.modal-head{background:linear-gradient(135deg,#0a3b2f,#1b6d5e);color:#fff;padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:3px solid var(--y1);}
 .modal-head h3{font-size:1.05rem;display:flex;align-items:center;gap:9px;font-weight:800;}
 .modal-head h3 i{color:var(--y1);}
-.modal-close{background:rgba(255,255,255,.18);border:none;color:#fff;width:34px;height:34px;
-  border-radius:50%;font-size:1rem;transition:.2s var(--ease);display:flex;align-items:center;
-  justify-content:center;flex-shrink:0;}
+.modal-close{background:rgba(255,255,255,.18);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1rem;transition:.2s var(--ease);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .modal-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg);}
 .modal-body{padding:1.5rem;max-height:calc(100vh - 200px);overflow-y:auto;background:var(--sf);}
 .modal-body::-webkit-scrollbar{width:8px;}
 .modal-body::-webkit-scrollbar-thumb{background:var(--bd-2);border-radius:10px;}
-.modal-body::-webkit-scrollbar-track{background:transparent;}
 
-/* Profile modal */
-.profile-hero{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;padding-bottom:1.2rem;
-  border-bottom:2px solid var(--bd);margin-bottom:1.2rem;}
-.profile-hero .avatar{width:110px;height:110px;border-radius:50%;background:var(--sf-hover);
-  display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;color:var(--g4);
-  overflow:hidden;border:4px solid var(--g1);flex-shrink:0;animation:pulseRing 3s ease-in-out infinite;}
+/* PROFILE */
+.profile-hero{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;padding-bottom:1.2rem;border-bottom:2px solid var(--bd);margin-bottom:1.2rem;}
+.profile-hero .avatar{width:110px;height:110px;border-radius:50%;background:var(--sf-hover);display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;color:var(--g4);overflow:hidden;border:4px solid var(--g1);flex-shrink:0;animation:pulseRing 3s ease-in-out infinite;}
 .profile-hero .avatar img{width:100%;height:100%;object-fit:cover;}
 .profile-hero h2{font-size:1.5rem;color:var(--txt);font-weight:900;}
 .profile-hero .role{color:var(--g1);font-weight:700;margin-top:.2rem;}
 .profile-hero .loc{color:var(--txt-m);font-size:.85rem;margin-top:.3rem;}
 .profile-section{margin-bottom:1.4rem;animation:fadeUp .4s var(--ease) both;}
-.profile-section h4{color:var(--txt);font-size:1rem;font-weight:800;margin-bottom:.7rem;
-  display:flex;align-items:center;gap:8px;}
+.profile-section h4{color:var(--txt);font-size:1rem;font-weight:800;margin-bottom:.7rem;display:flex;align-items:center;gap:8px;}
 .profile-section h4 i{color:var(--y1);}
 .profile-section p{font-size:.88rem;color:var(--txt-3);line-height:1.65;}
 .cert-block{background:var(--sf-alt);border-left:3px solid var(--g1);padding:.7rem 1rem;border-radius:10px;margin-bottom:.6rem;}
 .cert-block .cert-title{font-weight:800;color:var(--txt);font-size:.9rem;}
 .cert-block .cert-period{color:var(--txt-f);font-size:.76rem;margin-bottom:.3rem;}
 .cert-block ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.82rem;color:var(--txt-3);line-height:1.55;}
-.cert-block ul li{margin-bottom:.2rem;}
 .exp-item{background:var(--sf-alt);border:1px solid var(--bd);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.6rem;}
 .exp-item .exp-role{font-weight:800;color:var(--txt);font-size:.92rem;}
 .exp-item .exp-company{color:var(--g1);font-weight:700;font-size:.82rem;}
 .exp-item .exp-period{color:var(--txt-f);font-size:.76rem;margin-bottom:.4rem;}
 .exp-item ul{margin:0;padding-left:1.1rem;font-size:.82rem;color:var(--txt-3);line-height:1.55;}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem;}
-.gallery-grid img,.gallery-grid video{width:100%;height:140px;object-fit:cover;border-radius:10px;
-  border:2px solid var(--bd);cursor:pointer;transition:.2s var(--ease);background:#062b22;}
+.gallery-grid img,.gallery-grid video{width:100%;height:140px;object-fit:cover;border-radius:10px;border:2px solid var(--bd);cursor:pointer;transition:.2s var(--ease);background:#062b22;}
 .gallery-grid img:hover,.gallery-grid video:hover{transform:scale(1.04);border-color:var(--g1);}
 
-/* Reviews */
+/* REVIEWS */
 .review-card{background:var(--sf-alt);border:1px solid var(--bd);border-radius:12px;padding:.8rem 1rem;margin-bottom:.5rem;}
 .review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem;}
 .review-head strong{font-size:.9rem;color:var(--txt);}
 .review-stars{color:var(--y1);font-size:.9rem;letter-spacing:1px;}
 .review-date{font-size:.7rem;color:var(--txt-f);margin-bottom:.3rem;}
 .review-text{font-size:.85rem;color:var(--txt-3);line-height:1.5;}
-.review-summary{display:flex;align-items:center;gap:12px;padding:.7rem 1rem;background:var(--sf-alt);
-  border-radius:12px;margin-bottom:.8rem;}
+.review-summary{display:flex;align-items:center;gap:1.2rem;padding:.8rem 1rem;background:var(--sf-alt);border-radius:12px;margin-bottom:.8rem;flex-wrap:wrap;}
 .review-summary .big{font-size:1.8rem;font-weight:900;color:var(--y1);line-height:1;}
 .review-summary .stars-big{color:var(--y1);font-size:1.1rem;letter-spacing:2px;}
 .review-summary .count{font-size:.78rem;color:var(--txt-m);}
+.star-picker{display:flex;gap:4px;margin-bottom:.3rem;}
+.star-picker span{font-size:1.7rem;color:var(--bd-2);cursor:pointer;transition:.15s;}
+.star-picker span.active{color:var(--y1);transform:scale(1.08);}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   11. FORMS
-   ═══════════════════════════════════════════════════════════════════════ */
+/* FORMS */
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.9rem;}
 .form-row .full{grid-column:1 / -1;}
 .field-label{display:block;font-size:.78rem;font-weight:700;color:var(--txt);margin-bottom:.35rem;}
 .field-label .req{color:var(--r1);margin-left:2px;}
-.form-input,.form-textarea{width:100%;padding:11px 16px;border:1.5px solid var(--bd-2);border-radius:60px;
-  background:var(--in-bg);font-size:.9rem;color:var(--txt);transition:.2s var(--ease);}
+.form-input,.form-textarea{width:100%;padding:11px 16px;border:1.5px solid var(--bd-2);border-radius:60px;background:var(--in-bg);font-size:.9rem;color:var(--txt);transition:.2s var(--ease);}
 .form-textarea{border-radius:16px;resize:vertical;min-height:80px;}
 .form-input:focus,.form-textarea:focus{outline:none;border-color:var(--g1);box-shadow:0 0 0 4px rgba(46,204,113,.12);}
 .form-input::placeholder,.form-textarea::placeholder{color:var(--txt-f);}
 .form-input[type="file"]{padding-top:8px;padding-bottom:8px;}
-.btn-primary{background:linear-gradient(95deg,#2ecc71,#27ae60);padding:12px 26px;border-radius:60px;
-  font-weight:800;border:none;color:#fff;transition:.2s var(--ease);font-size:.92rem;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.btn-primary{background:linear-gradient(95deg,#2ecc71,#27ae60);padding:12px 26px;border-radius:60px;font-weight:800;border:none;color:#fff;transition:.2s var(--ease);font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,204,113,.3);}
 .btn-primary.full{width:100%;}
 .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
-.btn-secondary{background:var(--sf-hover);color:var(--txt);padding:11px 22px;border-radius:60px;
-  font-weight:700;border:1px solid var(--bd-2);font-size:.85rem;display:inline-flex;
-  align-items:center;justify-content:center;gap:7px;transition:.2s var(--ease);}
+.btn-secondary{background:var(--sf-hover);color:var(--txt);padding:11px 22px;border-radius:60px;font-weight:700;border:1px solid var(--bd-2);font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s var(--ease);}
 .btn-secondary:hover{background:var(--bd);transform:translateY(-2px);}
 .alert{border-radius:12px;padding:10px 14px;font-size:.85rem;margin-bottom:1rem;font-weight:600;}
 .alert.info{background:#e0f0ff;color:#1c5f9e;}
 [data-theme="dark"] .alert.info{background:#1c3a5f;color:#93c5fd;}
 
-/* Contact */
-.contact-card{background:var(--sf-alt);border-radius:16px;padding:1rem;margin-bottom:1rem;
-  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:1px solid var(--bd);}
-.contact-photo{width:70px;height:70px;border-radius:50%;background:var(--sf-hover);
-  display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--g4);
-  font-size:1.4rem;overflow:hidden;border:3px solid var(--g1);flex-shrink:0;}
+/* CONTACT */
+.contact-card{background:var(--sf-alt);border-radius:16px;padding:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:1px solid var(--bd);}
+.contact-photo{width:70px;height:70px;border-radius:50%;background:var(--sf-hover);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--g4);font-size:1.4rem;overflow:hidden;border:3px solid var(--g1);flex-shrink:0;}
 .contact-photo img{width:100%;height:100%;object-fit:cover;}
 .contact-info{flex:1;min-width:150px;}
 .contact-info h4{color:var(--txt);font-size:1.05rem;font-weight:800;}
 .contact-info .spec{color:var(--g1);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
 .contact-info .loc{color:var(--txt-m);font-size:.78rem;margin-top:3px;}
 .contact-buttons{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.6rem;margin-bottom:1.2rem;}
-.contact-btn{padding:12px 8px;border-radius:14px;font-weight:700;font-size:.82rem;text-decoration:none;
-  text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s var(--ease);
-  border:none;}
+.contact-btn{padding:12px 8px;border-radius:14px;font-weight:700;font-size:.82rem;text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.2s var(--ease);border:none;}
 .contact-btn i{font-size:1.3rem;}
 .contact-btn.call{background:#dbeafe;color:#1e40af;}
 .contact-btn.call:hover{background:#1e40af;color:#fff;transform:translateY(-2px);}
@@ -434,34 +302,24 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
 .contact-btn.linkedin{background:#dbeafe;color:#0a66c2;}
 .contact-btn.linkedin:hover{background:#0a66c2;color:#fff;transform:translateY(-2px);}
 
-/* Tabs */
+/* TABS */
 .tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;border-bottom:2px solid var(--bd);overflow-x:auto;}
-.tab{padding:10px 20px;border:none;background:transparent;font-weight:700;font-size:.85rem;
-  color:var(--txt-m);cursor:pointer;border-bottom:3px solid transparent;transition:.2s var(--ease);
-  white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
+.tab{padding:10px 20px;border:none;background:transparent;font-weight:700;font-size:.85rem;color:var(--txt-m);cursor:pointer;border-bottom:3px solid transparent;transition:.2s var(--ease);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;}
 .tab:hover{color:var(--txt);}
 .tab.active{color:var(--g1);border-bottom-color:var(--g1);}
 .tab-panel{display:none;animation:fadeUp .3s var(--ease) both;}
 .tab-panel.active{display:block;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   12. DASHBOARD / ADMIN
-   ═══════════════════════════════════════════════════════════════════════ */
-.dash-header{display:flex;align-items:center;gap:1.5rem;padding-bottom:1.5rem;
-  border-bottom:2px solid var(--bd);margin-bottom:1.5rem;flex-wrap:wrap;}
-.dash-avatar{width:120px;height:120px;border-radius:50%;background:var(--sf-hover);
-  display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;
-  color:var(--g4);overflow:hidden;border:4px solid var(--g1);flex-shrink:0;}
+/* DASHBOARD & ADMIN */
+.dash-header{display:flex;align-items:center;gap:1.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--bd);margin-bottom:1.5rem;flex-wrap:wrap;}
+.dash-avatar{width:120px;height:120px;border-radius:50%;background:var(--sf-hover);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:var(--g4);overflow:hidden;border:4px solid var(--g1);flex-shrink:0;}
 .dash-avatar img{width:100%;height:100%;object-fit:cover;}
-
 .admin-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.85rem;}
-.admin-table th{background:var(--sf-hover);color:var(--txt);padding:10px;text-align:left;
-  border-bottom:2px solid var(--bd-2);font-weight:800;}
+.admin-table th{background:var(--sf-hover);color:var(--txt);padding:10px;text-align:left;border-bottom:2px solid var(--bd-2);font-weight:800;}
 .admin-table td{padding:10px;border-bottom:1px solid var(--bd);vertical-align:middle;color:var(--txt-3);}
 .admin-table tr:hover{background:var(--sf-alt);}
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap;}
-.admin-btn{padding:6px 12px;border-radius:6px;border:none;font-weight:700;font-size:.75rem;
-  display:inline-flex;align-items:center;gap:4px;color:#fff;transition:.2s var(--ease);}
+.admin-btn{padding:6px 12px;border-radius:6px;border:none;font-weight:700;font-size:.75rem;display:inline-flex;align-items:center;gap:4px;color:#fff;transition:.2s var(--ease);text-decoration:none;}
 .admin-btn:hover{transform:translateY(-1px);}
 .admin-btn-verify{background:#3498db;}
 .admin-btn-feature{background:#f39c12;}
@@ -470,53 +328,37 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
 .admin-btn-reset{background:#9b59b6;}
 .admin-btn-approve{background:#2ecc71;}
 .admin-btn-reject{background:#e74c3c;}
-
 .stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;}
-.stat-card{background:var(--sf-alt);border-radius:14px;padding:1rem;border:1px solid var(--bd);
-  border-left:4px solid var(--g1);}
+.stat-card{background:var(--sf-alt);border-radius:14px;padding:1rem;border:1px solid var(--bd);border-left:4px solid var(--g1);}
 .stat-card .label{font-size:.7rem;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.5px;}
 .stat-card .value{font-size:1.8rem;font-weight:900;color:var(--txt);line-height:1.1;margin-top:.3rem;}
 .stat-card.gold{border-left-color:var(--y1);}
 .stat-card.blue{border-left-color:var(--b1);}
 .stat-card.purple{border-left-color:var(--p1);}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   13. TOASTS
-   ═══════════════════════════════════════════════════════════════════════ */
-.toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);
-  z-index:10000;display:flex;flex-direction:column;gap:.5rem;pointer-events:none;
-  max-width:90vw;align-items:center;}
-.toast{background:var(--g3);color:#fff;padding:12px 22px;border-radius:50px;font-weight:700;
-  font-size:.88rem;box-shadow:var(--sh-xl);display:flex;align-items:center;gap:9px;
-  animation:toastIn .3s var(--ease);pointer-events:auto;max-width:100%;}
+/* TOASTS */
+.toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:10000;display:flex;flex-direction:column;gap:.5rem;pointer-events:none;max-width:90vw;align-items:center;}
+.toast{background:var(--g3);color:#fff;padding:12px 22px;border-radius:50px;font-weight:700;font-size:.88rem;box-shadow:var(--sh-xl);display:flex;align-items:center;gap:9px;animation:toastIn .3s var(--ease);pointer-events:auto;max-width:100%;}
 .toast.success{background:linear-gradient(135deg,#2ecc71,#27ae60);}
 .toast.error{background:linear-gradient(135deg,#e74c3c,#c0392b);}
 .toast.info{background:linear-gradient(135deg,#3498db,#2980b9);}
 .toast.warn{background:linear-gradient(135deg,#f39c12,#d68910);color:#0a3b2f;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   14. FOOTER
-   ═══════════════════════════════════════════════════════════════════════ */
-.designer-credit{text-align:center;margin:2rem 0 1rem;padding:.9rem;
-  background:linear-gradient(95deg,#f1c40f,#f39c12);border-radius:60px;color:var(--g3);font-weight:bold;}
+/* FOOTER */
+.designer-credit{text-align:center;margin:2rem 0 1rem;padding:.9rem;background:linear-gradient(95deg,#f1c40f,#f39c12);border-radius:60px;color:var(--g3);font-weight:bold;}
 .modern-footer{background:#0a3b2f;border-radius:2rem 2rem 0 0;margin-top:2.5rem;padding:2rem 2rem 1rem;color:#e0f2e9;}
 .footer-flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;max-width:1400px;margin:0 auto;}
 .footer-flex h5{color:var(--y1);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:.7rem;}
 .footer-flex p,.footer-flex a{font-size:.82rem;color:#c9e6db;line-height:1.7;text-decoration:none;}
 .footer-flex a:hover{color:var(--y1);}
 .social-icons{margin-top:.6rem;}
-.social-icons a{background:rgba(255,255,255,.12);width:42px;height:42px;display:inline-flex;
-  align-items:center;justify-content:center;border-radius:50%;margin-right:10px;color:#fff;
-  font-size:1.1rem;transition:.2s var(--ease);text-decoration:none;}
+.social-icons a{background:rgba(255,255,255,.12);width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-right:10px;color:#fff;font-size:1.1rem;transition:.2s var(--ease);text-decoration:none;}
 .social-icons a:hover{background:var(--y1);color:var(--g3);transform:translateY(-3px);}
 .social-icons a.li:hover{background:#0a66c2;color:#fff;}
 .social-icons a.wa:hover{background:#25D366;color:#fff;}
-.footer-bottom{text-align:center;margin-top:1.8rem;padding-top:1rem;border-top:1px solid #2c7a5e;
-  font-size:.82rem;max-width:1400px;margin-left:auto;margin-right:auto;}
+.footer-bottom{text-align:center;margin-top:1.8rem;padding-top:1rem;border-top:1px solid #2c7a5e;font-size:.82rem;max-width:1400px;margin-left:auto;margin-right:auto;}
 
-/* ═══════════════════════════════════════════════════════════════════════
-   15. RESPONSIVE
-   ═══════════════════════════════════════════════════════════════════════ */
+/* RESPONSIVE */
 @media (max-width:1100px){
   .topbar-clock{font-size:1.3rem;padding:9px 20px;letter-spacing:1.8px;}
   .topbar-left{font-size:.86rem;gap:1rem;}
@@ -571,7 +413,6 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   <div class="stripe stripe4"></div><div class="stripe stripe5"></div>
 </div>
 
-<!-- ═══════════ TOP BANNER ═══════════ -->
 <div class="topbar">
   <div class="topbar-inner">
     <div class="topbar-left">
@@ -593,7 +434,6 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ HERO ═══════════ -->
 <header class="hero">
   <div class="hero-grid">
     <div class="hero-text">
@@ -643,7 +483,6 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
   <div class="eng-grid" id="engGrid"></div>
 
-  <!-- JOB BOARD -->
   <section class="jobs-section">
     <div class="sec-title">
       <h2><i class="fas fa-briefcase"></i> Job Board</h2>
@@ -701,7 +540,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   <div class="footer-bottom">© 2026 Samson Tech Solution | Created by <strong>MR SAMSON RUMBA</strong> — ICT Manager</div>
 </footer>
 
-<!-- ═══════════ CONTACT MODAL ═══════════ -->
+<!-- CONTACT MODAL -->
 <div class="modal-overlay" id="contactModal">
   <div class="modal">
     <div class="modal-head">
@@ -737,7 +576,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ PROFILE MODAL ═══════════ -->
+<!-- PROFILE MODAL -->
 <div class="modal-overlay" id="profileModal">
   <div class="modal wide">
     <div class="modal-head">
@@ -748,7 +587,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ AUTH MODAL ═══════════ -->
+<!-- AUTH MODAL -->
 <div class="modal-overlay" id="authModal">
   <div class="modal">
     <div class="modal-head">
@@ -792,6 +631,10 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
             <input type="text" class="form-input" id="regSpec" required placeholder="e.g. Network Engineer">
           </div>
           <div>
+            <label class="field-label">Category</label>
+            <select class="form-input" id="regCategory" required></select>
+          </div>
+          <div class="full">
             <label class="field-label">Location</label>
             <input type="text" class="form-input" id="regLocation" required placeholder="e.g. Mombasa">
           </div>
@@ -820,7 +663,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ DASHBOARD MODAL ═══════════ -->
+<!-- DASHBOARD MODAL -->
 <div class="modal-overlay" id="dashModal">
   <div class="modal wide">
     <div class="modal-head">
@@ -830,10 +673,11 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
     <div class="modal-body">
       <div class="dash-header">
         <div class="dash-avatar" id="dashAvatar">J</div>
-        <div>
+        <div style="flex:1;min-width:200px;">
           <h2 id="dashName" style="color:var(--txt); font-size:1.5rem; font-weight:900;">Loading...</h2>
           <div id="dashSpec" style="color:#2ecc71; font-weight:700;">Specialty</div>
           <div id="dashEmail" style="color:var(--txt-m); font-size:0.85rem; margin-top:4px;"></div>
+          <div id="dashVerifBadge" style="margin-top:8px;"></div>
         </div>
       </div>
 
@@ -958,7 +802,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ ADMIN MODAL ═══════════ -->
+<!-- ADMIN MODAL -->
 <div class="modal-overlay" id="adminModal">
   <div class="modal wide">
     <div class="modal-head" style="background:linear-gradient(135deg,#4a235a,#6c3483);">
@@ -970,6 +814,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
         <button class="tab active" data-tab="engineers" onclick="switchAdminTab('engineers')"><i class="fas fa-users"></i> Engineers</button>
         <button class="tab" data-tab="jobs" onclick="switchAdminTab('jobs')"><i class="fas fa-briefcase"></i> Jobs</button>
         <button class="tab" data-tab="verifications" onclick="switchAdminTab('verifications')"><i class="fas fa-shield-alt"></i> Verifications</button>
+        <button class="tab" data-tab="reviews" onclick="switchAdminTab('reviews')"><i class="fas fa-star"></i> Reviews</button>
         <button class="tab" data-tab="analytics" onclick="switchAdminTab('analytics')"><i class="fas fa-chart-line"></i> Analytics</button>
       </div>
 
@@ -996,6 +841,10 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
         <div id="adminVerifBody"></div>
       </div>
 
+      <div class="tab-panel" id="admin-tab-reviews">
+        <div id="adminReviewsBody"></div>
+      </div>
+
       <div class="tab-panel" id="admin-tab-analytics">
         <div id="adminAnalyticsBody"><p style="color:var(--txt-m);">Loading analytics…</p></div>
       </div>
@@ -1003,7 +852,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ RESET PASSWORD MODAL ═══════════ -->
+<!-- RESET PASSWORD MODAL -->
 <div class="modal-overlay" id="resetPasswordModal">
   <div class="modal">
     <div class="modal-head">
@@ -1024,7 +873,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ JOB POST MODAL ═══════════ -->
+<!-- JOB POST MODAL -->
 <div class="modal-overlay" id="jobPostModal">
   <div class="modal">
     <div class="modal-head">
@@ -1073,7 +922,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ JOB APPLY MODAL ═══════════ -->
+<!-- JOB APPLY MODAL -->
 <div class="modal-overlay" id="jobApplyModal">
   <div class="modal">
     <div class="modal-head">
@@ -1107,7 +956,7 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
   </div>
 </div>
 
-<!-- ═══════════ SHARE MODAL ═══════════ -->
+<!-- SHARE MODAL -->
 <div class="modal-overlay" id="shareModal">
   <div class="modal">
     <div class="modal-head">
@@ -1134,9 +983,6 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ═══════════════════════════════════════════════════════════════════════
-   SUPABASE CLIENT + CONFIG
-   ═══════════════════════════════════════════════════════════════════════ */
 const SUPABASE_URL = 'https://jakyaaelrojppuzssvvg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_TFGWuiTdQntDrfcgJKqmHg_5FGNMs6g';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1158,26 +1004,25 @@ const FOUNDER_PHOTOS = [
   'po14.jpg.jpg','po16.jpg.jpg','wsp1.png','wsp2.jpg','wsp3.png','wsp4.jpg'
 ];
 
-const ENGINEERS_KEY = 'sts_engineers_v5';
+const ENGINEERS_KEY = 'sts_engineers_v6';
 const ADMIN_EMAIL = 'kamanzasam7@gmail.com';
 const FOUNDER_PHONE = '0784570565';
 const FOUNDER_WHATSAPP = '0784570565';
 const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/samson-kamanza-b44334203';
 const FOUNDER_YEARS = 3;
 
-/* Categories */
 const CATEGORIES = [
-  { key: 'network', label: 'Network', icon: 'fa-network-wired' },
-  { key: 'software', label: 'Software', icon: 'fa-code' },
-  { key: 'hardware', label: 'Hardware', icon: 'fa-microchip' },
-  { key: 'electrical', label: 'Electrical', icon: 'fa-bolt' },
-  { key: 'civil', label: 'Civil', icon: 'fa-building' },
-  { key: 'plumbing', label: 'Plumbing', icon: 'fa-faucet' },
-  { key: 'cctv', label: 'CCTV & Security', icon: 'fa-video' },
-  { key: 'solar', label: 'Solar', icon: 'fa-sun' },
-  { key: 'hvac', label: 'HVAC', icon: 'fa-wind' },
-  { key: 'pos', label: 'POS & Retail', icon: 'fa-cash-register' },
-  { key: 'other', label: 'Other', icon: 'fa-tools' }
+  { key: 'network', label: 'Network' },
+  { key: 'software', label: 'Software' },
+  { key: 'hardware', label: 'Hardware' },
+  { key: 'electrical', label: 'Electrical' },
+  { key: 'civil', label: 'Civil' },
+  { key: 'plumbing', label: 'Plumbing' },
+  { key: 'cctv', label: 'CCTV & Security' },
+  { key: 'solar', label: 'Solar' },
+  { key: 'hvac', label: 'HVAC' },
+  { key: 'pos', label: 'POS & Retail' },
+  { key: 'other', label: 'Other' }
 ];
 
 const DEFAULT_FOUNDER = {
@@ -1212,27 +1057,24 @@ const DEFAULT_FOUNDER = {
   registeredAt: '2026-01-01'
 };
 
-/* State */
 let showcaseIndex = 0, showcaseTimer = null, showcasePaused = false;
-let engineersCache = [], jobsCache = [], applicationsCache = [], reviewsCache = {};
+let engineersCache = [], jobsCache = [], allReviewsCache = [], verificationsCache = [];
 let currentUser = null, currentProfile = null, adminEditTargetId = null;
 let pendingApplyJobId = null, pendingShareUrl = '', pendingShareText = '';
+let reviewModalEngineerId = null;
 
-/* Helpers */
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function initials(name){ return String(name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
 function escapeAttr(s){ return esc(s); }
 function isVideoMedia(path){ return /\.mp4(?:[?#].*)?$/i.test(String(path||'')); }
 function normalizeWa(num){ let n=String(num||'').replace(/[^\d]/g,''); if(n.startsWith('0'))n='254'+n.slice(1); return n; }
-function stars(n){ n = Math.round(Number(n)||0); return '★'.repeat(n) + '☆'.repeat(5-n); }
+function stars(n){ n = Math.max(0, Math.min(5, Math.round(Number(n)||0))); return '★'.repeat(n) + '☆'.repeat(5-n); }
 function fmtDate(d){ if(!d) return '—'; try{ return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return '—'; } }
 function timeAgo(d){ if(!d) return '—'; const diff=(Date.now()-new Date(d))/1000; if(diff<60) return 'just now'; if(diff<3600) return Math.floor(diff/60)+'m ago'; if(diff<86400) return Math.floor(diff/3600)+'h ago'; return Math.floor(diff/86400)+'d ago'; }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   TOASTS
-   ═══════════════════════════════════════════════════════════════════════ */
-window.toast = function(msg, type='info', ms=3000){
+window.toast = function(msg, type='info', ms=3500){
   const c = document.getElementById('toastContainer');
+  if(!c) return;
   const t = document.createElement('div');
   t.className = 'toast ' + type;
   const icon = { success:'fa-check-circle', error:'fa-exclamation-circle', info:'fa-info-circle', warn:'fa-exclamation-triangle' }[type] || 'fa-info-circle';
@@ -1241,16 +1083,11 @@ window.toast = function(msg, type='info', ms=3000){
   setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(100%)'; t.style.transition = '.3s'; setTimeout(() => t.remove(), 300); }, ms);
 };
 
-/* ═══════════════════════════════════════════════════════════════════════
-   DARK MODE
-   ═══════════════════════════════════════════════════════════════════════ */
 function initTheme(){
   const saved = localStorage.getItem('sts_theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
   const icon = document.getElementById('themeIcon');
   if (icon) icon.className = saved === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = saved === 'dark' ? '#0a1512' : '#0a3b2f';
 }
 window.toggleTheme = function(){
   const cur = document.documentElement.getAttribute('data-theme');
@@ -1262,9 +1099,6 @@ window.toggleTheme = function(){
   toast(next === 'dark' ? 'Dark mode on' : 'Light mode on', 'info', 1500);
 };
 
-/* ═══════════════════════════════════════════════════════════════════════
-   FOUNDER OVERRIDES
-   ═══════════════════════════════════════════════════════════════════════ */
 function applyFounderOverrides(f){
   f.fullName = DEFAULT_FOUNDER.fullName;
   f.phone = FOUNDER_PHONE;
@@ -1290,9 +1124,6 @@ function applyFounderOverrides(f){
   return f;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   MAPPERS
-   ═══════════════════════════════════════════════════════════════════════ */
 function rowToEngineer(r){
   return {
     id: r.id, user_id: r.user_id, fullName: r.full_name || '', email: r.email || '',
@@ -1314,7 +1145,7 @@ function rowToEngineer(r){
   };
 }
 function engineerToRow(e){
-  return {
+  const row = {
     id: e.id, user_id: e.user_id || null, full_name: e.fullName, email: e.email || null,
     phone: e.phone || null, whatsapp: e.whatsapp || null, specialty: e.specialty || null,
     category: e.category || null, location: e.location || null, bio: e.bio || null,
@@ -1325,18 +1156,38 @@ function engineerToRow(e){
     linkedin: e.linkedin || null, portfolio: e.portfolio || null,
     verified: !!e.verified, is_founder: !!e.isFounder,
     featured: !!e.featured, featured_until: e.featured_until || null,
-    rating_avg: e.rating_avg || 0, rating_count: e.rating_count || 0,
     registered_at: e.registeredAt || new Date().toISOString()
   };
+  return row;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   LOAD DATA
-   ═══════════════════════════════════════════════════════════════════════ */
+function applyComputedRatings(){
+  const map = {};
+  allReviewsCache.forEach(r => {
+    const id = r.engineer_id;
+    if(!map[id]) map[id] = { sum: 0, count: 0 };
+    map[id].sum += Number(r.rating) || 0;
+    map[id].count += 1;
+  });
+  engineersCache.forEach(e => {
+    const m = map[e.id];
+    if (m && m.count > 0) {
+      e.rating_avg = Number((m.sum / m.count).toFixed(1));
+      e.rating_count = m.count;
+    } else {
+      e.rating_avg = Number(e.rating_avg) || 0;
+      e.rating_count = Number(e.rating_count) || 0;
+    }
+  });
+  localStorage.setItem(ENGINEERS_KEY, JSON.stringify(engineersCache));
+}
+
 async function upsertFounderRow(){
   try {
     const founder = applyFounderOverrides(JSON.parse(JSON.stringify(DEFAULT_FOUNDER)));
     const row = engineerToRow(founder);
+    delete row.rating_avg;
+    delete row.rating_count;
     const { error } = await supabaseClient.from(TABLE).upsert(row, { onConflict: 'id' });
     if (error) console.warn('[Supabase] Founder upsert:', error.message);
   } catch(e){ console.warn('upsert founder err', e); }
@@ -1350,7 +1201,7 @@ async function loadEngineersFromSupabase(){
     engineersCache = (data || []).map(rowToEngineer);
     localStorage.setItem(ENGINEERS_KEY, JSON.stringify(engineersCache));
   } catch (err) {
-    console.warn('[Supabase] Load failed, using localStorage:', err.message);
+    console.warn('[Supabase] Load engineers failed, using localStorage:', err.message);
     const raw = localStorage.getItem(ENGINEERS_KEY);
     if (raw) { try { engineersCache = JSON.parse(raw); } catch(e){} }
     if (!engineersCache.length) {
@@ -1369,6 +1220,31 @@ async function loadJobsFromSupabase(){
   return jobsCache;
 }
 
+async function loadAllReviewsFromSupabase(){
+  try {
+    const { data, error } = await supabaseClient.from(REVIEWS_TABLE).select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    allReviewsCache = data || [];
+  } catch(e){
+    console.warn('loadReviews err', e.message);
+    allReviewsCache = [];
+  }
+  applyComputedRatings();
+  return allReviewsCache;
+}
+
+async function loadVerificationsFromSupabase(){
+  try {
+    const { data, error } = await supabaseClient.from(VERIF_TABLE).select('*').order('submitted_at', { ascending: false });
+    if (error) throw error;
+    verificationsCache = data || [];
+  } catch(e){
+    console.warn('loadVerifications err', e.message);
+    verificationsCache = [];
+  }
+  return verificationsCache;
+}
+
 function getEngineers(){
   if (engineersCache.length) return engineersCache;
   const raw = localStorage.getItem(ENGINEERS_KEY);
@@ -1376,21 +1252,24 @@ function getEngineers(){
   return engineersCache;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   AUTH
-   ═══════════════════════════════════════════════════════════════════════ */
 window.openAuthModal = function(view) {
   document.getElementById('authModal').classList.add('active');
   document.getElementById('loginForm').style.display = 'none';
   document.getElementById('registerForm').style.display = 'none';
   document.getElementById('forgotForm').style.display = 'none';
   if (view === 'login') { document.getElementById('loginForm').style.display = 'block'; document.getElementById('authTitle').innerHTML = '<i class="fas fa-sign-in-alt"></i> Login'; }
-  else if (view === 'register') { document.getElementById('registerForm').style.display = 'block'; document.getElementById('authTitle').innerHTML = '<i class="fas fa-user-plus"></i> Register'; }
+  else if (view === 'register') {
+    document.getElementById('registerForm').style.display = 'block';
+    document.getElementById('authTitle').innerHTML = '<i class="fas fa-user-plus"></i> Register';
+    const regCat = document.getElementById('regCategory');
+    if (regCat) regCat.innerHTML = '<option value="">Select category...</option>' + CATEGORIES.map(c => `<option value="${c.key}">${c.label}</option>`).join('');
+  }
   else if (view === 'forgot') { document.getElementById('forgotForm').style.display = 'block'; document.getElementById('authTitle').innerHTML = '<i class="fas fa-key"></i> Reset Password'; }
 };
 
 function updateAuthUI() {
   const menu = document.getElementById('authMenu');
+  if (!menu) return;
   const isAdmin = currentUser && currentUser.email === ADMIN_EMAIL;
   if (currentUser && currentProfile) {
     menu.innerHTML = `
@@ -1404,14 +1283,51 @@ function updateAuthUI() {
   }
 }
 
+async function resolveProfileForUser(user){
+  if (!user) return null;
+  try {
+    let { data } = await supabaseClient.from(TABLE).select('*').eq('user_id', user.id).limit(1);
+    if (data && data.length) return data[0];
+
+    if (user.email) {
+      let res = await supabaseClient.from(TABLE).select('*').eq('email', user.email).limit(1);
+      if (res.data && res.data.length) {
+        const row = res.data[0];
+        if (!row.user_id) {
+          await supabaseClient.from(TABLE).update({ user_id: user.id }).eq('id', row.id);
+          row.user_id = user.id;
+        }
+        return row;
+      }
+    }
+
+    if (user.email !== ADMIN_EMAIL) {
+      const newRow = {
+        id: 'eng-' + user.id.slice(0, 8),
+        user_id: user.id,
+        full_name: user.user_metadata?.full_name || user.email.split('@')[0],
+        email: user.email,
+        specialty: 'Engineer',
+        category: 'other',
+        location: 'Kenya',
+        skills: [],
+        is_founder: false,
+        verified: false
+      };
+      const ins = await supabaseClient.from(TABLE).insert(newRow).select().single();
+      if (!ins.error && ins.data) return ins.data;
+    }
+  } catch(e){ console.warn('resolveProfile err', e); }
+  return null;
+}
+
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
   if (event === 'PASSWORD_RECOVERY') {
     document.getElementById('resetPasswordModal').classList.add('active');
   }
   if (session) {
     currentUser = session.user;
-    const { data } = await supabaseClient.from(TABLE).select('*').eq('user_id', currentUser.id).single();
-    currentProfile = data || null;
+    currentProfile = await resolveProfileForUser(currentUser);
   } else {
     currentUser = null; currentProfile = null;
   }
@@ -1446,8 +1362,11 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
   btn.textContent = 'Creating...'; btn.disabled = true;
   const email = document.getElementById('regEmail').value;
   const password = document.getElementById('regPassword').value;
+  const fullName = document.getElementById('regName').value;
 
-  const { data: authData, error: authError } = await supabaseClient.auth.signUp({ email, password });
+  const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+    email, password, options: { data: { full_name: fullName } }
+  });
   if (authError) { toast(authError.message, 'error'); btn.textContent = 'Create Account'; btn.disabled = false; return; }
 
   let photoUrl = '';
@@ -1466,16 +1385,17 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
   const newProfile = {
     id: 'eng-' + authData.user.id.slice(0, 8),
     user_id: authData.user.id,
-    full_name: document.getElementById('regName').value,
+    full_name: fullName,
     email: email,
     specialty: document.getElementById('regSpec').value,
+    category: document.getElementById('regCategory').value || 'other',
     location: document.getElementById('regLocation').value,
     skills: skillsArray,
     photo: photoUrl,
     is_founder: false,
     verified: false
   };
-  const { error: dbError } = await supabaseClient.from(TABLE).insert(newProfile);
+  const { error: dbError } = await supabaseClient.from(TABLE).upsert(newProfile, { onConflict: 'id' });
   if (dbError) toast('Profile creation failed: ' + dbError.message, 'error');
   else {
     toast('Registration successful! Please log in.', 'success');
@@ -1483,6 +1403,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
     window.open(`https://wa.me/254784570565?text=${encodeURIComponent(waMsg)}`, '_blank');
     closeModal('authModal');
     await loadEngineersFromSupabase();
+    applyComputedRatings();
     renderAll();
   }
   btn.textContent = 'Create Account'; btn.disabled = false;
@@ -1493,17 +1414,14 @@ function signOut() {
   toast('Signed out', 'info');
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   DASHBOARD
-   ═══════════════════════════════════════════════════════════════════════ */
 window.openDashboard = function() {
   if (!currentProfile) { toast('No profile found. Contact admin.', 'error'); return; }
   adminEditTargetId = null;
   const avatarEl = document.getElementById('dashAvatar');
   avatarEl.innerHTML = currentProfile.photo ? `<img src="${currentProfile.photo}">` : initials(currentProfile.full_name);
-  document.getElementById('dashName').textContent = currentProfile.full_name;
-  document.getElementById('dashSpec').textContent = currentProfile.specialty;
-  document.getElementById('dashEmail').textContent = currentProfile.email;
+  document.getElementById('dashName').textContent = currentProfile.full_name || 'Engineer';
+  document.getElementById('dashSpec').textContent = currentProfile.specialty || 'Engineer';
+  document.getElementById('dashEmail').textContent = currentProfile.email || '';
 
   document.getElementById('editName').value = currentProfile.full_name || '';
   document.getElementById('editSpec').value = currentProfile.specialty || '';
@@ -1519,10 +1437,24 @@ window.openDashboard = function() {
 
   document.getElementById('dashModal').classList.add('active');
   switchDashTab('profile');
+  updateDashVerifBadge();
   loadVerificationStatus();
   loadGalleryAndCV();
   loadMyApplications();
 };
+
+function updateDashVerifBadge(){
+  const el = document.getElementById('dashVerifBadge');
+  if(!el || !currentProfile) return;
+  if(currentProfile.verified){
+    el.innerHTML = `<span style="background:#d1fae5;color:#065f46;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:800;"><i class="fas fa-check-circle"></i> Verified Engineer</span>`;
+  } else {
+    const pending = verificationsCache.some(v => v.engineer_id === currentProfile.id && v.status === 'pending');
+    el.innerHTML = pending
+      ? `<span style="background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:800;"><i class="fas fa-clock"></i> Verification Pending</span>`
+      : `<span style="background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:800;"><i class="fas fa-exclamation-circle"></i> Not Verified — <a href="#" onclick="switchDashTab('verification');return false;" style="color:#991b1b;text-decoration:underline;">Get Verified</a></span>`;
+  }
+}
 
 window.switchDashTab = function(tab) {
   document.querySelectorAll('#dashModal .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
@@ -1569,6 +1501,7 @@ document.getElementById('editProfileForm').addEventListener('submit', async (e) 
   else {
     toast('Profile updated!', 'success');
     await loadEngineersFromSupabase();
+    applyComputedRatings();
     renderAll();
     if (isAdminEdit) renderAdminTable();
     closeModal('dashModal');
@@ -1582,13 +1515,13 @@ window.notifyAdminWhatsApp = function() {
   window.open(`https://wa.me/254784570565?text=${encodeURIComponent(msg)}`, '_blank');
 };
 
-/* ─── Verification ─── */
 async function loadVerificationStatus() {
   const wrap = document.getElementById('verificationStatus');
   if (!currentProfile || !wrap) return;
   wrap.innerHTML = '<p style="font-size:.85rem; color:var(--txt-m);">Loading…</p>';
   try {
-    const { data } = await supabaseClient.from(VERIF_TABLE).select('*').eq('engineer_id', currentProfile.id).order('submitted_at', { ascending: false });
+    const { data, error } = await supabaseClient.from(VERIF_TABLE).select('*').eq('engineer_id', currentProfile.id).order('submitted_at', { ascending: false });
+    if (error) throw error;
     if (!data || !data.length) {
       wrap.innerHTML = `<div style="padding:.8rem; background:var(--sf-alt); border-radius:10px; margin-bottom:1rem; border-left:3px solid var(--y1);">
         <strong style="font-size:.85rem; color:var(--txt);">No verification submitted yet</strong>
@@ -1599,22 +1532,27 @@ async function loadVerificationStatus() {
     wrap.innerHTML = data.map(v => {
       const statusColor = v.status === 'approved' ? '#2ecc71' : v.status === 'rejected' ? '#e74c3c' : '#f39c12';
       const statusIcon = v.status === 'approved' ? 'check-circle' : v.status === 'rejected' ? 'times-circle' : 'clock';
-      return `<div style="padding:.8rem; background:var(--sf-alt); border-radius:10px; margin-bottom:.6rem; border-left:3px solid ${statusColor}; display:flex; justify-content:space-between; align-items:center; gap:.8rem;">
+      return `<div style="padding:.8rem; background:var(--sf-alt); border-radius:10px; margin-bottom:.6rem; border-left:3px solid ${statusColor}; display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap;">
         <div>
-          <strong style="font-size:.85rem; color:var(--txt);">${esc(v.doc_type.replace(/_/g,' '))}</strong>
+          <strong style="font-size:.85rem; color:var(--txt);">${esc((v.doc_type||'').replace(/_/g,' '))}</strong>
           <p style="font-size:.72rem; color:var(--txt-f); margin-top:.2rem;">Submitted ${timeAgo(v.submitted_at)}</p>
+          ${v.file_url ? `<a href="${escapeAttr(v.file_url)}" target="_blank" style="font-size:.72rem;color:var(--b1);font-weight:700;">View document</a>` : ''}
         </div>
-        <span style="color:${statusColor}; font-weight:800; font-size:.78rem;"><i class="fas fa-${statusIcon}"></i> ${v.status}</span>
+        <span style="color:${statusColor}; font-weight:800; font-size:.78rem;"><i class="fas fa-${statusIcon}"></i> ${esc(v.status)}</span>
       </div>`;
     }).join('');
-  } catch(e){ wrap.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load status.</p>'; }
+    updateDashVerifBadge();
+  } catch(e){
+    console.warn('verif status err', e);
+    wrap.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load verification status. Make sure the <code>verifications</code> table exists and grants are applied.</p>';
+  }
 }
 
 document.getElementById('verificationForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (!currentUser || !currentProfile) return;
+  if (!currentUser || !currentProfile) { toast('Please log in first', 'error'); return; }
   const btn = document.getElementById('verifBtn');
-  btn.disabled = true; btn.textContent = 'Uploading...';
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
   const file = document.getElementById('verifFile').files[0];
   const docType = document.getElementById('verifType').value;
   if (!file) { toast('Select a file', 'error'); btn.disabled = false; btn.innerHTML = '<i class="fas fa-upload"></i> Submit for Verification'; return; }
@@ -1633,19 +1571,22 @@ document.getElementById('verificationForm').addEventListener('submit', async (e)
     });
     if (dbErr) throw dbErr;
     toast('Verification submitted! Admin will review shortly.', 'success');
+    await loadVerificationsFromSupabase();
     loadVerificationStatus();
     e.target.reset();
-  } catch(err) { toast('Upload failed: ' + err.message, 'error'); }
+  } catch(err) {
+    console.warn('verif upload', err);
+    toast('Upload failed: ' + (err.message || 'Unknown error'), 'error');
+  }
   btn.disabled = false; btn.innerHTML = '<i class="fas fa-upload"></i> Submit for Verification';
 });
 
-/* ─── Gallery & CV ─── */
 async function loadGalleryAndCV() {
   if (!currentProfile) return;
   const grid = document.getElementById('dashGalleryGrid');
   const extras = currentProfile.gallery_extra || [];
   grid.innerHTML = extras.length
-    ? extras.map(url => `<div style="position:relative;"><img src="${escapeAttr(url)}" alt="Work photo" style="width:100%; height:140px; object-fit:cover; border-radius:10px;"><button onclick="removeGalleryPhoto('${escapeAttr(url)}')" style="position:absolute; top:-6px; right:-6px; background:#e74c3c; color:#fff; border:none; width:24px; height:24px; border-radius:50%; font-size:.75rem; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.3);">✕</button></div>`).join('')
+    ? extras.map(url => `<div style="position:relative;"><img src="${escapeAttr(url)}" alt="Work photo" style="width:100%; height:140px; object-fit:cover; border-radius:10px;"><button type="button" onclick="removeGalleryPhoto('${escapeAttr(url)}')" style="position:absolute; top:-6px; right:-6px; background:#e74c3c; color:#fff; border:none; width:24px; height:24px; border-radius:50%; font-size:.75rem; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.3);">✕</button></div>`).join('')
     : '<p style="font-size:.82rem; color:var(--txt-f);">No work photos yet.</p>';
 
   const cvStatus = document.getElementById('cvStatus');
@@ -1670,6 +1611,7 @@ window.removeGalleryPhoto = async function(url) {
   else {
     currentProfile.gallery_extra = extras;
     await loadEngineersFromSupabase();
+    applyComputedRatings();
     loadGalleryAndCV();
     renderAll();
     toast('Photo removed', 'info');
@@ -1700,6 +1642,7 @@ document.getElementById('galleryUploadForm').addEventListener('submit', async (e
     if (error) throw error;
     currentProfile.gallery_extra = extras;
     await loadEngineersFromSupabase();
+    applyComputedRatings();
     loadGalleryAndCV();
     renderAll();
     toast('Photos added!', 'success');
@@ -1727,6 +1670,7 @@ document.getElementById('cvUploadForm').addEventListener('submit', async (e) => 
     if (error) throw error;
     currentProfile.cv_url = urlData.publicUrl;
     await loadEngineersFromSupabase();
+    applyComputedRatings();
     loadGalleryAndCV();
     toast('CV uploaded!', 'success');
     e.target.reset();
@@ -1734,7 +1678,6 @@ document.getElementById('cvUploadForm').addEventListener('submit', async (e) => 
   btn.disabled = false; btn.innerHTML = '<i class="fas fa-upload"></i> Upload CV';
 });
 
-/* ─── My Applications ─── */
 async function loadMyApplications() {
   const wrap = document.getElementById('myApplicationsList');
   if (!currentProfile || !wrap) return;
@@ -1753,19 +1696,17 @@ async function loadMyApplications() {
         <div class="exp-company">${esc(job.location || '—')}</div>
         <div class="exp-period">Applied ${timeAgo(a.created_at)}</div>
         <p style="font-size:.82rem; color:var(--txt-3); margin-top:.4rem;">"${esc(a.message || '')}"</p>
-        <div style="margin-top:.5rem;"><span style="font-size:.72rem; font-weight:800; color:${a.status==='accepted'?'#2ecc71':a.status==='rejected'?'#e74c3c':'#f39c12'};"><i class="fas fa-circle" style="font-size:.5rem;"></i> ${a.status}</span></div>
+        <div style="margin-top:.5rem;"><span style="font-size:.72rem; font-weight:800; color:${a.status==='accepted'?'#2ecc71':a.status==='rejected'?'#e74c3c':'#f39c12'};"><i class="fas fa-circle" style="font-size:.5rem;"></i> ${esc(a.status)}</span></div>
       </div>`;
     }).join('');
   } catch(e){ wrap.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load applications.</p>'; }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   ADMIN
-   ═══════════════════════════════════════════════════════════════════════ */
-window.openAdminDashboard = function() {
+window.openAdminDashboard = async function() {
   renderAdminTable();
   renderAdminJobs();
-  renderAdminVerifications();
+  await renderAdminVerifications();
+  await renderAdminReviews();
   renderAdminAnalytics();
   document.getElementById('adminModal').classList.add('active');
   switchAdminTab('engineers');
@@ -1776,6 +1717,7 @@ window.switchAdminTab = function(tab) {
   document.querySelectorAll('#adminModal .tab-panel').forEach(p => p.classList.toggle('active', p.id === 'admin-tab-' + tab));
   if (tab === 'jobs') renderAdminJobs();
   if (tab === 'verifications') renderAdminVerifications();
+  if (tab === 'reviews') renderAdminReviews();
   if (tab === 'analytics') renderAdminAnalytics();
 };
 
@@ -1792,6 +1734,7 @@ function renderAdminTable() {
         <strong style="color:var(--txt);">${esc(e.fullName)}</strong><br>
         <span style="font-size:.7rem; color:var(--txt-f);">${esc(e.email)}</span><br>
         <span style="font-size:.7rem; color:#2ecc71;">${esc(e.specialty)}</span>
+        ${e.rating_count ? `<span style="font-size:.7rem;color:#f39c12;margin-left:.4rem;">★ ${e.rating_avg} (${e.rating_count})</span>` : ''}
         ${e.featured ? '<span style="font-size:.65rem; color:#f39c12; font-weight:800; margin-left:.4rem;">★ FEATURED</span>' : ''}
       </td>
       <td>
@@ -1817,7 +1760,7 @@ window.adminToggleVerify = async function(id, currentStatus) {
   if (error) toast(error.message, 'error');
   else {
     toast(`Engineer ${!currentStatus ? 'verified' : 'unverified'}`, 'success');
-    await loadEngineersFromSupabase(); renderAll(); renderAdminTable();
+    await loadEngineersFromSupabase(); applyComputedRatings(); renderAll(); renderAdminTable();
   }
 };
 
@@ -1827,7 +1770,7 @@ window.adminToggleFeatured = async function(id, currentStatus) {
   if (error) toast(error.message, 'error');
   else {
     toast(`Featured ${!currentStatus ? 'enabled (30 days)' : 'disabled'}`, 'success');
-    await loadEngineersFromSupabase(); renderAll(); renderAdminTable();
+    await loadEngineersFromSupabase(); applyComputedRatings(); renderAll(); renderAdminTable();
   }
 };
 
@@ -1846,7 +1789,7 @@ window.adminDeleteProfile = async function(id, name) {
   if (error) toast('Error: ' + error.message, 'error');
   else {
     toast(`${name} deleted`, 'success');
-    await loadEngineersFromSupabase(); renderAll(); renderAdminTable();
+    await loadEngineersFromSupabase(); applyComputedRatings(); renderAll(); renderAdminTable();
   }
 };
 
@@ -1916,6 +1859,7 @@ async function renderAdminVerifications() {
   try {
     const { data, error } = await supabaseClient.from(VERIF_TABLE).select('*').order('submitted_at', { ascending: false });
     if (error) throw error;
+    verificationsCache = data || [];
     if (!data || !data.length) {
       wrap.innerHTML = '<div class="empty-state" style="padding:2rem;"><i class="fas fa-shield-alt"></i><h3>No verification requests</h3><p>Pending requests will appear here.</p></div>';
       return;
@@ -1927,8 +1871,8 @@ async function renderAdminVerifications() {
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:.8rem; flex-wrap:wrap;">
           <div>
             <strong style="color:var(--txt); font-size:.95rem;">${esc(eng ? eng.fullName : v.engineer_id)}</strong>
-            <p style="font-size:.75rem; color:var(--txt-m); margin-top:.2rem;">${esc(v.doc_type.replace(/_/g,' '))} · ${timeAgo(v.submitted_at)}</p>
-            <p style="font-size:.72rem; color:${statusColor}; font-weight:800; margin-top:.2rem;">${v.status.toUpperCase()}</p>
+            <p style="font-size:.75rem; color:var(--txt-m); margin-top:.2rem;">${esc((v.doc_type||'').replace(/_/g,' '))} · ${timeAgo(v.submitted_at)}</p>
+            <p style="font-size:.72rem; color:${statusColor}; font-weight:800; margin-top:.2rem;">${esc((v.status||'').toUpperCase())}</p>
           </div>
           <div style="display:flex; gap:.4rem; flex-wrap:wrap;">
             <a class="admin-btn admin-btn-verify" href="${escapeAttr(v.file_url)}" target="_blank"><i class="fas fa-eye"></i> View</a>
@@ -1940,7 +1884,10 @@ async function renderAdminVerifications() {
         </div>
       </div>`;
     }).join('');
-  } catch(e){ wrap.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load verifications.</p>'; }
+  } catch(e){
+    console.warn('admin verif err', e);
+    wrap.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load verifications. Make sure the <code>verifications</code> table exists and grants are applied.</p>';
+  }
 }
 
 window.adminReviewVerif = async function(id, decision, engineerId) {
@@ -1951,9 +1898,55 @@ window.adminReviewVerif = async function(id, decision, engineerId) {
   }
   toast(`Verification ${decision}`, 'success');
   await loadEngineersFromSupabase();
+  applyComputedRatings();
   renderAll();
-  renderAdminVerifications();
+  await renderAdminVerifications();
   renderAdminTable();
+};
+
+async function renderAdminReviews() {
+  const wrap = document.getElementById('adminReviewsBody');
+  if(!wrap) return;
+  wrap.innerHTML = '<p style="color:var(--txt-m); font-size:.85rem;">Loading…</p>';
+  try {
+    const { data, error } = await supabaseClient.from(REVIEWS_TABLE).select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    allReviewsCache = data || [];
+    if (!data || !data.length) {
+      wrap.innerHTML = '<div class="empty-state" style="padding:2rem;"><i class="fas fa-star"></i><h3>No reviews yet</h3><p>Customer reviews will appear here.</p></div>';
+      return;
+    }
+    wrap.innerHTML = data.map(r => {
+      const eng = getEngineers().find(e => e.id === r.engineer_id);
+      return `<div style="background:var(--sf-alt); border:1px solid var(--bd); border-radius:12px; padding:.9rem 1rem; margin-bottom:.6rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:.6rem; flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--txt); font-size:.9rem;">${esc(r.reviewer_name)}</strong>
+            <span style="color:var(--y1); margin-left:.4rem;">${stars(r.rating)}</span>
+          </div>
+          <button class="admin-btn admin-btn-delete" onclick="adminDeleteReview('${r.id}')"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+        <p style="font-size:.72rem; color:var(--txt-m); margin-top:.2rem;">For: <strong>${esc(eng ? eng.fullName : r.engineer_id)}</strong> · ${fmtDate(r.created_at)}</p>
+        <p style="font-size:.84rem; color:var(--txt-3); margin-top:.4rem;">"${esc(r.comment || '')}"</p>
+      </div>`;
+    }).join('');
+  } catch(e){
+    console.warn('admin reviews err', e);
+    wrap.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load reviews. Make sure the <code>reviews</code> table exists and grants are applied.</p>';
+  }
+}
+
+window.adminDeleteReview = async function(id) {
+  if (!confirm('Delete this review?')) return;
+  const { error } = await supabaseClient.from(REVIEWS_TABLE).delete().eq('id', id);
+  if (error) toast(error.message, 'error');
+  else {
+    toast('Review deleted', 'success');
+    await loadAllReviewsFromSupabase();
+    await renderAdminReviews();
+    renderAll();
+    renderAdminTable();
+  }
 };
 
 async function renderAdminAnalytics() {
@@ -1961,14 +1954,14 @@ async function renderAdminAnalytics() {
   wrap.innerHTML = '<p style="color:var(--txt-m); font-size:.85rem;">Loading analytics…</p>';
   try {
     const [viewsRes, reviewsRes, appsRes, jobsRes] = await Promise.all([
-      supabaseClient.from(VIEWS_TABLE).select('engineer_id', { count: 'exact', head: false }),
-      supabaseClient.from(REVIEWS_TABLE).select('rating', { count: 'exact', head: false }),
+      supabaseClient.from(VIEWS_TABLE).select('engineer_id'),
+      supabaseClient.from(REVIEWS_TABLE).select('rating'),
       supabaseClient.from(APPS_TABLE).select('id', { count: 'exact', head: true }),
       supabaseClient.from(JOBS_TABLE).select('id', { count: 'exact', head: true })
     ]);
     const totalViews = (viewsRes.data || []).length;
     const totalReviews = (reviewsRes.data || []).length;
-    const avgRating = totalReviews ? ((reviewsRes.data || []).reduce((s, r) => s + r.rating, 0) / totalReviews).toFixed(1) : '—';
+    const avgRating = totalReviews ? ((reviewsRes.data || []).reduce((s, r) => s + Number(r.rating||0), 0) / totalReviews).toFixed(1) : '—';
     const totalApps = appsRes.count || 0;
     const totalJobs = jobsRes.count || 0;
 
@@ -2001,13 +1994,10 @@ async function renderAdminAnalytics() {
     `;
   } catch(e){
     wrap.innerHTML = `<p style="color:var(--r1); font-size:.85rem;">Analytics unavailable: ${esc(e.message)}</p>
-      <p style="font-size:.78rem; color:var(--txt-m); margin-top:.5rem;">Ensure tables are created (run SQL setup).</p>`;
+      <p style="font-size:.78rem; color:var(--txt-m); margin-top:.5rem;">Ensure tables are created and grants applied.</p>`;
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   RENDERING
-   ═══════════════════════════════════════════════════════════════════════ */
 function renderAll() {
   renderStats();
   renderCategoryFilter();
@@ -2053,9 +2043,9 @@ function filterEngineers(){
   if (cat) list = list.filter(e => e.category === cat);
   if (spec) list = list.filter(e => e.specialty === spec);
   if (q) list = list.filter(e => [e.fullName, e.specialty, e.location, e.bio, (e.skills||[]).join(' ')].join(' ').toLowerCase().includes(q));
-  if (sort === 'name') list.sort((a,b) => a.fullName.localeCompare(b.fullName));
+  if (sort === 'name') list.sort((a,b) => (a.fullName||'').localeCompare(b.fullName||''));
   else if (sort === 'verified') list.sort((a,b) => (b.verified?1:0) - (a.verified?1:0));
-  else if (sort === 'rating') list.sort((a,b) => (b.rating_avg||0) - (a.rating_avg||0));
+  else if (sort === 'rating') list.sort((a,b) => (b.rating_avg||0) - (a.rating_avg||0) || (b.rating_count||0) - (a.rating_count||0));
   else if (sort === 'featured') list.sort((a,b) => (b.featured?1:0) - (a.featured?1:0) || (b.verified?1:0) - (a.verified?1:0) || (b.registeredAt||'').localeCompare(a.registeredAt||''));
   else list.sort((a,b) => (b.registeredAt||'').localeCompare(a.registeredAt||''));
   return list;
@@ -2082,8 +2072,8 @@ function renderDirectory(){
     if (e.verified) badges += `<span class="eng-badge verified"><i class="fas fa-check-circle"></i> Verified</span>`;
     const skills = (e.skills||[]).slice(0,4).map(s => `<span class="skill-chip">${esc(s)}</span>`).join('');
     const ratingHtml = e.rating_count > 0
-      ? `<div class="eng-rating"><span class="stars">${stars(e.rating_avg)}</span> ${e.rating_avg} (${e.rating_count})</div>`
-      : '';
+      ? `<div class="eng-rating"><span class="stars">${stars(e.rating_avg)}</span> ${Number(e.rating_avg).toFixed(1)} (${e.rating_count})</div>`
+      : `<div class="eng-rating" style="opacity:.7;"><span class="stars">☆☆☆☆☆</span> No reviews yet</div>`;
     return `
       <div class="eng-card ${e.featured ? 'featured' : ''}">
         <div class="eng-card-top">
@@ -2165,9 +2155,9 @@ function renderShowcase(){
     <div class="showcase-slide ${i===0?'active':''}" data-index="${i}">
       ${isVideoMedia(p) ? `<video src="${escapeAttr(p)}" controls muted playsinline preload="metadata"></video>` : `<img src="${escapeAttr(p)}" alt="Showcase ${i+1}">`}
     </div>`).join('')
-    + (photos.length > 1 ? `<div class="showcase-dots">${photos.map((_,i) => `<button class="showcase-dot ${i===0?'active':''}" data-dot="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>` : '')
-    + (photos.length > 1 ? `<button class="showcase-nav prev"><i class="fas fa-chevron-left"></i></button>` : '')
-    + (photos.length > 1 ? `<button class="showcase-nav next"><i class="fas fa-chevron-right"></i></button>` : '');
+    + (photos.length > 1 ? `<div class="showcase-dots">${photos.map((_,i) => `<button type="button" class="showcase-dot ${i===0?'active':''}" data-dot="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>` : '')
+    + (photos.length > 1 ? `<button type="button" class="showcase-nav prev"><i class="fas fa-chevron-left"></i></button>` : '')
+    + (photos.length > 1 ? `<button type="button" class="showcase-nav next"><i class="fas fa-chevron-right"></i></button>` : '');
 
   showcaseIndex = 0;
   wrap.querySelectorAll('.showcase-dot').forEach(dot => dot.addEventListener('click', () => { goToSlide(parseInt(dot.dataset.dot)); resetShowcaseTimer(); }));
@@ -2194,16 +2184,45 @@ function resetShowcaseTimer(){
   showcaseTimer = setInterval(() => goToSlide(showcaseIndex+1), 4500);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   MODALS
-   ═══════════════════════════════════════════════════════════════════════ */
 function openModal(id){ document.getElementById(id).classList.add('active'); }
 function closeModal(id){ document.getElementById(id).classList.remove('active'); }
 
-/* ─── Profile ─── */
+function renderRatingSummary(reviews) {
+  if (!reviews || !reviews.length) return '';
+  const total = reviews.length;
+  const sum = reviews.reduce((s, r) => s + (Number(r.rating) || 0), 0);
+  const avg = (sum / total).toFixed(1);
+  const counts = [0,0,0,0,0];
+  reviews.forEach(r => {
+    const idx = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5))) - 1;
+    counts[idx]++;
+  });
+  const bars = [5,4,3,2,1].map(star => {
+    const c = counts[star-1];
+    const pct = total ? Math.round(c / total * 100) : 0;
+    return `<div style="display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--txt-m);">
+      <span style="width:30px;">${star} ★</span>
+      <div style="flex:1;height:7px;background:var(--bd);border-radius:10px;overflow:hidden;">
+        <div style="width:${pct}%;height:100%;background:var(--y1);border-radius:10px;"></div>
+      </div>
+      <span style="width:22px;text-align:right;">${c}</span>
+    </div>`;
+  }).join('');
+  return `<div class="review-summary">
+    <div style="text-align:center;min-width:90px;">
+      <div class="big">${avg}</div>
+      <div class="stars-big">${stars(avg)}</div>
+      <div class="count">${total} review${total===1?'':'s'}</div>
+    </div>
+    <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:4px;">${bars}</div>
+  </div>`;
+}
+
 window.openProfile = async function(id){
   const f = getEngineers().find(x => x.id === id);
-  if (!f) return;
+  if (!f) { toast('Engineer not found', 'error'); return; }
+  reviewModalEngineerId = f.id;
+
   const body = document.getElementById('profileModalBody');
   const photo = f.photo ? `<img src="${escapeAttr(f.photo)}">` : esc(initials(f.fullName));
   const skills = (f.skills||[]).map(s => `<span class="skill-chip">${esc(s)}</span>`).join('');
@@ -2240,25 +2259,21 @@ window.openProfile = async function(id){
       </div>
     </div>` : '';
 
-  const ratingBlock = f.rating_count > 0 ? `
-    <div class="review-summary">
-      <div class="big">${f.rating_avg}</div>
-      <div>
-        <div class="stars-big">${stars(f.rating_avg)}</div>
-        <div class="count">${f.rating_count} review${f.rating_count === 1 ? '' : 's'}</div>
-      </div>
-    </div>` : '';
+  let badgesHtml = '';
+  if (f.verified) badgesHtml += `<span class="eng-badge verified" style="display:inline-flex;margin-right:6px;"><i class="fas fa-check-circle"></i> Verified</span>`;
+  if (f.featured) badgesHtml += `<span class="eng-badge featured" style="display:inline-flex;margin-right:6px;"><i class="fas fa-star"></i> Featured</span>`;
 
   body.innerHTML = `
     <div class="profile-hero">
       <div class="avatar">${photo}</div>
-      <div>
+      <div style="flex:1;min-width:200px;">
         <h2>${esc(f.fullName)}</h2>
         <div class="role">${esc(f.specialty || 'Engineer')}</div>
         <div class="loc"><i class="fas fa-location-dot"></i> ${esc(f.location || '—')}</div>
         ${f.yearsExperience ? `<div class="loc"><i class="fas fa-briefcase"></i> ${f.yearsExperience} years experience</div>` : ''}
         ${f.phone ? `<div class="loc"><i class="fas fa-phone"></i> ${esc(f.phone)}</div>` : ''}
         ${f.email ? `<div class="loc"><i class="fas fa-envelope"></i> ${esc(f.email)}</div>` : ''}
+        <div style="margin-top:.5rem;">${badgesHtml}</div>
       </div>
     </div>
     ${f.bio ? `<div class="profile-section"><h4><i class="fas fa-user"></i> About</h4><p>${esc(f.bio)}</p></div>` : ''}
@@ -2267,30 +2282,27 @@ window.openProfile = async function(id){
     ${certs ? `<div class="profile-section"><h4><i class="fas fa-certificate"></i> Certifications &amp; Training</h4>${certs}</div>` : ''}
     ${experience ? `<div class="profile-section"><h4><i class="fas fa-briefcase"></i> Professional Experience</h4>${experience}</div>` : ''}
     ${gallery}
-    <div class="profile-section">
+    <div class="profile-section" id="reviewsSection">
       <h4><i class="fas fa-star"></i> Reviews &amp; Ratings</h4>
-      ${ratingBlock}
+      <div id="profileRatingSummary"></div>
       <div id="reviewsList"><p style="color:var(--txt-m); font-size:.85rem;">Loading reviews…</p></div>
       <form id="reviewForm" style="margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--bd);">
         <h4 style="margin-bottom:.7rem;"><i class="fas fa-pen"></i> Write a Review</h4>
         <div class="form-row">
           <div>
             <label class="field-label">Your Name <span class="req">*</span></label>
-            <input id="rvName" class="form-input" required>
+            <input id="rvName" class="form-input" required placeholder="Your name">
           </div>
           <div>
             <label class="field-label">Your Email (optional)</label>
-            <input id="rvEmail" type="email" class="form-input">
+            <input id="rvEmail" type="email" class="form-input" placeholder="you@email.com">
           </div>
-          <div>
-            <label class="field-label">Rating <span class="req">*</span></label>
-            <select id="rvRating" class="form-input" required>
-              <option value="5">★★★★★ (5)</option>
-              <option value="4">★★★★☆ (4)</option>
-              <option value="3">★★★☆☆ (3)</option>
-              <option value="2">★★☆☆☆ (2)</option>
-              <option value="1">★☆☆☆☆ (1)</option>
-            </select>
+          <div class="full">
+            <label class="field-label">Your Rating <span class="req">*</span></label>
+            <div class="star-picker" id="rvStars">
+              <span data-star="1">★</span><span data-star="2">★</span><span data-star="3">★</span><span data-star="4">★</span><span data-star="5">★</span>
+            </div>
+            <input type="hidden" id="rvRating" value="5">
           </div>
           <div class="full">
             <label class="field-label">Comment <span class="req">*</span></label>
@@ -2300,30 +2312,64 @@ window.openProfile = async function(id){
         <button class="btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Submit Review</button>
       </form>
     </div>
-    <div style="display:flex; gap:.6rem; margin-top:1rem;">
-      <button class="btn-primary" style="flex:1;" onclick="openContact('${escapeAttr(f.id)}')"><i class="fas fa-paper-plane"></i> Contact</button>
-      <button class="btn-secondary" style="flex:0 0 auto;" onclick="openShare('${escapeAttr(f.id)}')"><i class="fas fa-share-nodes"></i></button>
+    <div style="display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap;">
+      <button class="btn-primary" style="flex:1;min-width:160px;" onclick="openContact('${escapeAttr(f.id)}')"><i class="fas fa-paper-plane"></i> Contact</button>
+      <button class="btn-secondary" style="flex:0 0 auto;" onclick="openShare('${escapeAttr(f.id)}')"><i class="fas fa-share-nodes"></i> Share</button>
     </div>
   `;
   openModal('profileModal');
 
-  loadReviewsForProfile(f.id);
+  initStarPicker();
+  await loadReviewsForProfile(f.id);
 
   if (f.id !== 'founder') {
-    supabaseClient.from(VIEWS_TABLE).insert({ engineer_id: f.id }).then(()=>{});
+    supabaseClient.from(VIEWS_TABLE).insert({ engineer_id: f.id }).then(()=>{}).catch(()=>{});
   }
+};
+
+function initStarPicker(){
+  const picker = document.getElementById('rvStars');
+  const hidden = document.getElementById('rvRating');
+  if (!picker || !hidden) return;
+  const spans = picker.querySelectorAll('span');
+  function paint(val){
+    spans.forEach(s => s.classList.toggle('active', parseInt(s.dataset.star) <= val));
+  }
+  spans.forEach(s => {
+    s.addEventListener('click', () => {
+      const v = parseInt(s.dataset.star);
+      hidden.value = v;
+      paint(v);
+    });
+  });
+  hidden.value = 5;
+  paint(5);
+}
+
+window.setReviewStars = function(n){
+  const hidden = document.getElementById('rvRating');
+  if (hidden) hidden.value = n;
+  const spans = document.querySelectorAll('#rvStars span');
+  spans.forEach(s => s.classList.toggle('active', parseInt(s.dataset.star) <= n));
 };
 
 async function loadReviewsForProfile(engineerId) {
   const list = document.getElementById('reviewsList');
+  const summaryWrap = document.getElementById('profileRatingSummary');
   if (!list) return;
+
   try {
-    const { data, error } = await supabaseClient.from(REVIEWS_TABLE).select('*').eq('engineer_id', engineerId).order('created_at', { ascending: false });
+    const { data, error } = await supabaseClient.from(REVIEWS_TABLE)
+      .select('*').eq('engineer_id', engineerId).order('created_at', { ascending: false });
     if (error) throw error;
-    if (!data || !data.length) {
-      list.innerHTML = '<p style="color:var(--txt-m); font-size:.85rem;">No reviews yet. Be the first!</p>';
+    const reviews = data || [];
+
+    if (summaryWrap) summaryWrap.innerHTML = renderRatingSummary(reviews);
+
+    if (!reviews.length) {
+      list.innerHTML = '<p style="color:var(--txt-m); font-size:.85rem;">No reviews yet. Be the first to review!</p>';
     } else {
-      list.innerHTML = data.map(r => `
+      list.innerHTML = reviews.map(r => `
         <div class="review-card">
           <div class="review-head">
             <strong>${esc(r.reviewer_name)}</strong>
@@ -2334,7 +2380,10 @@ async function loadReviewsForProfile(engineerId) {
         </div>
       `).join('');
     }
-  } catch(e){ list.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load reviews.</p>'; }
+  } catch(e){
+    console.warn('loadReviewsForProfile err', e);
+    list.innerHTML = '<p style="color:var(--r1); font-size:.85rem;">Could not load reviews. Make sure the <code>reviews</code> table exists and grants are applied.</p>';
+  }
 
   const form = document.getElementById('reviewForm');
   if (form) form.onsubmit = async (ev) => {
@@ -2345,34 +2394,27 @@ async function loadReviewsForProfile(engineerId) {
       engineer_id: engineerId,
       reviewer_name: document.getElementById('rvName').value.trim(),
       reviewer_email: document.getElementById('rvEmail').value.trim() || null,
-      rating: parseInt(document.getElementById('rvRating').value, 10),
+      rating: parseInt(document.getElementById('rvRating').value, 10) || 5,
       comment: document.getElementById('rvComment').value.trim()
     };
     const { error } = await supabaseClient.from(REVIEWS_TABLE).insert(payload);
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Review';
-    if (error) { toast('Error: ' + error.message, 'error'); return; }
+    if (error) {
+      console.warn('review insert err', error);
+      toast('Could not submit review: ' + error.message, 'error');
+      return;
+    }
     toast('Review submitted!', 'success');
     form.reset();
-    await updateEngineerRating(engineerId);
+    window.setReviewStars(5);
+    await loadAllReviewsFromSupabase();
     await loadEngineersFromSupabase();
-    await loadReviewsForProfile(engineerId);
+    applyComputedRatings();
     renderAll();
+    await loadReviewsForProfile(engineerId);
   };
 }
 
-async function updateEngineerRating(engineerId) {
-  try {
-    const { data } = await supabaseClient.from(REVIEWS_TABLE).select('rating').eq('engineer_id', engineerId);
-    if (!data || !data.length) {
-      await supabaseClient.from(TABLE).update({ rating_avg: 0, rating_count: 0 }).eq('id', engineerId);
-      return;
-    }
-    const avg = (data.reduce((s, r) => s + r.rating, 0) / data.length).toFixed(1);
-    await supabaseClient.from(TABLE).update({ rating_avg: parseFloat(avg), rating_count: data.length }).eq('id', engineerId);
-  } catch(e){ console.warn('rating update', e); }
-}
-
-/* ─── Contact ─── */
 window.openContact = function(id){
   const e = getEngineers().find(x => x.id === id);
   if (!e) return;
@@ -2392,7 +2434,7 @@ window.openContact = function(id){
     <a class="contact-btn whatsapp" href="https://wa.me/${escapeAttr(waNumber)}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
     ${e.linkedin ? `<a class="contact-btn linkedin" href="${escapeAttr(e.linkedin)}" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>` : ''}`;
   window.__contactTarget = e;
-  ['msgName','msgEmail','msgPhone','msgBody'].forEach(fid => document.getElementById(fid).value = '');
+  ['msgName','msgEmail','msgPhone','msgBody'].forEach(fid => { const el = document.getElementById(fid); if(el) el.value = ''; });
   openModal('contactModal');
 };
 
@@ -2409,7 +2451,6 @@ function sendContactMessage(){
   closeModal('contactModal');
 }
 
-/* ─── Share ─── */
 window.openShare = function(id){
   const e = getEngineers().find(x => x.id === id);
   if (!e) return;
@@ -2446,9 +2487,10 @@ window.shareViaWhatsApp = function(){
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
 };
 
-/* ─── Jobs ─── */
 window.openJobPostModal = function(){
-  document.getElementById('jobPostForm').reset();
+  const form = document.getElementById('jobPostForm');
+  if (form) form.reset();
+  renderCategoryFilter();
   openModal('jobPostModal');
 };
 
@@ -2486,7 +2528,7 @@ window.openJobApplyModal = function(jobId){
       <div class="contact-info">
         <h4>${esc(job.title)}</h4>
         <div class="spec">${esc(job.location || '—')}</div>
-        <div class="loc" style="margin-top:.5rem;">${esc(job.description.slice(0, 200))}${job.description.length > 200 ? '…' : ''}</div>
+        <div class="loc" style="margin-top:.5rem;">${esc((job.description||'').slice(0, 200))}${(job.description||'').length > 200 ? '…' : ''}</div>
       </div>
     </div>`;
   document.getElementById('jobApplyForm').reset();
@@ -2520,9 +2562,6 @@ document.getElementById('jobApplyForm').addEventListener('submit', async (e) => 
   loadMyApplications();
 });
 
-/* ═══════════════════════════════════════════════════════════════════════
-   CLOCK
-   ═══════════════════════════════════════════════════════════════════════ */
 function startClock(){
   function tick(){
     const time = new Date().toLocaleTimeString('en-GB', { hour12:false });
@@ -2533,9 +2572,6 @@ function startClock(){
   setInterval(tick, 1000);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   PWA
-   ═══════════════════════════════════════════════════════════════════════ */
 function registerPWA(){
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -2544,20 +2580,14 @@ function registerPWA(){
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   URL ROUTING (?profile=<id>)
-   ═══════════════════════════════════════════════════════════════════════ */
 function checkDeepLink(){
   const params = new URLSearchParams(window.location.search);
   const pid = params.get('profile');
   if (pid && getEngineers().find(e => e.id === pid)) {
-    setTimeout(() => window.openProfile(pid), 500);
+    setTimeout(() => window.openProfile(pid), 400);
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   BOOT
-   ═══════════════════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
   startClock();
@@ -2606,20 +2636,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('resultCount').textContent = 'Loading engineers…';
-  document.getElementById('engGrid').innerHTML = Array(3).fill(0).map(() => `
-    <div class="sk-card">
-      <div class="skeleton sk-circle"></div>
-      <div class="skeleton sk-line w-60"></div>
-      <div class="skeleton sk-line w-40"></div>
-      <div class="skeleton sk-line w-80"></div>
-      <div class="skeleton sk-line w-60"></div>
-    </div>`).join('');
 
-  await Promise.all([loadEngineersFromSupabase(), loadJobsFromSupabase()]);
+  await Promise.all([
+    loadEngineersFromSupabase(),
+    loadJobsFromSupabase(),
+    loadAllReviewsFromSupabase(),
+    loadVerificationsFromSupabase()
+  ]);
+
+  applyComputedRatings();
   renderAll();
   checkDeepLink();
 
-  console.log('✅ Samson Tech Solution ready — all modules loaded');
+  console.log('✅ Samson Tech Solution ready — reviews, verifications, ratings fixed');
 });
 </script>
 </body>
