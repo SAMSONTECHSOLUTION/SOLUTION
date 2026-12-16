@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0a3b2f" />
 <title>SAMSON TECH SOLUTION | Find an Engineer</title>
 <link rel="manifest" href="manifest.json" />
@@ -860,14 +860,21 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
       <button class="modal-close" data-close="resetPasswordModal">✕</button>
     </div>
     <div class="modal-body">
+      <div class="alert info" style="display:block;">
+        <i class="fas fa-info-circle"></i> Enter a new password for your account below.
+      </div>
       <form id="newPasswordForm">
         <div class="form-row">
           <div class="full">
-            <label class="field-label">Enter your New Password</label>
-            <input type="password" class="form-input" id="newPasswordInput" required placeholder="Min 6 characters">
+            <label class="field-label">Enter your New Password <span class="req">*</span></label>
+            <input type="password" class="form-input" id="newPasswordInput" required minlength="6" placeholder="Min 6 characters">
+          </div>
+          <div class="full">
+            <label class="field-label">Confirm New Password <span class="req">*</span></label>
+            <input type="password" class="form-input" id="newPasswordConfirm" required minlength="6" placeholder="Repeat new password">
           </div>
         </div>
-        <button type="submit" class="btn-primary full">Update Password</button>
+        <button type="submit" class="btn-primary full" id="updatePassBtn"><i class="fas fa-save"></i> Update Password</button>
       </form>
     </div>
   </div>
@@ -985,7 +992,13 @@ a.skill-chip:hover{background:var(--g1);color:#fff;}
 <script>
 const SUPABASE_URL = 'https://jakyaaelrojppuzssvvg.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_TFGWuiTdQntDrfcgJKqmHg_5FGNMs6g';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    detectSessionInUrl: true,
+    persistSession: true,
+    autoRefreshToken: true
+  }
+});
 const TABLE = 'engineers';
 const JOBS_TABLE = 'jobs';
 const APPS_TABLE = 'applications';
@@ -1061,7 +1074,6 @@ let showcaseIndex = 0, showcaseTimer = null, showcasePaused = false;
 let engineersCache = [], jobsCache = [], allReviewsCache = [], verificationsCache = [];
 let currentUser = null, currentProfile = null, adminEditTargetId = null;
 let pendingApplyJobId = null, pendingShareUrl = '', pendingShareText = '';
-let reviewModalEngineerId = null;
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function initials(name){ return String(name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
@@ -1252,6 +1264,25 @@ function getEngineers(){
   return engineersCache;
 }
 
+/* ─── PASSWORD RESET HELPERS ─── */
+function isRecoveryUrl() {
+  const hash = window.location.hash || '';
+  const search = window.location.search || '';
+  return /(?:^|[#&?])type=recovery\b/.test(hash) ||
+         /(?:^|[#&?])type=recovery\b/.test(search);
+}
+
+function openResetPasswordModal() {
+  const modal = document.getElementById('resetPasswordModal');
+  if (modal) {
+    modal.classList.add('active');
+    setTimeout(() => {
+      const inp = document.getElementById('newPasswordInput');
+      if (inp) inp.focus();
+    }, 300);
+  }
+}
+
 window.openAuthModal = function(view) {
   document.getElementById('authModal').classList.add('active');
   document.getElementById('loginForm').style.display = 'none';
@@ -1271,10 +1302,10 @@ function updateAuthUI() {
   const menu = document.getElementById('authMenu');
   if (!menu) return;
   const isAdmin = currentUser && currentUser.email === ADMIN_EMAIL;
-  if (currentUser && currentProfile) {
+  if (currentUser && (currentProfile || isAdmin)) {
     menu.innerHTML = `
       ${isAdmin ? `<button class="auth-btn btn-admin" onclick="openAdminDashboard()"><i class="fas fa-user-shield"></i> Admin</button>` : ''}
-      <button class="auth-btn btn-dashboard" onclick="openDashboard()"><i class="fas fa-edit"></i> Dashboard</button>
+      ${currentProfile ? `<button class="auth-btn btn-dashboard" onclick="openDashboard()"><i class="fas fa-edit"></i> Dashboard</button>` : ''}
       <button class="auth-btn btn-logout" onclick="signOut()"><i class="fas fa-sign-out-alt"></i> Logout</button>`;
   } else {
     menu.innerHTML = `
@@ -1301,29 +1332,28 @@ async function resolveProfileForUser(user){
       }
     }
 
-    if (user.email !== ADMIN_EMAIL) {
-      const newRow = {
-        id: 'eng-' + user.id.slice(0, 8),
-        user_id: user.id,
-        full_name: user.user_metadata?.full_name || user.email.split('@')[0],
-        email: user.email,
-        specialty: 'Engineer',
-        category: 'other',
-        location: 'Kenya',
-        skills: [],
-        is_founder: false,
-        verified: false
-      };
-      const ins = await supabaseClient.from(TABLE).insert(newRow).select().single();
-      if (!ins.error && ins.data) return ins.data;
-    }
+    const isAdmin = user.email === ADMIN_EMAIL;
+    const newRow = {
+      id: (isAdmin ? 'admin-' : 'eng-') + user.id.slice(0, 8),
+      user_id: user.id,
+      full_name: user.user_metadata?.full_name || (isAdmin ? 'Site Administrator' : (user.email ? user.email.split('@')[0] : 'Engineer')),
+      email: user.email,
+      specialty: isAdmin ? 'Administrator' : 'Engineer',
+      category: 'other',
+      location: 'Kenya',
+      skills: [],
+      is_founder: false,
+      verified: isAdmin
+    };
+    const ins = await supabaseClient.from(TABLE).insert(newRow).select().single();
+    if (!ins.error && ins.data) return ins.data;
   } catch(e){ console.warn('resolveProfile err', e); }
   return null;
 }
 
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
   if (event === 'PASSWORD_RECOVERY') {
-    document.getElementById('resetPasswordModal').classList.add('active');
+    openResetPasswordModal();
   }
   if (session) {
     currentUser = session.user;
@@ -1349,11 +1379,15 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
 document.getElementById('forgotForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const redirectUrl = window.location.origin + window.location.pathname;
   const { error } = await supabaseClient.auth.resetPasswordForEmail(document.getElementById('forgotEmail').value, {
-    redirectTo: window.location.origin + window.location.pathname
+    redirectTo: redirectUrl
   });
   if (error) toast(error.message, 'error');
-  else { toast('Reset link sent! Check your email.', 'success'); closeModal('authModal'); }
+  else {
+    toast('Reset link sent! Check your email (and spam folder).', 'success', 5000);
+    closeModal('authModal');
+  }
 });
 
 document.getElementById('registerForm').addEventListener('submit', async (e) => {
@@ -2221,7 +2255,6 @@ function renderRatingSummary(reviews) {
 window.openProfile = async function(id){
   const f = getEngineers().find(x => x.id === id);
   if (!f) { toast('Engineer not found', 'error'); return; }
-  reviewModalEngineerId = f.id;
 
   const body = document.getElementById('profileModalBody');
   const photo = f.photo ? `<img src="${escapeAttr(f.photo)}">` : esc(initials(f.fullName));
@@ -2593,6 +2626,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   startClock();
   registerPWA();
 
+  // Recovery link detection on boot & hash changes
+  if (isRecoveryUrl()) openResetPasswordModal();
+  window.addEventListener('hashchange', () => {
+    if (isRecoveryUrl()) openResetPasswordModal();
+  });
+
   document.getElementById('searchBtn').addEventListener('click', renderDirectory);
   document.getElementById('searchInput').addEventListener('input', renderDirectory);
   document.getElementById('categoryFilter').addEventListener('change', renderDirectory);
@@ -2619,21 +2658,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (f) window.openProfile(f.id);
   });
 
-  document.getElementById('newPasswordForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const newPassword = document.getElementById('newPasswordInput').value;
-    const btn = e.target.querySelector('button[type="submit"]');
-    const orig = btn.textContent;
-    btn.textContent = 'Updating...'; btn.disabled = true;
-    const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
-    if (error) { toast('Error: ' + error.message, 'error'); btn.textContent = orig; btn.disabled = false; }
-    else {
-      toast('Password updated!', 'success');
-      document.getElementById('newPasswordForm').reset();
-      closeModal('resetPasswordModal');
-      btn.textContent = orig; btn.disabled = false;
-    }
-  });
+  // New password submit handler
+  const newPasswordForm = document.getElementById('newPasswordForm');
+  if (newPasswordForm) {
+    newPasswordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('newPasswordInput').value;
+      const confirm = document.getElementById('newPasswordConfirm').value;
+      const btn = document.getElementById('updatePassBtn');
+
+      if (pass.length < 6) {
+        toast('Password must be at least 6 characters.', 'error');
+        return;
+      }
+      if (pass !== confirm) {
+        toast('Passwords do not match.', 'error');
+        return;
+      }
+
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (!session) {
+          toast('Reset link expired or invalid. Please request a new link.', 'error', 5000);
+          btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Update Password';
+          return;
+        }
+
+        const { error } = await supabaseClient.auth.updateUser({ password: pass });
+        if (error) throw error;
+
+        toast('Password updated successfully! You can now log in.', 'success', 4000);
+        newPasswordForm.reset();
+
+        // Clean the recovery token from URL
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+        closeModal('resetPasswordModal');
+        updateAuthUI();
+      } catch(err) {
+        console.error('update password err', err);
+        toast('Error: ' + (err.message || 'Could not update password'), 'error', 5000);
+      } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Update Password';
+      }
+    });
+  }
 
   document.getElementById('resultCount').textContent = 'Loading engineers…';
 
@@ -2648,7 +2720,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderAll();
   checkDeepLink();
 
-  console.log('✅ Samson Tech Solution ready — reviews, verifications, ratings fixed');
+  console.log('✅ Samson Tech Solution ready — password reset fixed');
 });
 </script>
 </body>
